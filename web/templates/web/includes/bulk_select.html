@@ -1,0 +1,4 @@
+{% load i18n %}{% comment %}
+Kästchen für die Auswahl einer Zeile (Version 0.13.0). Parameter: obj,
+can_share. Gehört über das form-Attribut zum Formular "bulk-form".
+{% endcomment %}<td class="select-col">{% if can_share %}<input type="checkbox" class="form-check-input bulk-item" name="ids" value="{{ obj.pk }}" form="bulk-form" aria-label="{% blocktranslate with name=obj %}Select {{ name }}{% endblocktranslate %}">{% endif %}</td>

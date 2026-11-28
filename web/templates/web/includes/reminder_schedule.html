@@ -1,0 +1,3 @@
+{% load i18n %}{% comment %}
+Versandplan einer Erinnerung in Worten (Version 0.13.0). Parameter: reminder.
+{% endcomment %}{% blocktranslate with days=reminder.lead_days %}first email {{ days }} days before{% endblocktranslate %}{% if reminder.max_count != 1 %}, {% if reminder.interval_days == 1 %}{% translate "then daily" %}{% else %}{% blocktranslate with days=reminder.interval_days %}then every {{ days }} days{% endblocktranslate %}{% endif %}{% if reminder.max_count %}, {% blocktranslate with count=reminder.max_count %}at most {{ count }} emails{% endblocktranslate %}{% else %}, {% translate "until the date" %}{% endif %}{% endif %}

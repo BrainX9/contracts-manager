@@ -10,21 +10,31 @@
       </a>
       {% endif %}
     </div>
-    {% if reminder and reminder.remind_on %}
-    {% with status=reminder.status %}
+    {% if reminder and reminder.remind_on or reminder and reminder.basis == "notice" %}
+    {% with status=reminder.status target=reminder.target_date upcoming=reminder.upcoming_dates %}
     <p class="mb-3">
-      {% if status == "sending" %}<span class="badge text-bg-warning">{% translate "Sending daily" %}</span>
+      {% if status == "sending" %}<span class="badge text-bg-warning">{% if reminder.interval_days == 1 %}{% translate "Sending daily" %}{% else %}{% translate "Sending" %}{% endif %}</span>
       {% elif status == "scheduled" %}<span class="badge text-bg-primary">{% translate "Active" %}</span>
+      {% elif status == "waiting" %}<span class="badge text-bg-secondary">{% translate "Waiting" %}</span>
       {% elif status == "done" %}<span class="badge text-bg-success">{% translate "Done" %}</span>
       {% else %}<span class="badge text-bg-secondary">{% translate "Off" %}</span>{% endif %}
       <span class="ms-1">{{ reminder.get_reason_display }}</span>
     </p>
+    {% if status == "waiting" %}<p class="small text-body-secondary">{% translate "No date at the moment: the contract is not active, or start date, term or notice period are missing." %}</p>{% endif %}
     <dl class="row mb-0">
-      <dt class="col-sm-5">{% translate "Reminder date" %}</dt>
-      <dd class="col-sm-7">{{ reminder.remind_on|date:"SHORT_DATE_FORMAT" }}
+      <dt class="col-sm-5">{% translate "Remind about" %}</dt>
+      <dd class="col-sm-7">{{ reminder.get_basis_display }}</dd>
+      {% if target %}
+      <dt class="col-sm-5">{% if reminder.basis == "notice" %}{% translate "Cancel by" %}{% else %}{% translate "Reminder date" %}{% endif %}</dt>
+      <dd class="col-sm-7">{{ target|date:"SHORT_DATE_FORMAT" }}
         {% if status == "sending" or status == "scheduled" %}<span class="text-body-secondary small">({% blocktranslate count days=reminder.days_left %}in {{ days }} day{% plural %}in {{ days }} days{% endblocktranslate %})</span>{% endif %}</dd>
-      <dt class="col-sm-5">{% translate "Emails from" %}</dt>
-      <dd class="col-sm-7">{{ reminder.send_from|date:"SHORT_DATE_FORMAT" }} <span class="text-body-secondary small">({% blocktranslate count days=reminder.lead_days %}{{ days }} day before{% plural %}{{ days }} days before{% endblocktranslate %})</span></dd>
+      {% endif %}
+      <dt class="col-sm-5">{% translate "Schedule" %}</dt>
+      <dd class="col-sm-7">{% include "web/includes/reminder_schedule.html" %}</dd>
+      {% if upcoming and reminder.enabled %}
+      <dt class="col-sm-5">{% translate "Next emails" %}</dt>
+      <dd class="col-sm-7">{% for day in upcoming %}{{ day|date:"SHORT_DATE_FORMAT" }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+      {% endif %}
       <dt class="col-sm-5">{% translate "Recipients" %}</dt>
       <dd class="col-sm-7">{% for user in reminder.recipients.all %}<span class="badge text-bg-light border me-1">{{ user.get_username }}</span>{% empty %}–{% endfor %}</dd>
       {% if reminder.note %}

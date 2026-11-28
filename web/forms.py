@@ -12,7 +12,6 @@ from django.template.defaultfilters import filesizeformat
 from django.db.models import Q
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.utils.translation import ngettext
 
 from contracts import documents
 from contracts.backup import PASSWORD_RESET_MARKER
@@ -262,6 +261,8 @@ class ContractForm(OwnedModelFormMixin, BootstrapFormMixin, forms.ModelForm):
             "name", "short_description", "status", "cancelled_as_of", "provider", "category", "consumer",
             "payment_method", "start_date", "term_value", "term_unit", "contract_number", "notes",
             "predecessor",
+            # Version 0.13.0 (#22)
+            "notice_value", "notice_unit", "renewal_value", "renewal_unit",
         ]
         field_classes = {"predecessor": ContractLinkField}
         widgets = {
@@ -563,9 +564,17 @@ class ReminderForm(BootstrapFormMixin, forms.ModelForm):
 
     class Meta:
         model = Reminder
-        fields = ["enabled", "remind_on", "lead_days", "reason", "recipients", "note"]
+        fields = [
+            "enabled", "basis", "remind_on", "lead_days", "interval_days", "max_count", "reason", "recipients",
+            "note",
+        ]
         widgets = {
+            "basis": forms.RadioSelect,
             "remind_on": DateInput(),
+            # Version 0.13.0: Zahlen statt Auswahlliste (bis 180 Tage)
+            "lead_days": forms.NumberInput(attrs={"min": 0, "max": Reminder.MAX_LEAD_DAYS}),
+            "interval_days": forms.NumberInput(attrs={"min": 1, "max": Reminder.MAX_INTERVAL_DAYS}),
+            "max_count": forms.NumberInput(attrs={"min": 1, "max": Reminder.MAX_COUNT}),
             "recipients": forms.CheckboxSelectMultiple,
             "note": forms.Textarea(attrs={"rows": 3}),
         }
@@ -578,10 +587,25 @@ class ReminderForm(BootstrapFormMixin, forms.ModelForm):
         recipients.label_from_instance = self.recipient_label
         if self.instance.pk is None:
             recipients.initial = [contract.owner_id]
-        self.fields["lead_days"].choices = [
-            (days, ngettext("%(days)s day", "%(days)s days", days) % {"days": days})
-            for days in range(Reminder.MAX_LEAD_DAYS + 1)
-        ]
+            # Version 0.13.0: Die leeren Werte der neuen Erinnerung in
+            # self.initial überdeckten die Vorauswahl (Kästchen nicht angehakt)
+            self.initial["recipients"] = [contract.owner_id]
+            # Version 0.13.0: mit Kündigungsfrist am Vertrag gleich danach erinnern
+            if contract.current_term() is not None:
+                self.initial.update({"basis": Reminder.Basis.NOTICE, "lead_days": 30, "interval_days": 7,
+                                     "max_count": 3})
+        self.fields["remind_on"].required = False
+        self.fields["remind_on"].help_text = _("Only for “Fixed date”.")
+        # Fehlt eine Angabe, gilt das bisherige Verhalten (festes Datum, täglich)
+        self.fields["basis"].required = False
+        self.fields["interval_days"].required = False
+
+    def clean_basis(self):
+        return self.cleaned_data.get("basis") or Reminder.Basis.DATE
+
+    def clean_interval_days(self):
+        value = self.cleaned_data.get("interval_days")
+        return 1 if value is None else value
 
     @staticmethod
     def recipient_label(user):
@@ -654,6 +678,17 @@ class SharingForm(BootstrapFormMixin, forms.Form):
 
     def group_fields(self):
         return [(group, self[name]) for group, name in self.group_rows]
+
+    def clean_owner(self):
+        # Version 0.13.0: vorher Fehler 500 (IntegrityError), wenn der neue
+        # Eigentümer schon einen Eintrag mit demselben Namen hatte
+        owner = self.cleaned_data["owner"]
+        if perms.owner_name_conflict(self.obj, owner):
+            raise forms.ValidationError(
+                _("%(user)s already has an entry with this name. Rename one of them first."),
+                params={"user": owner.get_username()},
+            )
+        return owner
 
     def save(self):
         """

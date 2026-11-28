@@ -846,3 +846,15 @@ main h1.h3 {
     right: 0;
   }
 }
+
+/* --- Auswahl für "Auswahl freigeben" (Version 0.13.0) ---------------------- */
+
+.select-col {
+  width: 2.25rem;
+  padding-right: 0 !important;
+}
+
+.bulk-selection {
+  max-height: 14rem;
+  overflow-y: auto;
+}

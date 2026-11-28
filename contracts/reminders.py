@@ -4,18 +4,25 @@ Versand der Erinnerungen (Version 0.5 beta).
 Läuft täglich als Aufgabe im Worker (contracts.tasks, django-q2) und lässt
 sich von Hand starten: ``python manage.py send_reminders``.
 
-- Fällig ist eine Erinnerung jeden Tag ab ``remind_on - lead_days`` bis
-  einschließlich ``remind_on``, höchstens einmal pro Tag (``last_sent_on``).
+- Fällig ist eine Erinnerung an ihren Versandtagen (``Reminder.send_dates``):
+  erste E-Mail ``lead_days`` vor dem Datum, dann alle ``interval_days``
+  Tage, höchstens ``max_count``-mal, höchstens einmal pro Tag
+  (``last_sent_on``). Das Datum ist fest (``remind_on``) oder seit 0.13.0
+  "kündigen bis" des Vertrags (``basis = notice``).
 - Empfänger bekommen die E-Mail nur, wenn sie aktiv sind, eine
   E-Mail-Adresse haben und den Vertrag (noch) lesen dürfen.
-- Ab dem Erinnerungsdatum wird die Erinnerung ausgeschaltet und als
-  erledigt markiert. Verpasste Tage werden nicht nachgeholt.
+- Festes Datum: ab dem Datum wird die Erinnerung ausgeschaltet und als
+  erledigt markiert. Kündigungsfrist: sie bleibt aktiv und gilt nach einer
+  Verlängerung für die nächste Periode; erledigt erst, wenn es kein
+  Kündigungsdatum mehr gibt (Frist ohne Verlängerung vorbei oder Angaben am
+  Vertrag entfernt). Verpasste Tage werden nicht nachgeholt.
 """
 
 import logging
 from dataclasses import dataclass, field
 
 from django.db import transaction
+from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 
@@ -50,10 +57,15 @@ class Result:
 
 def reminder_context(reminder, today):
     contract = reminder.contract
+    target = reminder.target_date(today)
     return {
         "reminder": reminder,
         "contract": contract,
-        "days_left": (reminder.remind_on - today).days,
+        "target": target,
+        "days_left": (target - today).days,
+        "is_notice": reminder.basis == Reminder.Basis.NOTICE,
+        "term": contract.current_term(today) if reminder.basis == Reminder.Basis.NOTICE else None,
+        "is_last": reminder.is_last(today),
         "contract_url": absolute_url(reverse("contract_detail", args=[contract.pk])),
     }
 
@@ -91,7 +103,8 @@ def send_due_reminders(today=None):
     result = Result()
     # Version 0.7.0: archivierte Verträge ruhen, ihre Erinnerungen werden nicht verschickt
     candidates = (
-        Reminder.objects.filter(enabled=True, remind_on__isnull=False)
+        Reminder.objects.filter(enabled=True)
+        .filter(Q(remind_on__isnull=False) | Q(basis=Reminder.Basis.NOTICE))
         .exclude(contract__status="archived")
         .values_list("pk", flat=True)
     )
@@ -113,7 +126,16 @@ def send_due_reminders(today=None):
                 reminder.last_sent_on = today
                 changed.append("last_sent_on")
                 result.reminders += 1
-            if reminder.remind_on <= today:
+            if reminder.basis == Reminder.Basis.DATE:
+                finished = reminder.remind_on is None or reminder.remind_on <= today
+            else:
+                # Kündigungsfrist: nur erledigt, wenn es kein Kündigungsdatum
+                # mehr gibt; ruht, solange der Vertrag nicht aktiv ist
+                finished = (
+                    reminder.contract.status == reminder.contract.Status.ACTIVE
+                    and reminder.contract.current_term(today) is None
+                )
+            if finished:
                 reminder.enabled = False
                 reminder.completed_on = today
                 changed += ["enabled", "completed_on"]

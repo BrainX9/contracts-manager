@@ -29,13 +29,18 @@
         <tr>
           <td><a href="{% url 'contract_detail' reminder.contract.pk %}">{{ reminder.contract.name }}</a>
             <div class="small text-body-secondary">{{ reminder.contract.reference }} · {{ reminder.contract.provider.name }}</div></td>
-          <td class="text-nowrap">{{ reminder.remind_on|date:"SHORT_DATE_FORMAT"|default:"–" }}
-            {% if reminder.remind_on %}<div class="small text-body-secondary">{% blocktranslate with date=reminder.send_from|date:"SHORT_DATE_FORMAT" %}emails from {{ date }}{% endblocktranslate %}</div>{% endif %}</td>
+          {# Version 0.13.0: festes Datum oder "kündigen bis" #}
+          {% with target=reminder.target_date upcoming=reminder.upcoming_dates %}
+          <td class="text-nowrap">{{ target|date:"SHORT_DATE_FORMAT"|default:"–" }}
+            <div class="small text-body-secondary">{{ reminder.get_basis_display }}</div>
+            {% if upcoming and reminder.enabled %}<div class="small text-body-secondary">{% blocktranslate with date=upcoming.0|date:"SHORT_DATE_FORMAT" %}next email {{ date }}{% endblocktranslate %}</div>{% endif %}</td>
+          {% endwith %}
           <td class="d-none d-md-table-cell">{{ reminder.get_reason_display }}</td>
           <td class="d-none d-lg-table-cell">{% for recipient in reminder.recipients.all %}<span class="badge text-bg-light border me-1">{{ recipient.get_username }}</span>{% empty %}–{% endfor %}</td>
           <td>
-            {% if status == "sending" %}<span class="badge text-bg-warning">{% translate "Sending daily" %}</span>
+            {% if status == "sending" %}<span class="badge text-bg-warning">{% if reminder.interval_days == 1 %}{% translate "Sending daily" %}{% else %}{% translate "Sending" %}{% endif %}</span>
             {% elif status == "scheduled" %}<span class="badge text-bg-primary">{% translate "Active" %}</span>
+            {% elif status == "waiting" %}<span class="badge text-bg-secondary">{% translate "Waiting" %}</span>
             {% elif status == "done" %}<span class="badge text-bg-success">{% translate "Done" %}</span>
             {% else %}<span class="badge text-bg-secondary">{% translate "Off" %}</span>{% endif %}
           </td>

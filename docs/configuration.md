@@ -14,13 +14,15 @@ Since 0.9.0 email, single sign-on, the AI assistant and Paperless are read **onl
 - [Administration in the web interface](#administration-in-the-web-interface)
 - [Email and reminders](#email-and-reminders)
 - [Single sign-on with the Synology SSO Server](#single-sign-on-with-the-synology-sso-server)
-- [Contract status](#contract-status)
+- [Payment methods](#payment-methods)
+- [Contract status](#contract-status), [term and notice period](#term-and-notice-period)
 - [Notes with Markdown](#notes-with-markdown)
 - [Documents](#documents)
 - [Paperless-ngx](#paperless-ngx)
 - [AI assistant](#ai-assistant)
 - [Version and updates](#version-and-updates)
 - [Language](#language)
+- [Reverse proxy](#reverse-proxy)
 - [Security](#security)
 
 ## First administrator
@@ -63,6 +65,8 @@ Default groups, created automatically:
 | **Systemmail** | receives [system emails](#system-emails): a summary of what's new after each update, superusers also an email when a new version is available. Not offered when sharing objects. |
 
 **Sharing an object:** on the page of a contract, contract partner, category, consumer or payment method, open **Sharing** and choose exactly one role per user and group: no access, reader or editor. Readers of master data can select it in their own contracts. Sharing a main category does not share its subcategories. Only the owner and superusers see and change sharing. When ownership is handed over, the previous owner automatically becomes an editor (the role can be removed afterwards).
+
+**Sharing several entries at once:** in the lists of contracts, contract partners, categories, consumers and payment methods, tick the entries (only those you may share have a box) and click **Share selection**. On the next page choose per user and group: **Unchanged** (default), no access, reader or editor, and optionally a **new owner**. Only what you change is applied; everything left on *Unchanged* stays as it is for each entry. Entries you may not share are skipped and listed. When ownership is handed over, the previous owner becomes an editor unless you choose another role for them on the same page; an entry whose name the new owner already uses keeps its owner. Changing the search or filters in a list clears the selection.
 
 Tip: share categories everybody should use with the group **“Alle”** as readers.
 
@@ -124,13 +128,22 @@ On a contract page under **Reminder › Set up** (edit rights on the contract re
 | Field | Meaning |
 |---|---|
 | Reminder active | on/off switch |
-| Reminder date | key date, e.g. the last day of the notice period |
-| Remind in advance | 0–60 days; from this many days before the date an email is sent **every day**, up to and including the date |
+| Remind about | **Fixed date** or **Notice period of the contract** (since 0.13.0) |
+| Reminder date | key date for *Fixed date*, e.g. the last day of the notice period |
+| First email | 0–180 days before the date |
+| Then every | days between the emails (1 = daily) |
+| At most | number of emails; empty = until the date |
 | Reason | cancellation, contract review or other |
 | Recipients | users who may view the contract (owner preselected) |
 | Note | free text included in the email |
 
-After the reminder date the reminder switches itself off and is shown as done; set a new date to reuse it. Recipients without an email address or without (continued) read access are skipped. Emails use the recipient's language.
+The form shows the next send dates while you type. Example: 29 days before 30 June, then every 7 days, at most 3 emails – emails on 1, 8 and 15 June. No email is sent after the date.
+
+**Fixed date:** after the date the reminder switches itself off and is shown as done; set a new date to reuse it.
+
+**Notice period of the contract:** the date is the last day to cancel, calculated from start date, term and notice period of the contract (see [Term and notice period](#term-and-notice-period)). After an automatic renewal the reminder applies to the next period by itself. It waits while the contract is *Notice sent*, *Cancelled* or *Archived*, and is done when the notice period has passed and the contract does not renew.
+
+Reminders created before 0.13.0 keep working as before: fixed date, an email every day from the lead time up to and including the date. Recipients without an email address or without (continued) read access are skipped. Emails use the recipient's language.
 
 The **worker** service (django-q2) sends reminders daily at the time set under **Administration › Email settings**, by default at `07:00`. If the worker is down at that time, the run happens once after it starts; missed days are not caught up. **Administration › System** shows the last and next run. To trigger a run manually:
 
@@ -215,6 +228,18 @@ Archived contracts are at rest:
 - **reminders** of archived contracts are not sent. Set the status back to *Active* and they are sent again.
 
 Contracts that are cancelled but not yet archived still count, because you usually pay until the end. Archive them once they have ended.
+
+### Term and notice period
+
+In the contract form under **Term** (since 0.13.0):
+
+| Field | Meaning |
+|---|---|
+| Start date, term | e.g. 1 July 2025 and 24 months – the first term runs until 30 June 2027 |
+| Notice period | e.g. 1 month (days, weeks or months) |
+| Automatic renewal | e.g. 12 months: by how much the contract renews itself after the term if it is not cancelled |
+
+From these the contract page shows **Current term until** and **Cancel by** (end of the term minus the notice period), also after any number of renewals. Months are counted by calendar: a day that does not exist in the target month becomes the last day of that month. The calculation goes back exactly by the notice period – check your contract for special rules (e.g. “to the end of the month”) and cancel early if in doubt. A [reminder](#reminders) can use the *Cancel by* date.
 
 ### Predecessor and successor
 
@@ -503,6 +528,7 @@ Traefik passes uploads of any size by default.
 | *403 CSRF verification failed* when logging in | `USE_HTTPS` is missing, the proxy does not set `X-Forwarded-Proto`, or it changes the address: set `CSRF_TRUSTED_ORIGINS`. |
 | *413* when uploading | The proxy limits the request size; allow at least 21 MB. |
 | Links in emails point to the wrong address | Enter the public address under **Administration › Email settings**. |
+| No connection although the app is *healthy* (Synology: “Sorry, the page you are looking for is not found”) | The port under `ports:` is bound to one IP address, e.g. `"192.168.1.10:18080:8000"`, but the proxy targets `localhost`. Use that IP address as the target, or write `ports` without an IP (`"18080:8000"`). |
 
 Errors of the app (e.g. *400* or *403*) are logged: `docker compose logs app`. If a request does not reach the app at all, the problem lies in the proxy or the network.
 

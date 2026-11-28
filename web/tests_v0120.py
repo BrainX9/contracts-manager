@@ -154,8 +154,8 @@ class MultiFilterTest(TestCase):
 
 class VersionTest(SimpleTestCase):
     def test_version_entries(self):
-        self.assertEqual(settings.APP_VERSION, "0.12.0")
-        self.assertEqual(backup_upgrades.CURRENT.version, "0.12.0")
+        # Unabhängig von späteren Versionen: 0.12.0 ist registriert
+        self.assertIsNotNone(backup_upgrades.find("0.12.0"))
         self.assertIs(backup_upgrades.find("0.11.0").upgrade, backup_upgrades.no_changes)
         self.assertIn("0.12.0", [entry.version for entry in whats_new.ENTRIES])
 

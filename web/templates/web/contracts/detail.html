@@ -59,6 +59,19 @@
           <dd class="col-sm-8">{{ contract.start_date|date:"SHORT_DATE_FORMAT"|default:"–" }}</dd>
           <dt class="col-sm-4">{% translate "Term" %}</dt>
           <dd class="col-sm-8">{% if contract.term_value %}{{ contract.term_value }} {{ contract.get_term_unit_display }}{% else %}–{% endif %}</dd>
+          {# Version 0.13.0: Kündigungsfrist, Verlängerung, berechnete Daten #}
+          <dt class="col-sm-4">{% translate "Notice period" %}</dt>
+          <dd class="col-sm-8">{% if contract.notice_value is not None %}{{ contract.notice_value }} {{ contract.get_notice_unit_display }}{% else %}–{% endif %}</dd>
+          <dt class="col-sm-4">{% translate "Automatic renewal" %}</dt>
+          <dd class="col-sm-8">{% if contract.renewal_value %}{{ contract.renewal_value }} {{ contract.get_renewal_unit_display }}{% else %}–{% endif %}</dd>
+          {% if term_end %}
+          <dt class="col-sm-4">{% translate "Current term until" %}</dt>
+          <dd class="col-sm-8">{{ term_end|date:"SHORT_DATE_FORMAT" }}</dd>
+          {% endif %}
+          {% if current_term %}
+          <dt class="col-sm-4">{% translate "Cancel by" %}</dt>
+          <dd class="col-sm-8 fw-medium">{{ current_term.notice_by|date:"SHORT_DATE_FORMAT" }}</dd>
+          {% endif %}
         </dl>
       </div>
     </div>

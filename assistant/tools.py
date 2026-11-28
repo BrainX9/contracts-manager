@@ -97,6 +97,11 @@ def get_contract(user, contract_id=None, reference=None):
         "notes": contract.notes,
         "start_date": contract.start_date.isoformat() if contract.start_date else None,
         "term": f"{contract.term_value} {contract.term_unit}" if contract.term_value else None,
+        # Version 0.13.0: Kündigungsfrist, Verlängerung, berechnete Daten (nur lesend)
+        "notice_period": f"{contract.notice_value} {contract.notice_unit}" if contract.notice_value is not None else None,
+        "automatic_renewal": f"{contract.renewal_value} {contract.renewal_unit}" if contract.renewal_value else None,
+        "current_term_end": (term_end := contract.term_end()) and term_end.isoformat(),
+        "cancel_by": (term := contract.current_term()) and term.notice_by.isoformat(),
         "cost_history": [
             {
                 "valid_from": entry.valid_from.isoformat(),
@@ -115,6 +120,8 @@ def get_contract(user, contract_id=None, reference=None):
         "reminder": {
             "enabled": reminder.enabled,
             "remind_on": reminder.remind_on.isoformat() if reminder.remind_on else None,
+            "basis": reminder.basis,
+            "next_emails": [day.isoformat() for day in reminder.upcoming_dates(limit=3)],
             "reason": reminder.reason,
             "note": reminder.note,
         } if reminder else None,

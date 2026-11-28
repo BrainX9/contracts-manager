@@ -77,3 +77,36 @@ document.addEventListener('toggle', function (event) {
     menu.classList.add('align-end');
   }
 }, true);
+
+// Version 0.13.0: "Auswahl freigeben" in den Listen. Ohne JavaScript wählt
+// man einzeln; hier "alle auswählen" und die Anzahl am Knopf. Die Liste
+// wird per HTMX neu geladen, deshalb nach jedem Austausch neu einrichten.
+function updateBulkSelection() {
+  var items = document.querySelectorAll('input.bulk-item');
+  var checked = document.querySelectorAll('input.bulk-item:checked');
+  var all = document.querySelector('input.bulk-all');
+  if (all) {
+    all.hidden = items.length === 0;
+    all.checked = items.length > 0 && checked.length === items.length;
+    all.indeterminate = checked.length > 0 && checked.length < items.length;
+  }
+  var count = document.querySelector('#bulk-form .bulk-count');
+  if (count) {
+    count.textContent = checked.length;
+    count.hidden = checked.length === 0;
+  }
+}
+
+document.addEventListener('change', function (event) {
+  if (event.target.matches && event.target.matches('input.bulk-all')) {
+    document.querySelectorAll('input.bulk-item').forEach(function (item) {
+      item.checked = event.target.checked;
+    });
+  }
+  if (event.target.matches && event.target.matches('input.bulk-all, input.bulk-item')) {
+    updateBulkSelection();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', updateBulkSelection);
+document.addEventListener('htmx:afterSwap', updateBulkSelection);

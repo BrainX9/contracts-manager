@@ -19,9 +19,9 @@ Electricity, internet, mobile, insurance, streaming, the gym – most households
 - Record **price changes over time**; the current amount is picked by date.
 - Keep track of every contract with a **status traffic light** – active, notice sent, cancelled, archived – and the date a cancellation takes effect. Archived contracts leave the overview and the totals.
 - Link **predecessor and successor** contracts, e.g. when you change tariff or insurer.
-- Get an **email reminder** before a notice period ends.
+- Record the **notice period and automatic renewal**; get an **email reminder** before the last day to cancel.
 - Attach **documents** to contracts: upload files or use **Paperless-ngx** – via its API, Paperless documents open inside the app and uploads can be transferred to Paperless.
-- **Share** contracts with family members – read-only or with edit rights.
+- **Share** contracts with family members – read-only or with edit rights, also several at once.
 - Optional **AI assistant** (Claude, **Mistral AI**, OpenAI, an OpenAI-compatible provider such as IONOS, or **Ollama** with local models): ask questions about your contracts or let it propose a new contract from an uploaded document. Changes only after your approval.
 - **Scans and photos** are read by local text recognition (Tesseract) or an optional **document AI** – an OCR or vision model, e.g. **Mistral OCR**, a model at IONOS or in Ollama.
 - **Notes with Markdown** on contracts, contract partners and consumers.

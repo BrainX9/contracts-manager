@@ -37,7 +37,13 @@
       <div class="col-md-4">{% include "web/includes/field.html" with field=form.start_date %}</div>
       <div class="col-6 col-md-4">{% include "web/includes/field.html" with field=form.term_value %}</div>
       <div class="col-6 col-md-4">{% include "web/includes/field.html" with field=form.term_unit %}</div>
+      {# Version 0.13.0: Kündigungsfrist und Verlängerung #}
+      <div class="col-6 col-md-3">{% include "web/includes/field.html" with field=form.notice_value %}</div>
+      <div class="col-6 col-md-3">{% include "web/includes/field.html" with field=form.notice_unit %}</div>
+      <div class="col-6 col-md-3">{% include "web/includes/field.html" with field=form.renewal_value %}</div>
+      <div class="col-6 col-md-3">{% include "web/includes/field.html" with field=form.renewal_unit %}</div>
     </div>
+    <p class="small text-body-secondary mb-0">{% translate "With start date, term and notice period the app calculates the end of the term and the last day to cancel – also after automatic renewals. A reminder can use this date." %}</p>
   </div></div>
 
   {# Version 0.8.0: Status und "Gekündigt zum" (fehlten in 0.7.0 im Formular) #}

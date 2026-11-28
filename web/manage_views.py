@@ -445,7 +445,7 @@ class ReminderOverviewView(ManageMixin, TemplateView):
         reminders = (
             Reminder.objects.select_related("contract__provider")
             .prefetch_related("recipients")
-            .order_by("-enabled", "remind_on")
+            .order_by("-enabled", "remind_on", "pk")
         )
         if not show_all:
             reminders = reminders.filter(enabled=True)

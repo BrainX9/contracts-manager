@@ -23,12 +23,31 @@
       {{ form.enabled }}
       <label class="form-check-label fw-medium" for="{{ form.enabled.id_for_label }}">{{ form.enabled.label }}</label>
     </div>
+    {# Version 0.13.0: festes Datum oder Kündigungsfrist, Abstand und Anzahl #}
+    <fieldset class="mb-3">
+      <legend class="form-label fs-6 mb-1">{{ form.basis.label }}</legend>
+      {% for radio in form.basis %}
+      <div class="form-check">
+        {{ radio.tag }}
+        <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+      </div>
+      {% endfor %}
+      {% for error in form.basis.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      <div class="form-text">{% if current_term %}{% blocktranslate with date=current_term.notice_by|date:"SHORT_DATE_FORMAT" end=current_term.end|date:"SHORT_DATE_FORMAT" %}Cancel by {{ date }} (term until {{ end }}), calculated from the contract. After an automatic renewal the reminder applies to the next period.{% endblocktranslate %}{% else %}{% translate "For the notice period, enter start date, term and notice period in the contract." %}{% endif %}</div>
+    </fieldset>
     <div class="row g-2">
       <div class="col-md-6">{% include "web/includes/field.html" with field=form.remind_on %}</div>
       <div class="col-md-6">{% include "web/includes/field.html" with field=form.reason %}</div>
     </div>
-    {% include "web/includes/field.html" with field=form.lead_days %}
-    <p class="small text-body-secondary mt-n2">{% translate "Example: reminder date 31 March and 14 days in advance – an email is sent every day from 17 March up to and including 31 March. After that the reminder switches itself off." %}</p>
+    <div class="row g-2">
+      <div class="col-4">{% include "web/includes/field.html" with field=form.lead_days %}</div>
+      <div class="col-4">{% include "web/includes/field.html" with field=form.interval_days %}</div>
+      <div class="col-4">{% include "web/includes/field.html" with field=form.max_count %}</div>
+    </div>
+    <div id="reminder-preview" hx-post="{% url 'contract_reminder_preview' contract.pk %}" hx-trigger="change from:closest form, input delay:400ms from:closest form"
+         hx-include="closest form" hx-target="this" hx-swap="innerHTML">
+      {% include "web/contracts/_reminder_preview.html" %}
+    </div>
   </div></div>
 
   <div class="card mb-3"><div class="card-body">

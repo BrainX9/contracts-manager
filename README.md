@@ -6,7 +6,7 @@
 
 **Keep track of every contract, subscription and insurance policy in your household – self-hosted, private and shareable.**
 
-[![Version](https://img.shields.io/badge/version-0.12.0-4f46e5)](#roadmap)
+[![Version](https://img.shields.io/badge/version-0.13.0-4f46e5)](#roadmap)
 [![Python](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-5.2%20LTS-092e20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169e1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -27,8 +27,8 @@ Electricity, internet, mobile, insurance, streaming, the gym – most households
 
 - See at a glance **what you pay per month and per year**, and where the money goes.
 - Record **price changes over time**, so you always know the current amount and the history behind it.
-- Get an **email reminder** before a notice period ends or a contract should be reviewed.
-- **Share** contracts with family members or housemates – read-only or with edit rights.
+- Record the **notice period and automatic renewal** – the app shows the end of the term and the last day to cancel – and get an **email reminder** before it, e.g. a month before and then weekly.
+- **Share** contracts with family members or housemates – read-only or with edit rights, also several at once.
 - Run it **on your own hardware** (built and tested for a Synology NAS with Docker), with your data on an encrypted volume.
 
 The user interface is available in **English and German** (per user).
@@ -69,13 +69,14 @@ The user interface is available in **English and German** (per user).
 - A built-in group **“Alle”** shares with everyone
 - Invisible objects stay invisible (404), visible ones without rights are read-only (403)
 - Ownership can be handed over; the previous owner keeps edit access
+- **Share several entries at once** from the lists, or hand them over to another owner
 
 </td>
 <td valign="top">
 
 ### 🔔 Reminders and email
-- One reminder per contract: date, days in advance (0–60), reason (*cancellation*, *contract review*, *other*), recipients and a note
-- Sent **daily** from the lead date up to the reminder date, then switched off automatically
+- One reminder per contract: a fixed date or the **notice period** of the contract, reason (*cancellation*, *contract review*, *other*), recipients and a note
+- Flexible schedule: first email up to 180 days before, then every few days, at most a set number of emails; after an automatic renewal it applies to the next period
 - Background worker (django-q2) – no Redis needed
 - Password reset and invitations by email (SMTP, e.g. IONOS)
 - **System emails** to the group “Systemmail”: what's new after an update, and a notice when a new version is available

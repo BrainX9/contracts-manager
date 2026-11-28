@@ -256,6 +256,17 @@ VERSIONS = (
             "web": ["0011_system_mail"],
             "assistant": ["0004_document_ai"],
         },
+        # 0.12.0 -> 0.13.0: neue Felder mit Standardwerten (Erinnerung: festes
+        # Datum, alle 1 Tag, ohne Höchstzahl = bisheriges Verhalten)
+        no_changes,
+    ),
+    BackupVersion(
+        "0.13.0",
+        {
+            "contracts": ["0019_notice_period"],
+            "web": ["0011_system_mail"],
+            "assistant": ["0004_document_ai"],
+        },
     ),
 )
 
