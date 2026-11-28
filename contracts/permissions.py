@@ -270,6 +270,39 @@ def set_roles(obj, reader_users=(), reader_groups=(), editor_users=(), editor_gr
             grant_role(obj, target, role)
 
 
+def change_roles(obj, changes):
+    """
+    Ändert nur die genannten Freigaben (Version 0.13.0, Freigabe für mehrere
+    Einträge): ``changes`` ist {Benutzer oder Gruppe: Rolle}, Rolle ``None``
+    entzieht den Zugriff. Alle anderen Freigaben bleiben unverändert; der
+    Eigentümer braucht keine Freigabe und wird übersprungen.
+    """
+    for target, role in changes.items():
+        if not isinstance(target, Group) and target.pk == obj.owner_id:
+            continue
+        if role is None:
+            revoke_roles(obj, target)
+        else:
+            grant_role(obj, target, role)
+
+
+def owner_name_conflict(obj, new_owner):
+    """
+    True, wenn ``new_owner`` schon einen Eintrag mit demselben Namen hat
+    (Namen von Stammdaten sind pro Eigentümer eindeutig, Kategorien pro
+    Eigentümer und Hauptkategorie). Verträge haben keine solche Regel.
+    """
+    from .models import Category, Consumer, PaymentMethod, Provider
+
+    model = type(obj)
+    if model not in (Category, Consumer, PaymentMethod, Provider) or obj.owner_id == new_owner.pk:
+        return False
+    others = model.objects.filter(owner=new_owner, name=obj.name).exclude(pk=obj.pk)
+    if model is Category:
+        others = others.filter(parent_id=obj.parent_id)
+    return others.exists()
+
+
 def transfer_ownership(obj, new_owner):
     """
     Übergibt ein Objekt an einen neuen Eigentümer. Der bisherige Eigentümer

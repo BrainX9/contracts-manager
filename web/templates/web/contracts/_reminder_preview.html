@@ -1,0 +1,9 @@
+{% load i18n %}{# Vorschau der Versandtage (Version 0.13.0), per HTMX bei jeder Änderung neu #}
+<div class="small rounded border px-3 py-2 bg-body-tertiary">
+  {% if preview_dates %}
+  <span class="fw-medium">{% translate "Emails on" %}:</span>
+  {% for day in preview_dates %}{{ day|date:"SHORT_DATE_FORMAT" }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if preview_more %} …{% endif %}
+  {% else %}
+  <span class="text-body-secondary">{% translate "Enter a date (or use the notice period) to see when the emails are sent. Example: 29 days before 30 June, then every 7 days, at most 3 emails – on 1, 8 and 15 June." %}</span>
+  {% endif %}
+</div>

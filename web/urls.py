@@ -3,6 +3,7 @@ from django.urls import path
 from django.views.generic import RedirectView
 
 from . import document_views, manage_views, views
+from .bulk_sharing import BulkSharingView
 
 urlpatterns = [
     path("", views.DashboardView.as_view(), name="dashboard"),
@@ -10,6 +11,8 @@ urlpatterns = [
     path("whats-new/", views.WhatsNewView.as_view(), name="whats_new"),
     path("whats-new/seen/", views.WhatsNewSeenView.as_view(), name="whats_new_seen"),
     path("contracts/", views.ContractListView.as_view(), name="contract_list"),
+    # Version 0.13.0: Freigaben für mehrere Einträge
+    path("contracts/sharing/", BulkSharingView.as_view(kind="contract"), name="contract_bulk_sharing"),
     path("contracts/new/", views.ContractCreateView.as_view(), name="contract_create"),
     path("contracts/link-options/", views.contract_link_options, name="contract_link_options"),
     path("contracts/<int:pk>/", views.ContractDetailView.as_view(), name="contract_detail"),
@@ -17,6 +20,10 @@ urlpatterns = [
     path("contracts/<int:pk>/delete/", views.ContractDeleteView.as_view(), name="contract_delete"),
     path("contracts/<int:pk>/sharing/", views.ContractSharingView.as_view(), name="contract_sharing"),
     path("contracts/<int:pk>/reminder/", views.ReminderView.as_view(), name="contract_reminder"),
+    path(
+        "contracts/<int:pk>/reminder/preview/", views.ReminderPreviewView.as_view(),
+        name="contract_reminder_preview",
+    ),
     path("contracts/<int:contract_pk>/costs/new/", views.CostEntryFormView.as_view(), name="cost_add"),
     path("costs/<int:pk>/edit/", views.CostEntryFormView.as_view(), name="cost_edit"),
     path("costs/<int:pk>/delete/", views.CostEntryDeleteView.as_view(), name="cost_delete"),
@@ -28,6 +35,7 @@ urlpatterns = [
     path("documents/<int:pk>/paperless/sync/", document_views.DocumentSyncView.as_view(), name="document_sync"),
     path("contracts/<int:pk>/documents/", document_views.document_section, name="document_section"),
     path("providers/", views.ProviderListView.as_view(), name="provider_list"),
+    path("providers/sharing/", BulkSharingView.as_view(kind="provider"), name="provider_bulk_sharing"),
     path("providers/new/", views.ProviderCreateView.as_view(), name="provider_create"),
     path("providers/<int:pk>/", views.ProviderDetailView.as_view(), name="provider_detail"),
     path("providers/<int:pk>/edit/", views.ProviderUpdateView.as_view(), name="provider_edit"),
@@ -39,12 +47,17 @@ urlpatterns = [
     path("media/documents/<path:name>", document_views.document_file, name="document_file"),
     path("media/payment_icons/<str:filename>", views.payment_method_icon, name="payment_method_icon"),
     path("consumers/", views.ConsumerListView.as_view(), name="consumer_list"),
+    path("consumers/sharing/", BulkSharingView.as_view(kind="consumer"), name="consumer_bulk_sharing"),
     path("consumers/new/", views.ConsumerCreateView.as_view(), name="consumer_create"),
     path("consumers/<int:pk>/", views.ConsumerDetailView.as_view(), name="consumer_detail"),
     path("consumers/<int:pk>/edit/", views.ConsumerUpdateView.as_view(), name="consumer_edit"),
     path("consumers/<int:pk>/delete/", views.ConsumerDeleteView.as_view(), name="consumer_delete"),
     path("consumers/<int:pk>/sharing/", views.ConsumerSharingView.as_view(), name="consumer_sharing"),
     path("payment-methods/", views.PaymentMethodListView.as_view(), name="payment_method_list"),
+    path(
+        "payment-methods/sharing/", BulkSharingView.as_view(kind="payment_method"),
+        name="payment_method_bulk_sharing",
+    ),
     path("payment-methods/new/", views.PaymentMethodCreateView.as_view(), name="payment_method_create"),
     path("payment-methods/<int:pk>/", views.PaymentMethodDetailView.as_view(), name="payment_method_detail"),
     path("payment-methods/<int:pk>/edit/", views.PaymentMethodUpdateView.as_view(), name="payment_method_edit"),
@@ -57,6 +70,7 @@ urlpatterns = [
         name="payment_method_sharing",
     ),
     path("categories/", views.CategoryListView.as_view(), name="category_list"),
+    path("categories/sharing/", BulkSharingView.as_view(kind="category"), name="category_bulk_sharing"),
     path("categories/new/", views.CategoryCreateView.as_view(), name="category_create"),
     path("categories/<int:pk>/", views.CategoryDetailView.as_view(), name="category_detail"),
     path("categories/<int:pk>/edit/", views.CategoryUpdateView.as_view(), name="category_edit"),

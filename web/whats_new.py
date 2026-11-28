@@ -74,6 +74,14 @@ ENTRIES = (
                "contract partner now take several values – for example “Me” and “Household” together. "
                "Contracts matching any of the ticked values are shown.")),
     )),
+    Entry("0.13.0", _("Notice periods and sharing several entries"), (
+        Item(_("Contracts have a notice period and an automatic renewal. The contract page shows until when "
+               "the current term runs and the last day to cancel – also after renewals.")),
+        Item(_("Reminders can use this date: for example the first email a month before, then every week, "
+               "three emails in total. After a renewal the reminder applies to the next period.")),
+        Item(_("In the lists you can tick several entries and share them in one step, or hand them over to "
+               "another owner.")),
+    )),
 )
 
 

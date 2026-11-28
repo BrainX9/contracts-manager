@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contracts Manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 19:40+0100\n"
+"POT-Creation-Date: 2026-11-28 21:27+0100\n"
 "PO-Revision-Date: 2026-11-06 22:30+0100\n"
 "Last-Translator: Contracts Manager\n"
 "Language-Team: German\n"
@@ -52,7 +52,7 @@ msgstr "Benutzer"
 msgid "title"
 msgstr "Titel"
 
-#: assistant/models.py:31 assistant/models.py:178 contracts/models.py:285
+#: assistant/models.py:31 assistant/models.py:178 contracts/models.py:301
 msgid "status"
 msgstr "Status"
 
@@ -65,7 +65,7 @@ msgid "toolset"
 msgstr "Werkzeuge"
 
 #: assistant/models.py:40 assistant/models.py:87 assistant/models.py:139
-#: assistant/models.py:181 contracts/models.py:431
+#: assistant/models.py:181 contracts/models.py:468
 msgid "created at"
 msgstr "angelegt am"
 
@@ -162,7 +162,7 @@ msgstr "E-Mail"
 msgid "no text found"
 msgstr "kein Text erkannt"
 
-#: assistant/models.py:129 contracts/models.py:423
+#: assistant/models.py:129 contracts/models.py:460
 msgid "file"
 msgstr "Datei"
 
@@ -182,7 +182,7 @@ msgstr "erkannter Text"
 msgid "recognised data"
 msgstr "erkannte Daten"
 
-#: assistant/models.py:137 contracts/models.py:448 contracts/models.py:559
+#: assistant/models.py:137 contracts/models.py:485 contracts/models.py:596
 msgid "document"
 msgstr "Dokument"
 
@@ -226,7 +226,7 @@ msgstr "freigegeben"
 msgid "rejected"
 msgstr "abgelehnt"
 
-#: assistant/models.py:168 contracts/models.py:441
+#: assistant/models.py:168 contracts/models.py:478
 msgid "failed"
 msgstr "fehlgeschlagen"
 
@@ -275,7 +275,7 @@ msgstr "Adresse"
 msgid "Email"
 msgstr "E-Mail"
 
-#: assistant/proposals.py:114 web/templates/web/providers/_results.html:22
+#: assistant/proposals.py:114 web/templates/web/providers/_results.html:24
 #: web/templates/web/providers/detail.html:38
 msgid "Customer number"
 msgstr "Kundennummer"
@@ -286,41 +286,41 @@ msgstr "Ansprechpartner"
 
 #: assistant/proposals.py:115 assistant/proposals.py:138
 #: assistant/proposals.py:186 web/templates/web/consumers/detail.html:25
-#: web/templates/web/contracts/detail.html:69
+#: web/templates/web/contracts/detail.html:82
 #: web/templates/web/providers/detail.html:55
 msgid "Notes"
 msgstr "Notizen"
 
 #: assistant/proposals.py:128 web/templates/web/categories/detail.html:18
-#: web/views.py:543
+#: web/views.py:546
 msgid "Main category"
 msgstr "Hauptkategorie"
 
-#: assistant/proposals.py:138 web/templates/web/consumers/_results.html:21
+#: assistant/proposals.py:138 web/templates/web/consumers/_results.html:23
 #: web/templates/web/consumers/detail.html:15
 msgid "Number"
 msgstr "Nummer"
 
-#: assistant/proposals.py:181 contracts/templates/emails/reminder.html:15
+#: assistant/proposals.py:181 contracts/templates/emails/reminder.html:19
 #: contracts/templates/emails/reminder.txt:6
-#: web/templates/web/contracts/_results.html:29
+#: web/templates/web/contracts/_results.html:31
 #: web/templates/web/contracts/detail.html:42
 #: web/templates/web/includes/contract_table.html:20
-#: web/templates/web/providers/_results.html:20 web/views.py:555
+#: web/templates/web/providers/_results.html:22 web/views.py:558
 msgid "Contract partner"
 msgstr "Vertragspartner"
 
-#: assistant/proposals.py:182 web/templates/web/categories/_results.html:18
-#: web/templates/web/contracts/_results.html:30
+#: assistant/proposals.py:182 web/templates/web/categories/_results.html:20
+#: web/templates/web/contracts/_results.html:32
 #: web/templates/web/contracts/detail.html:52
-#: web/templates/web/includes/contract_table.html:21 web/views.py:547
+#: web/templates/web/includes/contract_table.html:21 web/views.py:550
 msgid "Category"
 msgstr "Kategorie"
 
-#: assistant/proposals.py:182 web/templates/web/consumers/_results.html:20
-#: web/templates/web/contracts/_results.html:31
+#: assistant/proposals.py:182 web/templates/web/consumers/_results.html:22
+#: web/templates/web/contracts/_results.html:33
 #: web/templates/web/contracts/detail.html:54
-#: web/templates/web/includes/contract_table.html:22 web/views.py:549
+#: web/templates/web/includes/contract_table.html:22 web/views.py:552
 msgid "Consumer"
 msgstr "Verbraucher"
 
@@ -328,7 +328,7 @@ msgstr "Verbraucher"
 msgid "Start date"
 msgstr "Vertragsbeginn"
 
-#: assistant/proposals.py:183 contracts/templates/emails/reminder.html:18
+#: assistant/proposals.py:183 contracts/templates/emails/reminder.html:22
 #: contracts/templates/emails/reminder.txt:7
 #: web/templates/web/contracts/detail.html:49
 msgid "Contract number"
@@ -338,7 +338,7 @@ msgstr "Vertragsnummer"
 msgid "Short description"
 msgstr "Kurzbeschreibung"
 
-#: assistant/proposals.py:185 contracts/admin.py:531
+#: assistant/proposals.py:185 contracts/admin.py:534
 #: web/templates/web/contracts/detail.html:60
 #: web/templates/web/contracts/form.html:35
 msgid "Term"
@@ -359,7 +359,7 @@ msgid "Document"
 msgstr "Dokument"
 
 #: assistant/proposals.py:205 contracts/templates/emails/reminder.txt:5
-#: web/templates/web/contracts/_results.html:28
+#: web/templates/web/contracts/_results.html:30
 #: web/templates/web/includes/contract_table.html:19
 #: web/templates/web/manage/reminders.html:19
 msgid "Contract"
@@ -703,8 +703,8 @@ msgstr "Eigentümer und Freigaben"
 msgid "main category"
 msgstr "Hauptkategorie"
 
-#: contracts/admin.py:340 contracts/admin.py:443 contracts/admin.py:451
-#: contracts/models.py:415 web/templates/web/providers/detail.html:41
+#: contracts/admin.py:340 contracts/admin.py:446 contracts/admin.py:454
+#: contracts/models.py:452 web/templates/web/providers/detail.html:41
 msgid "Paperless"
 msgstr "Paperless"
 
@@ -712,58 +712,58 @@ msgstr "Paperless"
 msgid "Open document"
 msgstr "Dokument öffnen"
 
-#: contracts/admin.py:434 contracts/admin.py:528 web/templates/web/base.html:71
+#: contracts/admin.py:437 contracts/admin.py:531 web/templates/web/base.html:71
 #: web/templates/web/contracts/form.html:22
 #: web/templates/web/providers/form.html:21
 msgid "Master data"
 msgstr "Stammdaten"
 
-#: contracts/admin.py:437 contracts/admin.py:455
+#: contracts/admin.py:440 contracts/admin.py:458
 #: web/templates/web/providers/form.html:44
 msgid "Logo"
 msgstr "Logo"
 
-#: contracts/admin.py:440
+#: contracts/admin.py:443
 msgid "Contact details"
 msgstr "Kontaktdaten"
 
-#: contracts/admin.py:446 contracts/models.py:42 contracts/models.py:612
+#: contracts/admin.py:449 contracts/models.py:42 contracts/models.py:657
 msgid "Other"
 msgstr "Sonstiges"
 
-#: contracts/admin.py:453
+#: contracts/admin.py:456
 msgid "Open documents"
 msgstr "Dokumente öffnen"
 
-#: contracts/admin.py:498 web/templates/web/payment_methods/form.html:24
+#: contracts/admin.py:501 web/templates/web/payment_methods/form.html:24
 msgid "Icon"
 msgstr "Icon"
 
-#: contracts/admin.py:534 web/templates/web/contracts/form.html:74
+#: contracts/admin.py:540 web/templates/web/contracts/form.html:80
 #: web/templates/web/providers/form.html:58
 msgid "Information"
 msgstr "Informationen"
 
-#: contracts/admin.py:539
+#: contracts/admin.py:545
 msgid "Paperless (partner)"
 msgstr "Paperless (Partner)"
 
-#: contracts/admin.py:546 web/templates/web/contracts/detail.html:45
+#: contracts/admin.py:552 web/templates/web/contracts/detail.html:45
 #: web/templates/web/providers/detail.html:44
 msgid "Open partner documents"
 msgstr "Dokumente des Partners öffnen"
 
-#: contracts/admin.py:548 web/templates/web/contracts/_results.html:32
+#: contracts/admin.py:554 web/templates/web/contracts/_results.html:34
 msgid "Current amount"
 msgstr "Aktueller Betrag"
 
-#: contracts/admin.py:555 web/templates/web/contracts/_results.html:46
+#: contracts/admin.py:561 web/templates/web/contracts/_results.html:49
 msgid "No costs"
 msgstr "Keine Kosten"
 
-#: contracts/apps.py:117 web/templates/web/base.html:62
-#: web/templates/web/categories/_results.html:19
-#: web/templates/web/consumers/_results.html:22
+#: contracts/apps.py:117 web/bulk_sharing.py:39 web/templates/web/base.html:62
+#: web/templates/web/categories/_results.html:21
+#: web/templates/web/consumers/_results.html:24
 #: web/templates/web/contracts/cost_form.html:7
 #: web/templates/web/contracts/detail.html:7
 #: web/templates/web/contracts/document_form.html:7
@@ -775,8 +775,8 @@ msgstr "Keine Kosten"
 #: web/templates/web/includes/contract_table.html:6
 #: web/templates/web/manage/system.html:22
 #: web/templates/web/manage/users/detail.html:74
-#: web/templates/web/payment_methods/_results.html:21
-#: web/templates/web/providers/_results.html:23 web/views.py:852
+#: web/templates/web/payment_methods/_results.html:23
+#: web/templates/web/providers/_results.html:25 web/views.py:891
 msgid "Contracts"
 msgstr "Verträge"
 
@@ -924,7 +924,7 @@ msgid "owner"
 msgstr "Eigentümer"
 
 #: contracts/models.py:70 contracts/models.py:125 contracts/models.py:185
-#: contracts/models.py:208 contracts/models.py:247 contracts/models.py:420
+#: contracts/models.py:208 contracts/models.py:247 contracts/models.py:457
 msgid "name"
 msgstr "Name"
 
@@ -953,7 +953,7 @@ msgid "contact person"
 msgstr "Ansprechpartner"
 
 #: contracts/models.py:78 contracts/models.py:189 contracts/models.py:268
-#: contracts/models.py:430 contracts/models.py:555
+#: contracts/models.py:467 contracts/models.py:592
 msgid "notes"
 msgstr "Notizen"
 
@@ -1029,7 +1029,7 @@ msgstr "Zahlungsmethoden"
 
 #: contracts/models.py:242 web/templates/web/contracts/_reminder.html:17
 #: web/templates/web/manage/reminders.html:8
-#: web/templates/web/manage/reminders.html:38
+#: web/templates/web/manage/reminders.html:42
 msgid "Active"
 msgstr "Aktiv"
 
@@ -1069,68 +1069,100 @@ msgstr "Laufzeit"
 msgid "term unit"
 msgstr "Laufzeiteinheit"
 
-#: contracts/models.py:274
+#: contracts/models.py:274 contracts/models.py:287 contracts/models.py:295
 msgid "days"
 msgstr "Tage"
 
-#: contracts/models.py:275
+#: contracts/models.py:275 contracts/models.py:287 contracts/models.py:295
 msgid "weeks"
 msgstr "Wochen"
 
-#: contracts/models.py:276
+#: contracts/models.py:276 contracts/models.py:287 contracts/models.py:295
 msgid "months"
 msgstr "Monate"
 
-#: contracts/models.py:277
+#: contracts/models.py:277 contracts/models.py:296
 msgid "quarters"
 msgstr "Quartale"
 
-#: contracts/models.py:278
+#: contracts/models.py:278 contracts/models.py:296
 msgid "years"
 msgstr "Jahre"
 
+#: contracts/models.py:284
+msgid "notice period"
+msgstr "Kündigungsfrist"
+
 #: contracts/models.py:286
+msgid "notice period unit"
+msgstr "Einheit der Kündigungsfrist"
+
+#: contracts/models.py:290
+msgid "automatic renewal"
+msgstr "Automatische Verlängerung"
+
+#: contracts/models.py:291
+msgid "Period by which the contract renews itself after the term, if not cancelled."
+msgstr "Zeitraum, um den sich der Vertrag nach der Laufzeit verlängert, wenn er nicht gekündigt wird."
+
+#: contracts/models.py:294
+msgid "renewal unit"
+msgstr "Einheit der Verlängerung"
+
+#: contracts/models.py:302
 msgid "cancelled as of"
 msgstr "gekündigt zum"
 
-#: contracts/models.py:291
+#: contracts/models.py:307
 msgid "predecessor contract"
 msgstr "Vorgängervertrag"
 
-#: contracts/models.py:352 web/forms.py:317
+#: contracts/models.py:368 web/forms.py:318
 msgid "A contract cannot follow itself, not even indirectly."
 msgstr ""
 "Ein Vertrag kann nicht auf sich selbst folgen, auch nicht über andere "
 "Verträge."
 
-#: contracts/models.py:358
+#: contracts/models.py:374
 msgid "Term and term unit must either both be set or both be empty."
 msgstr ""
 "Laufzeit und Laufzeiteinheit müssen entweder beide ausgefüllt oder beide "
 "leer sein."
 
-#: contracts/models.py:401 contracts/models.py:418 contracts/models.py:539
-#: contracts/models.py:615
+#: contracts/models.py:378
+msgid "Notice period and unit must either both be set or both be empty."
+msgstr "Kündigungsfrist und Einheit müssen entweder beide gesetzt oder beide leer sein."
+
+#: contracts/models.py:380
+msgid "Renewal and unit must either both be set or both be empty."
+msgstr "Verlängerung und Einheit müssen entweder beide gesetzt oder beide leer sein."
+
+#: contracts/models.py:382
+msgid "The renewal must be at least 1."
+msgstr "Die Verlängerung muss mindestens 1 sein."
+
+#: contracts/models.py:438 contracts/models.py:455 contracts/models.py:576
+#: contracts/models.py:660
 msgid "contract"
 msgstr "Vertrag"
 
-#: contracts/models.py:402
+#: contracts/models.py:439
 msgid "contracts"
 msgstr "Verträge"
 
-#: contracts/models.py:414
+#: contracts/models.py:451
 msgid "Local"
 msgstr "Lokal"
 
-#: contracts/models.py:421
+#: contracts/models.py:458
 msgid "source"
 msgstr "Quelle"
 
-#: contracts/models.py:427
+#: contracts/models.py:464
 msgid "document ID (Paperless)"
 msgstr "Dokument-ID (Paperless)"
 
-#: contracts/models.py:428
+#: contracts/models.py:465
 msgid ""
 "ID of the document in Paperless-ngx (shown in its address, e.g. /documents/"
 "123/details)."
@@ -1138,221 +1170,256 @@ msgstr ""
 "ID des Dokuments in Paperless-ngx (steht in der Adresse, z. B. /documents/"
 "123/details)."
 
-#: contracts/models.py:434
+#: contracts/models.py:471
 msgid "created by"
 msgstr "angelegt von"
 
-#: contracts/models.py:441
+#: contracts/models.py:478
 msgid "transferring"
 msgstr "wird übertragen"
 
-#: contracts/models.py:449
+#: contracts/models.py:486
 msgid "documents"
 msgstr "Dokumente"
 
-#: contracts/models.py:526
+#: contracts/models.py:563
 msgid "Please choose a file."
 msgstr "Bitte wähle eine Datei aus."
 
-#: contracts/models.py:529
+#: contracts/models.py:566
 msgid "A Paperless document has no file."
 msgstr "Ein Paperless-Dokument hat keine Datei."
 
-#: contracts/models.py:531
+#: contracts/models.py:568
 msgid "Please enter the document ID from Paperless."
 msgstr "Bitte gib die Dokument-ID aus Paperless an."
 
-#: contracts/models.py:541
+#: contracts/models.py:578
 msgid "amount"
 msgstr "Betrag"
 
-#: contracts/models.py:542
+#: contracts/models.py:579
 msgid "valid from"
 msgstr "Gültig ab"
 
-#: contracts/models.py:544
+#: contracts/models.py:581
 msgid "payment interval"
 msgstr "Zahlweise"
 
-#: contracts/models.py:547
+#: contracts/models.py:584
 msgid "weekly"
 msgstr "wöchentlich"
 
-#: contracts/models.py:548
+#: contracts/models.py:585
 msgid "monthly"
 msgstr "monatlich"
 
-#: contracts/models.py:549
+#: contracts/models.py:586
 msgid "quarterly"
 msgstr "quartalsweise"
 
-#: contracts/models.py:550
+#: contracts/models.py:587
 msgid "yearly"
 msgstr "jährlich"
 
-#: contracts/models.py:559
+#: contracts/models.py:596
 msgid "e.g. invoice or notice of a price change"
 msgstr "z. B. Rechnung oder Preisanpassung"
 
-#: contracts/models.py:563
+#: contracts/models.py:600
 #, python-format
 msgid "%(contract)s – %(amount)s from %(date)s"
 msgstr "%(contract)s – %(amount)s ab %(date)s"
 
-#: contracts/models.py:570
+#: contracts/models.py:607
 msgid "The document belongs to another contract."
 msgstr "Das Dokument gehört zu einem anderen Vertrag."
 
-#: contracts/models.py:589
+#: contracts/models.py:626
 msgid "cost entry"
 msgstr "Kosteneintrag"
 
-#: contracts/models.py:590
+#: contracts/models.py:627
 msgid "cost entries"
 msgstr "Kosteneinträge"
 
-#: contracts/models.py:610
+#: contracts/models.py:651
+msgid "Fixed date"
+msgstr "Festes Datum"
+
+#: contracts/models.py:652
+msgid "Notice period of the contract"
+msgstr "Kündigungsfrist des Vertrags"
+
+#: contracts/models.py:655
 msgid "Cancellation"
 msgstr "Kündigung"
 
-#: contracts/models.py:611
+#: contracts/models.py:656
 msgid "Contract review"
 msgstr "Vertragsüberprüfung"
 
-#: contracts/models.py:617
+#: contracts/models.py:662
 msgid "reminder active"
 msgstr "Erinnerung aktiv"
 
-#: contracts/models.py:618
+#: contracts/models.py:663
+msgid "remind about"
+msgstr "Erinnern an"
+
+#: contracts/models.py:664
 msgid "reminder date"
 msgstr "Datum Erinnerung"
 
-#: contracts/models.py:620
-msgid "remind in advance"
-msgstr "Erinnerung zuvor"
+#: contracts/models.py:666
+msgid "first email"
+msgstr "Erste E-Mail"
 
-#: contracts/models.py:624
-msgid "Days before the reminder date from which an email is sent every day."
-msgstr ""
-"So viele Tage vor dem Erinnerungsdatum wird täglich eine E-Mail verschickt."
+#: contracts/models.py:669
+msgid "Days before the date."
+msgstr "Tage vor dem Datum."
 
-#: contracts/models.py:626
+#: contracts/models.py:674
+msgid "then every"
+msgstr "Dann alle"
+
+#: contracts/models.py:676
+msgid "Days between the emails."
+msgstr "Tage zwischen den E-Mails."
+
+#: contracts/models.py:679
+msgid "at most"
+msgstr "Höchstens"
+
+#: contracts/models.py:681
+msgid "Number of emails. Empty: until the date."
+msgstr "Anzahl der E-Mails. Leer: bis zum Datum."
+
+#: contracts/models.py:683
 msgid "reason"
 msgstr "Grund"
 
-#: contracts/models.py:627
+#: contracts/models.py:684
 msgid "note"
 msgstr "Hinweis"
 
-#: contracts/models.py:627
+#: contracts/models.py:684
 msgid "Included in the email."
 msgstr "Wird in der E-Mail mitgeschickt."
 
-#: contracts/models.py:629
+#: contracts/models.py:686
 msgid "recipients"
 msgstr "Empfänger"
 
-#: contracts/models.py:632
+#: contracts/models.py:689
 msgid "last sent on"
 msgstr "zuletzt verschickt am"
 
-#: contracts/models.py:633
+#: contracts/models.py:690
 msgid "completed on"
 msgstr "erledigt am"
 
-#: contracts/models.py:636
+#: contracts/models.py:693
 msgid "reminder"
 msgstr "Erinnerung"
 
-#: contracts/models.py:637
+#: contracts/models.py:694
 msgid "reminders"
 msgstr "Erinnerungen"
 
-#: contracts/models.py:682
+#: contracts/models.py:780
 msgid "Please enter a reminder date."
 msgstr "Bitte gib ein Erinnerungsdatum an."
 
-#: contracts/models.py:684
+#: contracts/models.py:782
 msgid "The reminder date must not be in the past."
 msgstr "Das Erinnerungsdatum darf nicht in der Vergangenheit liegen."
 
-#: contracts/models.py:697
+#: contracts/models.py:787
+msgid "For this the contract needs a start date, a term and a notice period."
+msgstr "Dafür braucht der Vertrag einen Vertragsbeginn, eine Laufzeit und eine Kündigungsfrist."
+
+#: contracts/models.py:791
+msgid "The notice period of this contract has already passed and it does not renew itself."
+msgstr "Die Kündigungsfrist dieses Vertrags ist schon abgelaufen, und er verlängert sich nicht automatisch."
+
+#: contracts/models.py:805
 msgid "contract partner share (user)"
 msgstr "Freigabe Vertragspartner (Benutzer)"
 
-#: contracts/models.py:698
+#: contracts/models.py:806
 msgid "contract partner shares (users)"
 msgstr "Freigaben Vertragspartner (Benutzer)"
 
-#: contracts/models.py:705
+#: contracts/models.py:813
 msgid "contract partner share (group)"
 msgstr "Freigabe Vertragspartner (Gruppe)"
 
-#: contracts/models.py:706
+#: contracts/models.py:814
 msgid "contract partner shares (groups)"
 msgstr "Freigaben Vertragspartner (Gruppen)"
 
-#: contracts/models.py:713
+#: contracts/models.py:821
 msgid "category share (user)"
 msgstr "Freigabe Kategorie (Benutzer)"
 
-#: contracts/models.py:714
+#: contracts/models.py:822
 msgid "category shares (users)"
 msgstr "Freigaben Kategorie (Benutzer)"
 
-#: contracts/models.py:721
+#: contracts/models.py:829
 msgid "category share (group)"
 msgstr "Freigabe Kategorie (Gruppe)"
 
-#: contracts/models.py:722
+#: contracts/models.py:830
 msgid "category shares (groups)"
 msgstr "Freigaben Kategorie (Gruppen)"
 
-#: contracts/models.py:729
+#: contracts/models.py:837
 msgid "consumer share (user)"
 msgstr "Freigabe Verbraucher (Benutzer)"
 
-#: contracts/models.py:730
+#: contracts/models.py:838
 msgid "consumer shares (users)"
 msgstr "Freigaben Verbraucher (Benutzer)"
 
-#: contracts/models.py:737
+#: contracts/models.py:845
 msgid "consumer share (group)"
 msgstr "Freigabe Verbraucher (Gruppe)"
 
-#: contracts/models.py:738
+#: contracts/models.py:846
 msgid "consumer shares (groups)"
 msgstr "Freigaben Verbraucher (Gruppen)"
 
-#: contracts/models.py:745
+#: contracts/models.py:853
 msgid "payment method share (user)"
 msgstr "Freigabe Zahlungsmethode (Benutzer)"
 
-#: contracts/models.py:746
+#: contracts/models.py:854
 msgid "payment method shares (users)"
 msgstr "Freigaben Zahlungsmethode (Benutzer)"
 
-#: contracts/models.py:753
+#: contracts/models.py:861
 msgid "payment method share (group)"
 msgstr "Freigabe Zahlungsmethode (Gruppe)"
 
-#: contracts/models.py:754
+#: contracts/models.py:862
 msgid "payment method shares (groups)"
 msgstr "Freigaben Zahlungsmethode (Gruppen)"
 
-#: contracts/models.py:761
+#: contracts/models.py:869
 msgid "contract share (user)"
 msgstr "Freigabe Vertrag (Benutzer)"
 
-#: contracts/models.py:762
+#: contracts/models.py:870
 msgid "contract shares (users)"
 msgstr "Freigaben Vertrag (Benutzer)"
 
-#: contracts/models.py:769
+#: contracts/models.py:877
 msgid "contract share (group)"
 msgstr "Freigabe Vertrag (Gruppe)"
 
-#: contracts/models.py:770
+#: contracts/models.py:878
 msgid "contract shares (groups)"
 msgstr "Freigaben Vertrag (Gruppen)"
 
@@ -1493,6 +1560,53 @@ msgstr[1] ""
 "%(count)s von %(total)s Verträgen mit aktuellen Kosten, auf Monatsbasis "
 "umgerechnet"
 
+#: contracts/templates/emails/_reminder_footer.txt:1
+msgid "This is the last email for this notice period. If the contract renews itself, the reminder applies to the next period."
+msgstr "Das ist die letzte E-Mail für diese Kündigungsfrist. Verlängert sich der Vertrag, gilt die Erinnerung für die nächste Periode."
+
+#: contracts/templates/emails/_reminder_footer.txt:1
+msgid "You will receive further emails until the last day to cancel."
+msgstr "Bis zum letzten Tag für die Kündigung bekommst du weitere E-Mails."
+
+#: contracts/templates/emails/_reminder_footer.txt:1
+msgid "This is the last reminder. It has now been switched off."
+msgstr "Das ist die letzte Erinnerung. Sie ist jetzt ausgeschaltet."
+
+#: contracts/templates/emails/_reminder_footer.txt:1
+msgid "This is the last email for this reminder."
+msgstr "Das ist die letzte E-Mail zu dieser Erinnerung."
+
+#: contracts/templates/emails/_reminder_footer.txt:1
+msgid ""
+"You will receive this reminder every day up to and including the reminder "
+"date."
+msgstr ""
+"Du bekommst diese Erinnerung täglich bis einschließlich zum Erinnerungsdatum."
+
+#: contracts/templates/emails/_reminder_footer.txt:1
+msgid "You will receive further emails until the reminder date."
+msgstr "Bis zum Erinnerungsdatum bekommst du weitere E-Mails."
+
+#: contracts/templates/emails/_reminder_intro.txt:1
+#, python-format
+msgid "the last day to cancel this contract is %(date)s."
+msgstr "der letzte Tag für die Kündigung dieses Vertrags ist der %(date)s."
+
+#: contracts/templates/emails/_reminder_intro.txt:1
+#, python-format
+msgid "today is the reminder date for this contract (%(reason)s)."
+msgstr "heute ist das Erinnerungsdatum für diesen Vertrag (%(reason)s)."
+
+#: contracts/templates/emails/_reminder_intro.txt:1
+#, python-format
+msgid "the reminder date for this contract (%(reason)s) is in %(days)s day."
+msgid_plural ""
+"the reminder date for this contract (%(reason)s) is in %(days)s days."
+msgstr[0] ""
+"das Erinnerungsdatum für diesen Vertrag (%(reason)s) ist in %(days)s Tag."
+msgstr[1] ""
+"das Erinnerungsdatum für diesen Vertrag (%(reason)s) ist in %(days)s Tagen."
+
 #: contracts/templates/emails/base.html:28
 msgid "This email was sent automatically by Contracts Manager."
 msgstr "Diese E-Mail wurde automatisch von Contracts Manager verschickt."
@@ -1588,62 +1702,45 @@ msgstr ""
 msgid "Reminder"
 msgstr "Erinnerung"
 
-#: contracts/templates/emails/reminder.html:8
-#: contracts/templates/emails/reminder.txt:3
-#, python-format
-msgid "today is the reminder date for this contract (%(reason)s)."
-msgstr "heute ist das Erinnerungsdatum für diesen Vertrag (%(reason)s)."
-
-#: contracts/templates/emails/reminder.html:8
-#: contracts/templates/emails/reminder.txt:3
-#, python-format
-msgid "the reminder date for this contract (%(reason)s) is in %(days)s day."
-msgid_plural ""
-"the reminder date for this contract (%(reason)s) is in %(days)s days."
-msgstr[0] ""
-"das Erinnerungsdatum für diesen Vertrag (%(reason)s) ist in %(days)s Tag."
-msgstr[1] ""
-"das Erinnerungsdatum für diesen Vertrag (%(reason)s) ist in %(days)s Tagen."
-
 #: contracts/templates/emails/reminder.html:11
 #: contracts/templates/emails/reminder.txt:9
-#: web/templates/web/contracts/_reminder.html:23
+#: web/templates/web/contracts/_reminder.html:28
+#: web/templates/web/contracts/detail.html:72
+msgid "Cancel by"
+msgstr "Kündigen bis"
+
+#: contracts/templates/emails/reminder.html:11
+#: contracts/templates/emails/reminder.txt:10
+#: web/templates/web/contracts/_reminder.html:28
 #: web/templates/web/manage/reminders.html:20
 msgid "Reminder date"
 msgstr "Datum Erinnerung"
 
-#: contracts/templates/emails/reminder.html:13
-#: web/templates/web/contracts/_results.html:27
+#: contracts/templates/emails/reminder.html:14
+#: contracts/templates/emails/reminder.txt:10
+#: web/templates/web/contracts/detail.html:68
+msgid "Current term until"
+msgstr "Laufzeit bis"
+
+#: contracts/templates/emails/reminder.html:17
+#: web/templates/web/contracts/_results.html:29
 #: web/templates/web/contracts/detail.html:29
 msgid "Reference"
 msgstr "Referenz"
 
-#: contracts/templates/emails/reminder.html:21
+#: contracts/templates/emails/reminder.html:25
 #: contracts/templates/emails/reminder.txt:8
 #: web/templates/web/manage/reminders.html:21
 msgid "Reason"
 msgstr "Grund"
 
-#: contracts/templates/emails/reminder.html:28
-#: contracts/templates/emails/reminder.txt:14
+#: contracts/templates/emails/reminder.html:32
+#: contracts/templates/emails/reminder.txt:15
 msgid "Open contract"
 msgstr "Vertrag öffnen"
 
-#: contracts/templates/emails/reminder.html:31
-#: contracts/templates/emails/reminder.txt:16
-msgid "This is the last reminder. It has now been switched off."
-msgstr "Das ist die letzte Erinnerung. Sie ist jetzt ausgeschaltet."
-
-#: contracts/templates/emails/reminder.html:31
-#: contracts/templates/emails/reminder.txt:16
-msgid ""
-"You will receive this reminder every day up to and including the reminder "
-"date."
-msgstr ""
-"Du bekommst diese Erinnerung täglich bis einschließlich zum Erinnerungsdatum."
-
-#: contracts/templates/emails/reminder.txt:11
-#: web/templates/web/contracts/_reminder.html:31
+#: contracts/templates/emails/reminder.txt:12
+#: web/templates/web/contracts/_reminder.html:41
 msgid "Note"
 msgstr "Hinweis"
 
@@ -1742,6 +1839,96 @@ msgstr ""
 msgid "Web interface"
 msgstr "Oberfläche"
 
+#: web/bulk_sharing.py:31 web/bulk_sharing.py:58
+#: web/templates/web/includes/bulk_sharing_rows.html:10
+msgid "Unchanged"
+msgstr "Unverändert"
+
+#: web/bulk_sharing.py:32 web/forms.py:624
+#: web/templates/web/includes/bulk_sharing_rows.html:11
+#: web/templates/web/includes/sharing_rows.html:8
+msgid "No access"
+msgstr "Kein Zugriff"
+
+#: web/bulk_sharing.py:33 web/forms.py:625
+#: web/templates/web/includes/bulk_sharing_rows.html:12
+#: web/templates/web/includes/sharing_rows.html:9
+msgid "Reader"
+msgstr "Leser"
+
+#: web/bulk_sharing.py:34 web/forms.py:626
+#: web/templates/web/includes/bulk_sharing_rows.html:13
+#: web/templates/web/includes/sharing_rows.html:10
+msgid "Editor"
+msgstr "Bearbeiter"
+
+#: web/bulk_sharing.py:40 web/templates/web/base.html:74
+#: web/templates/web/manage/users/detail.html:75
+#: web/templates/web/providers/detail.html:7
+#: web/templates/web/providers/form.html:7
+#: web/templates/web/providers/list.html:3
+#: web/templates/web/providers/list.html:6 web/views.py:1187
+msgid "Contract partners"
+msgstr "Vertragspartner"
+
+#: web/bulk_sharing.py:41 web/templates/web/base.html:78
+#: web/templates/web/categories/detail.html:7
+#: web/templates/web/categories/form.html:7
+#: web/templates/web/categories/list.html:3
+#: web/templates/web/categories/list.html:6
+#: web/templates/web/manage/users/detail.html:76 web/views.py:1414
+msgid "Categories"
+msgstr "Kategorien"
+
+#: web/bulk_sharing.py:42 web/templates/web/base.html:82
+#: web/templates/web/consumers/detail.html:7
+#: web/templates/web/consumers/form.html:7
+#: web/templates/web/consumers/list.html:3
+#: web/templates/web/consumers/list.html:6
+#: web/templates/web/manage/users/detail.html:77 web/views.py:1240
+msgid "Consumers"
+msgstr "Verbraucher"
+
+#: web/bulk_sharing.py:43 web/templates/web/base.html:86
+#: web/templates/web/manage/users/detail.html:78
+#: web/templates/web/payment_methods/detail.html:7
+#: web/templates/web/payment_methods/form.html:7
+#: web/templates/web/payment_methods/list.html:3
+#: web/templates/web/payment_methods/list.html:6 web/views.py:1308
+msgid "Payment methods"
+msgstr "Zahlungsmethoden"
+
+#: web/bulk_sharing.py:53 web/manage_forms.py:138
+msgid "New owner"
+msgstr "Neuer Eigentümer"
+
+#: web/bulk_sharing.py:99
+msgid "Choose at least one change."
+msgstr "Wähle mindestens eine Änderung."
+
+#: web/bulk_sharing.py:157
+msgid "Select at least one entry that you may share."
+msgstr "Wähle mindestens einen Eintrag aus, den du freigeben darfst."
+
+#: web/bulk_sharing.py:174
+#, python-format
+msgid "The sharing settings of %(count)s entries have been saved."
+msgstr "Die Freigaben von %(count)s Einträgen wurden gespeichert."
+
+#: web/bulk_sharing.py:179
+#, python-format
+msgid "Skipped because you may not share them: %(names)s"
+msgstr "Übersprungen, weil du sie nicht freigeben darfst: %(names)s"
+
+#: web/bulk_sharing.py:184
+#, python-format
+msgid ""
+"Ownership was not transferred because the new owner already has an entry "
+"with the same name: %(names)s"
+msgstr ""
+"Eigentum nicht übertragen, weil der neue Eigentümer schon einen Eintrag mit "
+"demselben Namen hat: %(names)s"
+
 #: web/document_views.py:122
 msgid "The document has been saved."
 msgstr "Das Dokument wurde gespeichert."
@@ -1754,7 +1941,7 @@ msgstr "Das Dokument wurde gelöscht."
 msgid "The document is being transferred to Paperless."
 msgstr "Das Dokument wird an Paperless übertragen."
 
-#: web/forms.py:31
+#: web/forms.py:30
 msgid ""
 "Markdown is supported: **bold**, *italic*, lists with “-”, headings with "
 "“#”, links as [text](https://example.com) and tables."
@@ -1762,144 +1949,139 @@ msgstr ""
 "Markdown wird unterstützt: **fett**, *kursiv*, Listen mit „-“, Überschriften "
 "mit „#“, Links als [Text](https://example.com) und Tabellen."
 
-#: web/forms.py:108 web/forms.py:136
+#: web/forms.py:107 web/forms.py:135
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: web/forms.py:109
+#: web/forms.py:108
 msgid "Optional; needed for a forgotten password and for reminders."
 msgstr "Optional; nötig für „Passwort vergessen“ und für Erinnerungen."
 
-#: web/forms.py:118 web/forms.py:153 web/manage_forms.py:67
+#: web/forms.py:117 web/forms.py:152 web/manage_forms.py:67
 msgid "This email address is already used by another account."
 msgstr "Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet."
 
-#: web/forms.py:138
+#: web/forms.py:137
 msgid "Used for reminders and to reset your password."
 msgstr "Für Erinnerungen und zum Zurücksetzen des Passworts."
 
-#: web/forms.py:257
+#: web/forms.py:256
 msgid "successor contract"
 msgstr "Nachfolgevertrag"
 
-#: web/forms.py:274
+#: web/forms.py:275
 msgid "Archived contracts are not counted in totals and send no reminders."
 msgstr ""
 "Archivierte Verträge zählen nicht in Summen und verschicken keine "
 "Erinnerungen."
 
-#: web/forms.py:275
+#: web/forms.py:276
 msgid "The date on which the cancellation takes effect."
 msgstr "Das Datum, zu dem die Kündigung wirksam wird."
 
-#: web/forms.py:295 web/templates/web/contracts/_link_options.html:1
+#: web/forms.py:296 web/templates/web/contracts/_link_options.html:1
 msgid "– none –"
 msgstr "– keiner –"
 
-#: web/forms.py:301
+#: web/forms.py:302
 msgid "Linked to a contract you cannot edit; it stays as it is."
 msgstr ""
 "Verknüpft mit einem Vertrag, den du nicht bearbeiten darfst; die Verknüpfung "
 "bleibt, wie sie ist."
 
-#: web/forms.py:311
+#: web/forms.py:312
 msgid "The successor cannot also be the predecessor."
 msgstr "Der Nachfolger kann nicht zugleich der Vorgänger sein."
 
-#: web/forms.py:346
+#: web/forms.py:347
 msgid "Remove logo"
 msgstr "Logo entfernen"
 
-#: web/forms.py:363
+#: web/forms.py:364
 msgid "The owner already has a contract partner with this name."
 msgstr "Der Eigentümer hat bereits einen Vertragspartner mit diesem Namen."
 
-#: web/forms.py:389
+#: web/forms.py:390
 msgid "The owner already has a consumer with this name."
 msgstr "Der Eigentümer hat bereits einen Verbraucher mit diesem Namen."
 
-#: web/forms.py:400
+#: web/forms.py:401
 msgid "Remove icon"
 msgstr "Icon entfernen"
 
-#: web/forms.py:410
+#: web/forms.py:411
 msgid "The owner already has a payment method with this name."
 msgstr "Der Eigentümer hat bereits eine Zahlungsmethode mit diesem Namen."
 
-#: web/forms.py:434
+#: web/forms.py:435
 msgid "The owner already has a category with this name in this main category."
 msgstr ""
 "Der Eigentümer hat bereits eine Kategorie mit diesem Namen in dieser "
 "Hauptkategorie."
 
-#: web/forms.py:445
+#: web/forms.py:446
 msgid "– none (this is a main category) –"
 msgstr "– keine (dies ist eine Hauptkategorie) –"
 
-#: web/forms.py:446
+#: web/forms.py:447
 msgid "Leave empty for a main category."
 msgstr "Für eine Hauptkategorie leer lassen."
 
-#: web/forms.py:470
+#: web/forms.py:471
 msgid "No document"
 msgstr "Kein Dokument"
 
-#: web/forms.py:501
+#: web/forms.py:502
 msgid "Leave empty to use the file name."
 msgstr "Leer lassen, um den Dateinamen zu verwenden."
 
-#: web/forms.py:502
+#: web/forms.py:503
 #, python-format
 msgid "PDF, images, Office documents, text or emails, up to %(size)s."
 msgstr "PDF, Bilder, Office-Dokumente, Text oder E-Mails, bis %(size)s."
 
-#: web/forms.py:520
+#: web/forms.py:521
 msgid "Optional: the same document in Paperless. The local file stays."
 msgstr ""
 "Optional: dasselbe Dokument in Paperless. Die Datei hier bleibt erhalten."
 
-#: web/forms.py:545
+#: web/forms.py:546
 msgid "Please enter a name."
 msgstr "Bitte gib einen Namen an."
 
-#: web/forms.py:551
+#: web/forms.py:552
 msgid "This Paperless document is already linked to this contract."
 msgstr "Dieses Paperless-Dokument ist bereits mit diesem Vertrag verknüpft."
 
-#: web/forms.py:582
-#, python-format
-msgid "%(days)s day"
-msgid_plural "%(days)s days"
-msgstr[0] "%(days)s Tag"
-msgstr[1] "%(days)s Tage"
+#: web/forms.py:595
+msgid "Only for “Fixed date”."
+msgstr "Nur für „Festes Datum“."
 
-#: web/forms.py:590 web/templates/web/manage/system.html:109
+#: web/forms.py:611 web/templates/web/manage/system.html:109
 msgid "no email address"
 msgstr "keine E-Mail-Adresse"
 
-#: web/forms.py:597
+#: web/forms.py:618
 msgid "Please select at least one recipient with an email address."
 msgstr "Bitte wähle mindestens einen Empfänger mit E-Mail-Adresse."
 
-#: web/forms.py:603 web/templates/web/includes/sharing_rows.html:8
-msgid "No access"
-msgstr "Kein Zugriff"
-
-#: web/forms.py:604 web/templates/web/includes/sharing_rows.html:9
-msgid "Reader"
-msgstr "Leser"
-
-#: web/forms.py:605 web/templates/web/includes/sharing_rows.html:10
-msgid "Editor"
-msgstr "Bearbeiter"
-
-#: web/forms.py:615 web/templates/web/includes/access_card.html:6
+#: web/forms.py:636 web/templates/web/bulk_sharing.html:24
+#: web/templates/web/bulk_sharing.html:35
+#: web/templates/web/includes/access_card.html:6
 #: web/templates/web/includes/sharing_rows.html:18
 #: web/templates/web/sharing.html:22
 msgid "Owner"
 msgstr "Eigentümer"
 
+#: web/forms.py:685
+#, python-format
+msgid "%(user)s already has an entry with this name. Rename one of them first."
+msgstr ""
+"%(user)s hat schon einen Eintrag mit diesem Namen. Benenne zuerst einen "
+"davon um."
+
 #: web/manage_forms.py:34 web/templates/web/base.html:101
+#: web/templates/web/bulk_sharing.html:47
 #: web/templates/web/manage/groups/form.html:7
 #: web/templates/web/manage/groups/list.html:3
 #: web/templates/web/manage/groups/list.html:6
@@ -1937,10 +2119,6 @@ msgstr "Mitglieder"
 #: web/manage_forms.py:112
 msgid "Default groups cannot be renamed."
 msgstr "Standardgruppen lassen sich nicht umbenennen."
-
-#: web/manage_forms.py:138
-msgid "New owner"
-msgstr "Neuer Eigentümer"
 
 #: web/manage_forms.py:140
 msgid "Previous owner becomes editor"
@@ -2324,9 +2502,9 @@ msgid "On"
 msgstr "An"
 
 #: web/models.py:55 web/models.py:63 web/models.py:90
-#: web/templates/web/contracts/_reminder.html:19
+#: web/templates/web/contracts/_reminder.html:20
 #: web/templates/web/manage/ai.html:20 web/templates/web/manage/ai.html:47
-#: web/templates/web/manage/reminders.html:40
+#: web/templates/web/manage/reminders.html:45
 #: web/templates/web/manage/sso.html:20
 #: web/templates/web/manage/system.html:120
 #: web/templates/web/manage/system.html:150
@@ -2665,43 +2843,12 @@ msgstr "Schließen"
 msgid "Overview"
 msgstr "Übersicht"
 
-#: web/templates/web/base.html:74 web/templates/web/manage/users/detail.html:75
-#: web/templates/web/providers/detail.html:7
-#: web/templates/web/providers/form.html:7
-#: web/templates/web/providers/list.html:3
-#: web/templates/web/providers/list.html:6 web/views.py:1144
-msgid "Contract partners"
-msgstr "Vertragspartner"
-
-#: web/templates/web/base.html:78 web/templates/web/categories/detail.html:7
-#: web/templates/web/categories/form.html:7
-#: web/templates/web/categories/list.html:3
-#: web/templates/web/categories/list.html:6
-#: web/templates/web/manage/users/detail.html:76 web/views.py:1371
-msgid "Categories"
-msgstr "Kategorien"
-
-#: web/templates/web/base.html:82 web/templates/web/consumers/detail.html:7
-#: web/templates/web/consumers/form.html:7
-#: web/templates/web/consumers/list.html:3
-#: web/templates/web/consumers/list.html:6
-#: web/templates/web/manage/users/detail.html:77 web/views.py:1197
-msgid "Consumers"
-msgstr "Verbraucher"
-
-#: web/templates/web/base.html:86 web/templates/web/manage/users/detail.html:78
-#: web/templates/web/payment_methods/detail.html:7
-#: web/templates/web/payment_methods/form.html:7
-#: web/templates/web/payment_methods/list.html:3
-#: web/templates/web/payment_methods/list.html:6 web/views.py:1265
-msgid "Payment methods"
-msgstr "Zahlungsmethoden"
-
 #: web/templates/web/base.html:91
 msgid "Administration"
 msgstr "Verwaltung"
 
-#: web/templates/web/base.html:95 web/templates/web/manage/users/detail.html:7
+#: web/templates/web/base.html:95 web/templates/web/bulk_sharing.html:41
+#: web/templates/web/manage/users/detail.html:7
 #: web/templates/web/manage/users/form.html:7
 #: web/templates/web/manage/users/list.html:3
 #: web/templates/web/manage/users/list.html:6
@@ -2770,6 +2917,101 @@ msgstr "Django-Verwaltung"
 msgid "Log out"
 msgstr "Abmelden"
 
+#: web/templates/web/bulk_sharing.html:3 web/templates/web/bulk_sharing.html:8
+#: web/templates/web/bulk_sharing.html:11
+msgid "Share several entries"
+msgstr "Mehrere Einträge freigeben"
+
+#: web/templates/web/bulk_sharing.html:12
+msgid ""
+"Only what you change here is applied to the selected entries. Everything set "
+"to “Unchanged” stays as it is for each entry."
+msgstr ""
+"Für die ausgewählten Einträge wird nur übernommen, was du hier änderst. "
+"Alles auf „Unverändert“ bleibt bei jedem Eintrag, wie es ist."
+
+#: web/templates/web/bulk_sharing.html:22
+#, python-format
+msgid "Selected entries: %(number)s"
+msgstr "Ausgewählte Einträge: %(number)s"
+
+#: web/templates/web/bulk_sharing.html:28
+msgid "These entries are skipped because only their owner may share them:"
+msgstr ""
+"Diese Einträge werden übersprungen, weil nur ihr Eigentümer sie freigeben "
+"darf:"
+
+#: web/templates/web/bulk_sharing.html:37
+msgid ""
+"If you hand over ownership, the previous owner automatically becomes an "
+"editor – unless you choose a different role for them below. Entries whose "
+"name the new owner already uses keep their owner."
+msgstr ""
+"Bei einer Übergabe wird der bisherige Eigentümer automatisch Bearbeiter – "
+"außer du wählst unten eine andere Rolle für ihn. Einträge, deren Namen der "
+"neue Eigentümer schon verwendet, behalten ihren Eigentümer."
+
+#: web/templates/web/bulk_sharing.html:42
+msgid ""
+"The owner of an entry always has full access; a role for the owner is "
+"ignored."
+msgstr ""
+"Der Eigentümer eines Eintrags hat immer vollen Zugriff; eine Rolle für ihn "
+"wird ignoriert."
+
+#: web/templates/web/bulk_sharing.html:48 web/templates/web/sharing.html:34
+msgid ""
+"A role for a group applies to all its members. The group “Alle” contains "
+"every user."
+msgstr ""
+"Eine Rolle für eine Gruppe gilt für alle ihre Mitglieder. Die Gruppe „Alle“ "
+"enthält jeden Benutzer."
+
+#: web/templates/web/bulk_sharing.html:52
+#: web/templates/web/categories/form.html:25
+#: web/templates/web/consumers/form.html:26
+#: web/templates/web/contracts/_cost_form.html:21
+#: web/templates/web/contracts/_document_form.html:39
+#: web/templates/web/contracts/form.html:85
+#: web/templates/web/contracts/reminder_form.html:69
+#: web/templates/web/manage/ai.html:78 web/templates/web/manage/email.html:46
+#: web/templates/web/manage/groups/form.html:32
+#: web/templates/web/manage/paperless.html:54
+#: web/templates/web/manage/sso.html:60
+#: web/templates/web/manage/system.html:137
+#: web/templates/web/manage/users/form.html:52
+#: web/templates/web/payment_methods/form.html:36
+#: web/templates/web/preferences.html:15
+#: web/templates/web/providers/form.html:62 web/templates/web/sharing.html:38
+msgid "Save"
+msgstr "Speichern"
+
+#: web/templates/web/bulk_sharing.html:53
+#: web/templates/web/categories/confirm_delete.html:16
+#: web/templates/web/categories/form.html:26
+#: web/templates/web/consumers/confirm_delete.html:16
+#: web/templates/web/consumers/form.html:27
+#: web/templates/web/contracts/_cost_form.html:23
+#: web/templates/web/contracts/_cost_form.html:25
+#: web/templates/web/contracts/_document_form.html:41
+#: web/templates/web/contracts/_document_form.html:43
+#: web/templates/web/contracts/confirm_delete.html:12
+#: web/templates/web/contracts/form.html:86
+#: web/templates/web/contracts/reminder_form.html:70
+#: web/templates/web/manage/backup_confirm.html:55
+#: web/templates/web/manage/groups/confirm_delete.html:12
+#: web/templates/web/manage/groups/form.html:33
+#: web/templates/web/manage/users/confirm_delete.html:12
+#: web/templates/web/manage/users/form.html:53
+#: web/templates/web/manage/users/transfer.html:26
+#: web/templates/web/password_change.html:12
+#: web/templates/web/payment_methods/confirm_delete.html:16
+#: web/templates/web/payment_methods/form.html:37
+#: web/templates/web/providers/confirm_delete.html:16
+#: web/templates/web/providers/form.html:63 web/templates/web/sharing.html:39
+msgid "Cancel"
+msgstr "Abbrechen"
+
 #: web/templates/web/categories/_results.html:4
 #: web/templates/web/consumers/_results.html:6
 #: web/templates/web/contracts/_results.html:6
@@ -2803,25 +3045,25 @@ msgstr "gefiltert aus %(total)s"
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
-#: web/templates/web/categories/_results.html:20
-#: web/templates/web/consumers/_results.html:23
+#: web/templates/web/categories/_results.html:22
+#: web/templates/web/consumers/_results.html:25
 #: web/templates/web/contracts/_costs.html:19
-#: web/templates/web/contracts/_results.html:33
+#: web/templates/web/contracts/_results.html:35
 #: web/templates/web/includes/contract_table.html:23
-#: web/templates/web/payment_methods/_results.html:22
-#: web/templates/web/providers/_results.html:24
+#: web/templates/web/payment_methods/_results.html:24
+#: web/templates/web/providers/_results.html:26
 msgid "Per month"
 msgstr "Pro Monat"
 
-#: web/templates/web/categories/_results.html:38
+#: web/templates/web/categories/_results.html:41
 msgid "Main categories include the contracts of their subcategories."
 msgstr "Hauptkategorien enthalten die Verträge ihrer Unterkategorien."
 
-#: web/templates/web/categories/_results.html:41
+#: web/templates/web/categories/_results.html:44
 msgid "No categories match the search."
 msgstr "Keine Kategorien passen zur Suche."
 
-#: web/templates/web/categories/_results.html:41
+#: web/templates/web/categories/_results.html:44
 msgid "There are no categories yet that you are allowed to see."
 msgstr "Es gibt noch keine Kategorien, die du sehen darfst."
 
@@ -2871,31 +3113,6 @@ msgstr ""
 msgid "Delete"
 msgstr "Löschen"
 
-#: web/templates/web/categories/confirm_delete.html:16
-#: web/templates/web/categories/form.html:26
-#: web/templates/web/consumers/confirm_delete.html:16
-#: web/templates/web/consumers/form.html:27
-#: web/templates/web/contracts/_cost_form.html:23
-#: web/templates/web/contracts/_cost_form.html:25
-#: web/templates/web/contracts/_document_form.html:41
-#: web/templates/web/contracts/_document_form.html:43
-#: web/templates/web/contracts/confirm_delete.html:12
-#: web/templates/web/contracts/form.html:80
-#: web/templates/web/contracts/reminder_form.html:51
-#: web/templates/web/manage/backup_confirm.html:55
-#: web/templates/web/manage/groups/confirm_delete.html:12
-#: web/templates/web/manage/groups/form.html:33
-#: web/templates/web/manage/users/confirm_delete.html:12
-#: web/templates/web/manage/users/form.html:53
-#: web/templates/web/manage/users/transfer.html:26
-#: web/templates/web/password_change.html:12
-#: web/templates/web/payment_methods/confirm_delete.html:16
-#: web/templates/web/payment_methods/form.html:37
-#: web/templates/web/providers/confirm_delete.html:16
-#: web/templates/web/providers/form.html:63 web/templates/web/sharing.html:39
-msgid "Cancel"
-msgstr "Abbrechen"
-
 #: web/templates/web/categories/detail.html:18
 #, python-format
 msgid "Subcategory of %(parent)s"
@@ -2921,7 +3138,7 @@ msgstr "Kategorie bearbeiten"
 #: web/templates/web/categories/form.html:3
 #: web/templates/web/categories/form.html:9
 #: web/templates/web/categories/form.html:12
-#: web/templates/web/categories/list.html:8 web/views.py:664
+#: web/templates/web/categories/list.html:8 web/views.py:703
 msgid "New category"
 msgstr "Neue Kategorie"
 
@@ -2939,29 +3156,11 @@ msgstr "Neue Kategorie"
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: web/templates/web/categories/form.html:25
-#: web/templates/web/consumers/form.html:26
-#: web/templates/web/contracts/_cost_form.html:21
-#: web/templates/web/contracts/_document_form.html:39
-#: web/templates/web/contracts/form.html:79
-#: web/templates/web/contracts/reminder_form.html:50
-#: web/templates/web/manage/ai.html:78 web/templates/web/manage/email.html:46
-#: web/templates/web/manage/groups/form.html:32
-#: web/templates/web/manage/paperless.html:54
-#: web/templates/web/manage/sso.html:60
-#: web/templates/web/manage/system.html:137
-#: web/templates/web/manage/users/form.html:52
-#: web/templates/web/payment_methods/form.html:36
-#: web/templates/web/preferences.html:15
-#: web/templates/web/providers/form.html:62 web/templates/web/sharing.html:38
-msgid "Save"
-msgstr "Speichern"
-
 #: web/templates/web/categories/list.html:15
 #: web/templates/web/categories/list.html:21
 #: web/templates/web/consumers/list.html:15
 #: web/templates/web/consumers/list.html:21
-#: web/templates/web/contracts/form.html:60
+#: web/templates/web/contracts/form.html:66
 #: web/templates/web/contracts/list.html:17
 #: web/templates/web/manage/users/list.html:11
 #: web/templates/web/payment_methods/list.html:15
@@ -2983,11 +3182,11 @@ msgid_plural "%(counter)s consumers"
 msgstr[0] "%(counter)s Verbraucher"
 msgstr[1] "%(counter)s Verbraucher"
 
-#: web/templates/web/consumers/_results.html:41
+#: web/templates/web/consumers/_results.html:44
 msgid "No consumers match the search."
 msgstr "Keine Verbraucher passen zur Suche."
 
-#: web/templates/web/consumers/_results.html:41
+#: web/templates/web/consumers/_results.html:44
 msgid "There are no consumers yet that you are allowed to see."
 msgstr "Es gibt noch keine Verbraucher, die du sehen darfst."
 
@@ -3025,7 +3224,7 @@ msgstr "Verbraucher bearbeiten"
 #: web/templates/web/consumers/form.html:3
 #: web/templates/web/consumers/form.html:9
 #: web/templates/web/consumers/form.html:12
-#: web/templates/web/consumers/list.html:8 web/views.py:666
+#: web/templates/web/consumers/list.html:8 web/views.py:705
 msgid "New consumer"
 msgstr "Neuer Verbraucher"
 
@@ -3178,49 +3377,72 @@ msgid "Set up"
 msgstr "Einrichten"
 
 #: web/templates/web/contracts/_reminder.html:16
-#: web/templates/web/manage/reminders.html:37
+#: web/templates/web/manage/reminders.html:41
 msgid "Sending daily"
 msgstr "Versand läuft täglich"
 
+#: web/templates/web/contracts/_reminder.html:16
+#: web/templates/web/manage/reminders.html:41
+msgid "Sending"
+msgstr "Wird versendet"
+
 #: web/templates/web/contracts/_reminder.html:18
-#: web/templates/web/manage/reminders.html:39
+#: web/templates/web/manage/reminders.html:43
+msgid "Waiting"
+msgstr "Wartet"
+
+#: web/templates/web/contracts/_reminder.html:19
+#: web/templates/web/manage/reminders.html:44
 msgid "Done"
 msgstr "Erledigt"
 
+#: web/templates/web/contracts/_reminder.html:23
+msgid "No date at the moment: the contract is not active, or start date, term or notice period are missing."
+msgstr "Zurzeit kein Datum: Der Vertrag ist nicht aktiv, oder Vertragsbeginn, Laufzeit oder Kündigungsfrist fehlen."
+
 #: web/templates/web/contracts/_reminder.html:25
+msgid "Remind about"
+msgstr "Erinnern an"
+
+#: web/templates/web/contracts/_reminder.html:30
 #, python-format
 msgid "in %(days)s day"
 msgid_plural "in %(days)s days"
 msgstr[0] "in %(days)s Tag"
 msgstr[1] "in %(days)s Tagen"
 
-#: web/templates/web/contracts/_reminder.html:26
-msgid "Emails from"
-msgstr "E-Mails ab"
+#: web/templates/web/contracts/_reminder.html:32
+msgid "Schedule"
+msgstr "Ablauf"
 
-#: web/templates/web/contracts/_reminder.html:27
-#, python-format
-msgid "%(days)s day before"
-msgid_plural "%(days)s days before"
-msgstr[0] "%(days)s Tag vorher"
-msgstr[1] "%(days)s Tage vorher"
+#: web/templates/web/contracts/_reminder.html:35
+msgid "Next emails"
+msgstr "Nächste E-Mails"
 
-#: web/templates/web/contracts/_reminder.html:28
+#: web/templates/web/contracts/_reminder.html:38
 #: web/templates/web/manage/reminders.html:22
 msgid "Recipients"
 msgstr "Empfänger"
 
-#: web/templates/web/contracts/_reminder.html:35
+#: web/templates/web/contracts/_reminder.html:45
 msgid "Last sent"
 msgstr "Zuletzt verschickt"
 
-#: web/templates/web/contracts/_reminder.html:41
+#: web/templates/web/contracts/_reminder.html:51
 msgid ""
 "No reminder set up. A reminder sends an email, for example before the notice "
 "period ends."
 msgstr ""
 "Keine Erinnerung eingerichtet. Eine Erinnerung verschickt eine E-Mail, z. B. "
 "bevor die Kündigungsfrist endet."
+
+#: web/templates/web/contracts/_reminder_preview.html:4
+msgid "Emails on"
+msgstr "E-Mails am"
+
+#: web/templates/web/contracts/_reminder_preview.html:7
+msgid "Enter a date (or use the notice period) to see when the emails are sent. Example: 29 days before 30 June, then every 7 days, at most 3 emails – on 1, 8 and 15 June."
+msgstr "Gib ein Datum ein (oder nutze die Kündigungsfrist), um zu sehen, wann die E-Mails kommen. Beispiel: 29 Tage vor dem 30. Juni, dann alle 7 Tage, höchstens 3 E-Mails – am 1., 8. und 15. Juni."
 
 #: web/templates/web/contracts/_results.html:16
 #, python-format
@@ -3229,9 +3451,9 @@ msgid_plural "%(counter)s contracts"
 msgstr[0] "%(counter)s Vertrag"
 msgstr[1] "%(counter)s Verträge"
 
-#: web/templates/web/contracts/_results.html:26
+#: web/templates/web/contracts/_results.html:28
 #: web/templates/web/contracts/detail.html:31
-#: web/templates/web/contracts/form.html:45
+#: web/templates/web/contracts/form.html:51
 #: web/templates/web/contracts/list.html:34
 #: web/templates/web/includes/contract_table.html:18
 #: web/templates/web/includes/status_dot.html:1
@@ -3241,11 +3463,11 @@ msgstr[1] "%(counter)s Verträge"
 msgid "Status"
 msgstr "Status"
 
-#: web/templates/web/contracts/_results.html:56
+#: web/templates/web/contracts/_results.html:59
 msgid "No contracts match the filters."
 msgstr "Keine Verträge passen zu den Filtern."
 
-#: web/templates/web/contracts/_results.html:56
+#: web/templates/web/contracts/_results.html:59
 msgid ""
 "All contracts you can see are archived. Choose “Archived” in the status "
 "filter to show them."
@@ -3253,7 +3475,7 @@ msgstr ""
 "Alle Verträge, die du sehen darfst, sind archiviert. Wähle im Statusfilter "
 "„Archiviert“, um sie anzuzeigen."
 
-#: web/templates/web/contracts/_results.html:56
+#: web/templates/web/contracts/_results.html:59
 #: web/templates/web/dashboard.html:51
 msgid "There are no contracts yet that you are allowed to see."
 msgstr "Es gibt noch keine Verträge, die du sehen darfst."
@@ -3285,9 +3507,17 @@ msgid "Cancelled as of"
 msgstr "Gekündigt zum"
 
 #: web/templates/web/contracts/detail.html:56
-#: web/templates/web/payment_methods/_results.html:20 web/views.py:551
+#: web/templates/web/payment_methods/_results.html:22 web/views.py:554
 msgid "Payment method"
 msgstr "Zahlungsmethode"
+
+#: web/templates/web/contracts/detail.html:63
+msgid "Notice period"
+msgstr "Kündigungsfrist"
+
+#: web/templates/web/contracts/detail.html:65
+msgid "Automatic renewal"
+msgstr "Automatische Verlängerung"
 
 #: web/templates/web/contracts/form.html:3
 #: web/templates/web/contracts/form.html:12
@@ -3305,11 +3535,15 @@ msgstr "Neuer Vertrag"
 msgid "opens in a new tab"
 msgstr "öffnet in neuem Tab"
 
-#: web/templates/web/contracts/form.html:54
+#: web/templates/web/contracts/form.html:46
+msgid "With start date, term and notice period the app calculates the end of the term and the last day to cancel – also after automatic renewals. A reminder can use this date."
+msgstr "Mit Vertragsbeginn, Laufzeit und Kündigungsfrist berechnet die App das Ende der Laufzeit und den letzten Tag für die Kündigung – auch nach automatischen Verlängerungen. Eine Erinnerung kann dieses Datum nutzen."
+
+#: web/templates/web/contracts/form.html:60
 msgid "Predecessor and successor"
 msgstr "Vorgänger und Nachfolger"
 
-#: web/templates/web/contracts/form.html:55
+#: web/templates/web/contracts/form.html:61
 msgid ""
 "Link the contract this one replaces, or the one that replaces it. The other "
 "contract shows the link as well. Only contracts you can edit can be chosen."
@@ -3318,7 +3552,7 @@ msgstr ""
 "andere Vertrag zeigt die Verknüpfung ebenfalls. Wählbar sind nur Verträge, "
 "die du bearbeiten darfst."
 
-#: web/templates/web/contracts/form.html:62
+#: web/templates/web/contracts/form.html:68
 msgid "Name, reference or contract partner"
 msgstr "Name, Referenz oder Vertragspartner"
 
@@ -3346,16 +3580,16 @@ msgstr "Das Dokument konnte nicht aus Paperless geladen werden."
 msgid "Back to the contract"
 msgstr "Zurück zum Vertrag"
 
-#: web/templates/web/contracts/reminder_form.html:31
-msgid ""
-"Example: reminder date 31 March and 14 days in advance – an email is sent "
-"every day from 17 March up to and including 31 March. After that the "
-"reminder switches itself off."
-msgstr ""
-"Beispiel: Datum 31. März und 14 Tage zuvor – vom 17. März bis einschließlich "
-"31. März kommt täglich eine E-Mail. Danach schaltet sich die Erinnerung aus."
+#: web/templates/web/contracts/reminder_form.html:36
+#, python-format
+msgid "Cancel by %(date)s (term until %(end)s), calculated from the contract. After an automatic renewal the reminder applies to the next period."
+msgstr "Kündigen bis %(date)s (Laufzeit bis %(end)s), berechnet aus dem Vertrag. Nach einer automatischen Verlängerung gilt die Erinnerung für die nächste Periode."
 
 #: web/templates/web/contracts/reminder_form.html:36
+msgid "For the notice period, enter start date, term and notice period in the contract."
+msgstr "Für die Kündigungsfrist trage im Vertrag Vertragsbeginn, Laufzeit und Kündigungsfrist ein."
+
+#: web/templates/web/contracts/reminder_form.html:55
 msgid ""
 "Only users who may view this contract can be selected. Each user maintains "
 "their email address under Settings."
@@ -3392,6 +3626,7 @@ msgid "Access"
 msgstr "Zugriff"
 
 #: web/templates/web/includes/access_card.html:7
+#: web/templates/web/includes/bulk_sharing_rows.html:21
 #: web/templates/web/includes/sharing_rows.html:19
 #: web/templates/web/includes/sharing_rows.html:28
 msgid "you"
@@ -3419,6 +3654,7 @@ msgstr "Bearbeiter"
 
 #: web/templates/web/includes/access_card.html:16
 #: web/templates/web/includes/access_card.html:22
+#: web/templates/web/includes/bulk_sharing_rows.html:9
 #: web/templates/web/includes/sharing_rows.html:7
 #: web/templates/web/manage/groups/list.html:16
 msgid "Group"
@@ -3427,6 +3663,32 @@ msgstr "Gruppe"
 #: web/templates/web/includes/access_card.html:19
 msgid "Readers"
 msgstr "Leser"
+
+#: web/templates/web/includes/bulk_select.html:4
+#, python-format
+msgid "Select %(name)s"
+msgstr "%(name)s auswählen"
+
+#: web/templates/web/includes/bulk_select_all.html:1
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: web/templates/web/includes/bulk_sharing_rows.html:9
+#: web/templates/web/includes/sharing_rows.html:7
+#: web/templates/web/manage/users/list.html:23
+msgid "User"
+msgstr "Benutzer"
+
+#: web/templates/web/includes/bulk_toolbar.html:6
+msgid "Share selection"
+msgstr "Auswahl freigeben"
+
+#: web/templates/web/includes/bulk_toolbar.html:7
+msgid ""
+"Tick the entries first. Changing the search or filters clears the selection."
+msgstr ""
+"Zuerst die Einträge ankreuzen. Wenn du Suche oder Filter änderst, wird die "
+"Auswahl aufgehoben."
 
 #: web/templates/web/includes/contract_table.html:10
 msgid "Without archived contracts"
@@ -3455,10 +3717,28 @@ msgstr "Keine Einträge"
 msgid "Sharing"
 msgstr "Freigaben"
 
-#: web/templates/web/includes/sharing_rows.html:7
-#: web/templates/web/manage/users/list.html:23
-msgid "User"
-msgstr "Benutzer"
+#: web/templates/web/includes/reminder_schedule.html:3
+#, python-format
+msgid "first email %(days)s days before"
+msgstr "erste E-Mail %(days)s Tage vorher"
+
+#: web/templates/web/includes/reminder_schedule.html:3
+msgid "then daily"
+msgstr "dann täglich"
+
+#: web/templates/web/includes/reminder_schedule.html:3
+#, python-format
+msgid "then every %(days)s days"
+msgstr "dann alle %(days)s Tage"
+
+#: web/templates/web/includes/reminder_schedule.html:3
+#, python-format
+msgid "at most %(count)s emails"
+msgstr "höchstens %(count)s E-Mails"
+
+#: web/templates/web/includes/reminder_schedule.html:3
+msgid "until the date"
+msgstr "bis zum Datum"
 
 #: web/templates/web/includes/sharing_rows.html:21
 msgid "Full access as owner"
@@ -4035,12 +4315,12 @@ msgstr "Alle"
 msgid "Reminders of all contracts. Visible to superusers only."
 msgstr "Erinnerungen aller Verträge. Nur für Superuser sichtbar."
 
-#: web/templates/web/manage/reminders.html:33
+#: web/templates/web/manage/reminders.html:36
 #, python-format
-msgid "emails from %(date)s"
-msgstr "E-Mails ab %(date)s"
+msgid "next email %(date)s"
+msgstr "nächste E-Mail %(date)s"
 
-#: web/templates/web/manage/reminders.html:45
+#: web/templates/web/manage/reminders.html:50
 msgid "No reminders."
 msgstr "Keine Erinnerungen."
 
@@ -4516,11 +4796,11 @@ msgid_plural "%(counter)s payment methods"
 msgstr[0] "%(counter)s Zahlungsmethode"
 msgstr[1] "%(counter)s Zahlungsmethoden"
 
-#: web/templates/web/payment_methods/_results.html:39
+#: web/templates/web/payment_methods/_results.html:42
 msgid "No payment methods match the search."
 msgstr "Keine Zahlungsmethoden passen zur Suche."
 
-#: web/templates/web/payment_methods/_results.html:39
+#: web/templates/web/payment_methods/_results.html:42
 msgid "There are no payment methods yet that you are allowed to see."
 msgstr "Es gibt noch keine Zahlungsmethoden, die du sehen darfst."
 
@@ -4560,7 +4840,7 @@ msgstr "Zahlungsmethode bearbeiten"
 #: web/templates/web/payment_methods/form.html:3
 #: web/templates/web/payment_methods/form.html:9
 #: web/templates/web/payment_methods/form.html:12
-#: web/templates/web/payment_methods/list.html:8 web/views.py:668
+#: web/templates/web/payment_methods/list.html:8 web/views.py:707
 msgid "New payment method"
 msgstr "Neue Zahlungsmethode"
 
@@ -4591,15 +4871,15 @@ msgid_plural "%(counter)s contract partners"
 msgstr[0] "%(counter)s Vertragspartner"
 msgstr[1] "%(counter)s Vertragspartner"
 
-#: web/templates/web/providers/_results.html:21
+#: web/templates/web/providers/_results.html:23
 msgid "City"
 msgstr "Ort"
 
-#: web/templates/web/providers/_results.html:47
+#: web/templates/web/providers/_results.html:50
 msgid "No contract partners match the search."
 msgstr "Keine Vertragspartner passen zur Suche."
 
-#: web/templates/web/providers/_results.html:47
+#: web/templates/web/providers/_results.html:50
 msgid "There are no contract partners yet that you are allowed to see."
 msgstr "Es gibt noch keine Vertragspartner, die du sehen darfst."
 
@@ -4648,7 +4928,7 @@ msgstr "Vertragspartner bearbeiten"
 #: web/templates/web/providers/form.html:3
 #: web/templates/web/providers/form.html:9
 #: web/templates/web/providers/form.html:12
-#: web/templates/web/providers/list.html:8 web/views.py:662
+#: web/templates/web/providers/list.html:8 web/views.py:701
 msgid "New contract partner"
 msgstr "Neuer Vertragspartner"
 
@@ -4663,14 +4943,6 @@ msgid ""
 msgstr ""
 "Bei einer Übergabe wird der bisherige Eigentümer automatisch Bearbeiter. "
 "Diese Rolle lässt sich danach wieder entfernen."
-
-#: web/templates/web/sharing.html:34
-msgid ""
-"A role for a group applies to all its members. The group “Alle” contains "
-"every user."
-msgstr ""
-"Eine Rolle für eine Gruppe gilt für alle ihre Mitglieder. Die Gruppe „Alle“ "
-"enthält jeden Benutzer."
 
 #: web/templates/web/whats_new.html:6
 #, python-format
@@ -4697,60 +4969,60 @@ msgstr "Dein Passwort wurde geändert."
 msgid "The sharing settings have been saved."
 msgstr "Die Freigaben wurden gespeichert."
 
-#: web/views.py:543
+#: web/views.py:546
 msgid "All main categories"
 msgstr "Alle Hauptkategorien"
 
-#: web/views.py:547
+#: web/views.py:550
 msgid "All categories"
 msgstr "Alle Kategorien"
 
-#: web/views.py:549
+#: web/views.py:552
 msgid "All consumers"
 msgstr "Alle Verbraucher"
 
-#: web/views.py:551
+#: web/views.py:554
 msgid "All payment methods"
 msgstr "Alle Zahlungsmethoden"
 
-#: web/views.py:555
+#: web/views.py:558
 msgid "All contract partners"
 msgstr "Alle Vertragspartner"
 
-#: web/views.py:596
+#: web/views.py:601
 msgid "Predecessor contract"
 msgstr "Vorgängervertrag"
 
-#: web/views.py:596
+#: web/views.py:601
 msgid "Successor contract"
 msgstr "Nachfolgevertrag"
 
-#: web/views.py:646
+#: web/views.py:659
 msgid "The reminder has been saved."
 msgstr "Die Erinnerung wurde gespeichert."
 
-#: web/views.py:688
+#: web/views.py:727
 msgid "The contract has been created. You can now add its costs."
 msgstr "Der Vertrag wurde angelegt. Jetzt kannst du die Kosten hinzufügen."
 
-#: web/views.py:709
+#: web/views.py:748
 msgid "The contract has been saved."
 msgstr "Der Vertrag wurde gespeichert."
 
-#: web/views.py:760
+#: web/views.py:799
 #, python-format
 msgid "The contract “%(name)s” has been deleted."
 msgstr "Der Vertrag „%(name)s“ wurde gelöscht."
 
-#: web/views.py:826
+#: web/views.py:865
 msgid "The cost entry has been saved."
 msgstr "Der Kosteneintrag wurde gespeichert."
 
-#: web/views.py:841
+#: web/views.py:880
 msgid "The cost entry has been deleted."
 msgstr "Der Kosteneintrag wurde gelöscht."
 
-#: web/views.py:854
+#: web/views.py:893
 msgid ""
 "Readers may view the contract and its costs. Editors may also edit the "
 "contract and its costs, but not delete it or change the sharing. The owner "
@@ -4760,27 +5032,27 @@ msgstr ""
 "und Kosten außerdem bearbeiten, aber nicht löschen und keine Freigaben "
 "ändern. Der Eigentümer hat vollen Zugriff."
 
-#: web/views.py:1102
+#: web/views.py:1145
 msgid "The contract partner has been created."
 msgstr "Der Vertragspartner wurde angelegt."
 
-#: web/views.py:1108
+#: web/views.py:1151
 msgid "The contract partner has been saved."
 msgstr "Der Vertragspartner wurde gespeichert."
 
-#: web/views.py:1114
+#: web/views.py:1157
 msgid ""
 "The contract partner cannot be deleted because it is still used in contracts."
 msgstr ""
 "Der Vertragspartner kann nicht gelöscht werden, weil er noch in Verträgen "
 "verwendet wird."
 
-#: web/views.py:1115
+#: web/views.py:1158
 #, python-format
 msgid "The contract partner “%(name)s” has been deleted."
 msgstr "Der Vertragspartner „%(name)s“ wurde gelöscht."
 
-#: web/views.py:1146
+#: web/views.py:1189
 msgid ""
 "Readers may view the contract partner and use it in their contracts. Editors "
 "may also edit it, but not delete it or change the sharing. The owner has "
@@ -4790,26 +5062,26 @@ msgstr ""
 "Bearbeiter dürfen ihn außerdem bearbeiten, aber nicht löschen und keine "
 "Freigaben ändern. Der Eigentümer hat vollen Zugriff."
 
-#: web/views.py:1177
+#: web/views.py:1220
 msgid "The consumer has been created."
 msgstr "Der Verbraucher wurde angelegt."
 
-#: web/views.py:1183
+#: web/views.py:1226
 msgid "The consumer has been saved."
 msgstr "Der Verbraucher wurde gespeichert."
 
-#: web/views.py:1189
+#: web/views.py:1232
 msgid "The consumer cannot be deleted because it is still used in contracts."
 msgstr ""
 "Der Verbraucher kann nicht gelöscht werden, weil er noch in Verträgen "
 "verwendet wird."
 
-#: web/views.py:1190
+#: web/views.py:1233
 #, python-format
 msgid "The consumer “%(name)s” has been deleted."
 msgstr "Der Verbraucher „%(name)s“ wurde gelöscht."
 
-#: web/views.py:1199
+#: web/views.py:1242
 msgid ""
 "Readers may view the consumer and use it in their contracts. Editors may "
 "also edit it, but not delete it or change the sharing. The owner has full "
@@ -4819,27 +5091,27 @@ msgstr ""
 "Bearbeiter dürfen ihn außerdem bearbeiten, aber nicht löschen und keine "
 "Freigaben ändern. Der Eigentümer hat vollen Zugriff."
 
-#: web/views.py:1225
+#: web/views.py:1268
 msgid "The payment method has been created."
 msgstr "Die Zahlungsmethode wurde angelegt."
 
-#: web/views.py:1231
+#: web/views.py:1274
 msgid "The payment method has been saved."
 msgstr "Die Zahlungsmethode wurde gespeichert."
 
-#: web/views.py:1237
+#: web/views.py:1280
 msgid ""
 "The payment method cannot be deleted because it is still used in contracts."
 msgstr ""
 "Die Zahlungsmethode kann nicht gelöscht werden, weil sie noch in Verträgen "
 "verwendet wird."
 
-#: web/views.py:1238
+#: web/views.py:1281
 #, python-format
 msgid "The payment method “%(name)s” has been deleted."
 msgstr "Die Zahlungsmethode „%(name)s“ wurde gelöscht."
 
-#: web/views.py:1267
+#: web/views.py:1310
 msgid ""
 "Readers may view the payment method and use it in their contracts. Editors "
 "may also edit it, but not delete it or change the sharing. The owner has "
@@ -4849,15 +5121,15 @@ msgstr ""
 "Bearbeiter dürfen sie außerdem bearbeiten, aber nicht löschen und keine "
 "Freigaben ändern. Der Eigentümer hat vollen Zugriff."
 
-#: web/views.py:1341
+#: web/views.py:1384
 msgid "The category has been created."
 msgstr "Die Kategorie wurde angelegt."
 
-#: web/views.py:1352
+#: web/views.py:1395
 msgid "The category has been saved."
 msgstr "Die Kategorie wurde gespeichert."
 
-#: web/views.py:1359
+#: web/views.py:1402
 msgid ""
 "The category cannot be deleted because it is still used in contracts or has "
 "subcategories."
@@ -4865,12 +5137,12 @@ msgstr ""
 "Die Kategorie kann nicht gelöscht werden, weil sie noch in Verträgen "
 "verwendet wird oder Unterkategorien hat."
 
-#: web/views.py:1361
+#: web/views.py:1404
 #, python-format
 msgid "The category “%(name)s” has been deleted."
 msgstr "Die Kategorie „%(name)s“ wurde gelöscht."
 
-#: web/views.py:1373
+#: web/views.py:1416
 msgid ""
 "Readers may view the category and use it in their contracts. Editors may "
 "also edit it, but not delete it or change the sharing. The owner has full "
@@ -4971,5 +5243,29 @@ msgid "Several values per filter"
 msgstr "Mehrere Werte pro Filter"
 
 #: web/whats_new.py:73
-msgid "In the contract list, the filters for main category, category, consumer, payment method and contract partner now take several values – for example “Me” and “Household” together. Contracts matching any of the ticked values are shown."
-msgstr "In der Vertragsliste nehmen die Filter für Hauptkategorie, Kategorie, Verbraucher, Zahlungsmethode und Vertragspartner jetzt mehrere Werte – zum Beispiel „Ich“ und „Haushalt“ zusammen. Angezeigt werden die Verträge, die zu einem der angehakten Werte passen."
+msgid ""
+"In the contract list, the filters for main category, category, consumer, "
+"payment method and contract partner now take several values – for example "
+"“Me” and “Household” together. Contracts matching any of the ticked values "
+"are shown."
+msgstr ""
+"In der Vertragsliste nehmen die Filter für Hauptkategorie, Kategorie, "
+"Verbraucher, Zahlungsmethode und Vertragspartner jetzt mehrere Werte – zum "
+"Beispiel „Ich“ und „Haushalt“ zusammen. Angezeigt werden die Verträge, die "
+"zu einem der angehakten Werte passen."
+
+#: web/whats_new.py:77
+msgid "Notice periods and sharing several entries"
+msgstr "Kündigungsfristen und Freigaben für mehrere Einträge"
+
+#: web/whats_new.py:78
+msgid "Contracts have a notice period and an automatic renewal. The contract page shows until when the current term runs and the last day to cancel – also after renewals."
+msgstr "Verträge haben eine Kündigungsfrist und eine automatische Verlängerung. Die Vertragsseite zeigt, bis wann die Laufzeit läuft und bis wann du kündigen musst – auch nach Verlängerungen."
+
+#: web/whats_new.py:80
+msgid "Reminders can use this date: for example the first email a month before, then every week, three emails in total. After a renewal the reminder applies to the next period."
+msgstr "Erinnerungen können dieses Datum nutzen: zum Beispiel die erste E-Mail einen Monat vorher, dann jede Woche, insgesamt drei E-Mails. Nach einer Verlängerung gilt die Erinnerung für die nächste Periode."
+
+#: web/whats_new.py:82
+msgid "In the lists you can tick several entries and share them in one step, or hand them over to another owner."
+msgstr "In den Listen kannst du mehrere Einträge ankreuzen und in einem Schritt freigeben oder an einen anderen Eigentümer übergeben."

@@ -615,6 +615,27 @@ Keine neuen Abhängigkeiten, keine Migration. Anlass: Issue #19 (erstes Issue ei
 **Weiteres**
 - Backup: Eintrag `0.12.0` in `backup_upgrades.VERSIONS`, Schritt von 0.11.0 ist `no_changes`. `APP_VERSION` ist `0.12.0`.
 
+### Version 0.13.0: Freigaben für mehrere Einträge, Kündigungsfrist und Erinnerungen
+Keine neuen Abhängigkeiten. Umgesetzt: #21 und #22 (aus #19).
+
+**Freigaben für mehrere Einträge (#21, `web.bulk_sharing`)**
+- Kästchen in den Listen von Verträgen, Vertragspartnern, Kategorien, Verbrauchern und Zahlungsmethoden, nur bei Einträgen mit `perms.can_share`; Knopf „Auswahl freigeben“ (`web/includes/bulk_toolbar.html`, Formular `bulk-form`, Kästchen über das `form`-Attribut). Ohne JavaScript nutzbar; `app.js` ergänzt „alle auswählen“ und die Anzahl. Suche oder Filter heben die Auswahl auf.
+- Seite je Typ (`/contracts/sharing/`, `/providers/sharing/`, `/categories/sharing/`, `/consumers/sharing/`, `/payment-methods/sharing/`, URL-Namen `<typ>_bulk_sharing`): je Benutzer und Gruppe **unverändert** (Vorgabe), kein Zugriff, Leser, Bearbeiter; optional neuer Eigentümer (Entscheidung des Maintainers). Nur Gewähltes wird geändert (`perms.change_roles`), alles in einer Transaktion, Recht je Eintrag erneut geprüft. Erst der Eigentümerwechsel (bisheriger wird Bearbeiter), dann die Rollen, damit eine ausdrückliche Wahl für den bisherigen Eigentümer gilt. Unsichtbare Einträge werden ignoriert, sichtbare ohne Recht genannt und übersprungen.
+- `perms.owner_name_conflict`: Namen von Stammdaten sind pro Eigentümer eindeutig (Kategorien pro Hauptkategorie). Bei Konflikt behält der Eintrag seinen Eigentümer (Meldung). **Fehler behoben:** Die einzelne Freigabe-Seite lieferte in diesem Fall Fehler 500 (`IntegrityError`); jetzt Formularfehler (`SharingForm.clean_owner`).
+
+**Kündigungsfrist und Verlängerung (#22, Migration `contracts/0019`)**
+- `Contract.notice_value`/`notice_unit` (Tage, Wochen, Monate) und `renewal_value`/`renewal_unit` (wie die Laufzeit), jeweils paarweise. `contracts.terms` berechnet (nie gespeichert): Periode = Beginn + Dauer − 1 Tag (ab 01.07. für 2 Jahre bis 30.06.), danach Verlängerungen ab dem Beginn der Periode; „kündigen bis“ = Ende − Kündigungsfrist; Monate nach Kalender (fehlender Tag = Monatsende), ohne neue Abhängigkeit. Vertragsseite: „Laufzeit bis“, „Kündigen bis“. KI-Werkzeug `get_contract` liefert die Werte lesend mit.
+
+**Erinnerungen (#22)**
+- `Reminder.basis`: `date` (festes Datum) oder `notice` („kündigen bis“ der laufenden Periode). Gemeinsamer Ablauf (Entscheidung des Maintainers): erste E-Mail `lead_days` vorher (jetzt bis 180, vorher 60), dann alle `interval_days`, höchstens `max_count` (leer = bis zum Datum); keine E-Mail nach dem Datum (`Reminder.send_dates`).
+- Festes Datum: nach dem Datum erledigt wie bisher. Kündigungsfrist: bleibt aktiv und gilt nach einer Verlängerung für die nächste Periode; wartet, solange der Vertrag nicht aktiv ist (Status „waiting“); erledigt, wenn es kein Kündigungsdatum mehr gibt.
+- Bestehende Erinnerungen: Standardwerte (festes Datum, alle 1 Tag, ohne Höchstzahl) = Verhalten bis 0.12.0. Fehlen Art oder Abstand im Formular, gelten dieselben Werte.
+- Formular mit Vorschau der Versandtage (HTMX, `contract_reminder_preview`, Bearbeitungsrecht, speichert nichts). Mit Kündigungsfrist am Vertrag schlägt eine neue Erinnerung „Kündigungsfrist, 30 Tage vorher, alle 7 Tage, 3-mal“ vor. E-Mail nennt „kündigen bis“ und „Laufzeit bis“ (`emails/_reminder_intro.txt`, `_reminder_footer.txt`).
+
+**Weiteres**
+- Reverse-Proxy-Anleitung: Fehlerzeile „Port an eine IP gebunden, Proxy zeigt auf `localhost`“ (Zusage aus #19); Inhaltsverzeichnis von `docs/configuration.md` um „Payment methods“ und „Reverse proxy“ ergänzt.
+- Backup: Eintrag `0.13.0` in `backup_upgrades.VERSIONS`, Schritt von 0.12.0 ist `no_changes` (neue Felder mit Standardwerten). `APP_VERSION` ist `0.13.0`.
+
 ### Spätere Phasen (noch nicht umsetzen, nur Schnittstellen nicht verbauen)
 - REST-API mit `django-ninja` (automatische OpenAPI/Swagger-Doku)
 - MCP-Server auf Basis derselben Modelle

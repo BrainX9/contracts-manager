@@ -1623,7 +1623,8 @@ class ReminderTest(TestCase):
         reminder.remind_on = date(2000, 1, 1)
         with self.assertRaises(ValidationError):
             reminder.clean()
-        reminder.lead_days = 61
+        # Version 0.13.0: Vorlauf bis 180 Tage (vorher 60)
+        reminder.lead_days = 181
         with self.assertRaises(ValidationError):
             reminder.clean_fields(exclude=["contract"])
 

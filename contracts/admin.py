@@ -351,7 +351,10 @@ class ReminderInline(admin.StackedInline):
     extra = 0
     max_num = 1
     can_delete = True
-    fields = ['enabled', 'remind_on', 'lead_days', 'reason', 'note', 'recipients', 'last_sent_on', 'completed_on']
+    fields = [
+        'enabled', 'basis', 'remind_on', 'lead_days', 'interval_days', 'max_count', 'reason', 'note', 'recipients',
+        'last_sent_on', 'completed_on',
+    ]
     readonly_fields = ['last_sent_on', 'completed_on']
     filter_horizontal = ['recipients']
     formfield_overrides = {
@@ -529,7 +532,10 @@ class ContractAdmin(OwnedAdmin):
             'fields': ('reference', 'name', 'provider', 'category', 'consumer', 'payment_method')
         }),
         (_('Term'), {
-            'fields': ('status', 'start_date', 'term_value', 'term_unit', 'cancelled_as_of', 'predecessor')
+            'fields': (
+                'status', 'start_date', 'term_value', 'term_unit', 'notice_value', 'notice_unit',
+                'renewal_value', 'renewal_unit', 'cancelled_as_of', 'predecessor',
+            )
         }),
         (_('Information'), {
             'fields': ('contract_number', 'short_description', 'notes', 'provider_paperless_link')

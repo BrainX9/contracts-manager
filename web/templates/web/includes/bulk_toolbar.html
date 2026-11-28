@@ -1,0 +1,8 @@
+{% load i18n %}{% comment %}
+Formular und Knopf "Auswahl freigeben" über einer Liste (Version 0.13.0).
+Funktioniert ohne JavaScript; app.js ergänzt "alle auswählen" und die
+Anzahl. Parameter: bulk_url.
+{% endcomment %}<form id="bulk-form" method="get" action="{{ bulk_url }}" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+  <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-people me-1" aria-hidden="true"></i>{% translate "Share selection" %}<span class="bulk-count badge text-bg-secondary ms-1" hidden></span></button>
+  <span class="small text-body-secondary">{% translate "Tick the entries first. Changing the search or filters clears the selection." %}</span>
+</form>

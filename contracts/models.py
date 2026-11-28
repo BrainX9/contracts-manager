@@ -279,6 +279,22 @@ class Contract(OwnedModel):
         ],
         null=True, blank=True
     )
+    # Version 0.13.0 (#22): Kündigungsfrist und automatische Verlängerung;
+    # Laufzeitende und "kündigen bis" berechnet contracts.terms
+    notice_value = models.PositiveIntegerField(_("notice period"), null=True, blank=True)
+    notice_unit = models.CharField(
+        _("notice period unit"), max_length=20, null=True, blank=True,
+        choices=[("days", _("days")), ("weeks", _("weeks")), ("months", _("months"))],
+    )
+    renewal_value = models.PositiveIntegerField(
+        _("automatic renewal"), null=True, blank=True,
+        help_text=_("Period by which the contract renews itself after the term, if not cancelled."),
+    )
+    renewal_unit = models.CharField(
+        _("renewal unit"), max_length=20, null=True, blank=True,
+        choices=[("days", _("days")), ("weeks", _("weeks")), ("months", _("months")),
+                 ("quarters", _("quarters")), ("years", _("years"))],
+    )
 
     # Version 0.7.0: Status und Datum, zu dem gekündigt ist. Archivierte
     # Verträge ruhen: keine Summen, keine Erinnerungen (siehe ACTIVE_STATUSES).
@@ -356,6 +372,27 @@ class Contract(OwnedModel):
         if (self.term_value is not None and self.term_unit is None) or \
            (self.term_value is None and self.term_unit is not None):
             raise ValidationError(_("Term and term unit must either both be set or both be empty."))
+        # Version 0.13.0: Kündigungsfrist und Verlängerung ebenso
+        errors = {}
+        if (self.notice_value is None) != (not self.notice_unit):
+            errors["notice_value"] = _("Notice period and unit must either both be set or both be empty.")
+        if (self.renewal_value is None) != (not self.renewal_unit):
+            errors["renewal_value"] = _("Renewal and unit must either both be set or both be empty.")
+        if self.renewal_value == 0:
+            errors["renewal_value"] = _("The renewal must be at least 1.")
+        if errors:
+            raise ValidationError(errors)
+
+    def current_term(self, today=None):
+        """Laufende Periode mit "kündigen bis" (contracts.terms) oder None."""
+        from . import terms
+
+        return terms.current_term(self, today or timezone.localdate())
+
+    def term_end(self, today=None):
+        from . import terms
+
+        return terms.term_end(self, today or timezone.localdate())
 
     def save(self, *args, **kwargs):
         # Vergabe der Nummer und Speichern in einer Transaktion, damit die
@@ -604,7 +641,15 @@ class Reminder(models.Model):
     ``remind_on`` (contracts.reminders). Danach schaltet sich die
     Erinnerung aus und gilt als erledigt (``completed_on``).
     """
-    MAX_LEAD_DAYS = 60
+    # Version 0.13.0: bis 180 Tage (vorher 60), z. B. für drei Monate Kündigungsfrist
+    MAX_LEAD_DAYS = 180
+    MAX_INTERVAL_DAYS = 90
+    MAX_COUNT = 60
+
+    class Basis(models.TextChoices):
+        # Version 0.13.0 (#22): festes Datum oder "kündigen bis" des Vertrags
+        DATE = "date", _("Fixed date")
+        NOTICE = "notice", _("Notice period of the contract")
 
     class Reason(models.TextChoices):
         CANCELLATION = "cancellation", _("Cancellation")
@@ -615,13 +660,25 @@ class Reminder(models.Model):
         Contract, on_delete=models.CASCADE, related_name="reminder", verbose_name=_("contract"),
     )
     enabled = models.BooleanField(_("reminder active"), default=False)
+    basis = models.CharField(_("remind about"), max_length=10, choices=Basis.choices, default=Basis.DATE)
     remind_on = models.DateField(_("reminder date"), null=True, blank=True)
     lead_days = models.PositiveSmallIntegerField(
-        _("remind in advance"),
+        _("first email"),
         default=7,
-        choices=[(days, days) for days in range(MAX_LEAD_DAYS + 1)],
         validators=[MaxValueValidator(MAX_LEAD_DAYS)],
-        help_text=_("Days before the reminder date from which an email is sent every day."),
+        help_text=_("Days before the date."),
+    )
+    # Version 0.13.0: Abstand und Anzahl; 1 Tag ohne Höchstzahl = täglich bis
+    # zum Datum (Verhalten bis 0.12.0)
+    interval_days = models.PositiveSmallIntegerField(
+        _("then every"), default=1,
+        validators=[MinValueValidator(1), MaxValueValidator(MAX_INTERVAL_DAYS)],
+        help_text=_("Days between the emails."),
+    )
+    max_count = models.PositiveSmallIntegerField(
+        _("at most"), null=True, blank=True,
+        validators=[MinValueValidator(1), MaxValueValidator(MAX_COUNT)],
+        help_text=_("Number of emails. Empty: until the date."),
     )
     reason = models.CharField(_("reason"), max_length=20, choices=Reason.choices, default=Reason.CANCELLATION)
     note = models.TextField(_("note"), blank=True, help_text=_("Included in the email."))
@@ -639,49 +696,100 @@ class Reminder(models.Model):
     def __str__(self):
         return f"{self.contract} – {self.get_reason_display()}"
 
+    def target_date(self, today=None):
+        """
+        Datum, auf das sich die Erinnerung bezieht: das feste Datum oder
+        (Version 0.13.0) "kündigen bis" der laufenden Periode. None, wenn es
+        keins gibt (Angaben fehlen, Frist ohne Verlängerung vorbei, Vertrag
+        gekündigt, Kündigung verschickt oder archiviert).
+        """
+        if self.basis == self.Basis.DATE:
+            return self.remind_on
+        contract = self.contract
+        if contract.status != Contract.Status.ACTIVE:
+            return None
+        term = contract.current_term(today or timezone.localdate())
+        return term.notice_by if term else None
+
+    def send_dates(self, today=None):
+        """
+        Versandtage bis zum Datum: erste E-Mail ``lead_days`` vorher, dann alle
+        ``interval_days`` Tage, höchstens ``max_count``-mal.
+        """
+        target = self.target_date(today)
+        if target is None:
+            return []
+        dates = []
+        day = target - timedelta(days=self.lead_days)
+        while day <= target and (self.max_count is None or len(dates) < self.max_count):
+            dates.append(day)
+            day += timedelta(days=self.interval_days)
+        return dates
+
     @property
     def send_from(self):
-        """
-        Erster Versandtag (oder None ohne Datum).
-        """
-        if self.remind_on is None:
-            return None
-        return self.remind_on - timedelta(days=self.lead_days)
+        """Erster Versandtag (oder None ohne Datum)."""
+        dates = self.send_dates()
+        return dates[0] if dates else None
+
+    def upcoming_dates(self, today=None, limit=5):
+        today = today or timezone.localdate()
+        return [day for day in self.send_dates(today) if day >= today][:limit]
 
     def is_due(self, today=None):
         """
-        Ob heute eine E-Mail fällig ist (aktiv, im Zeitraum, heute noch nicht versendet).
+        Ob heute eine E-Mail fällig ist (aktiv, heute ein Versandtag, heute
+        noch nicht versendet).
         """
         today = today or timezone.localdate()
-        return (
-            self.enabled
-            and self.remind_on is not None
-            and self.send_from <= today <= self.remind_on
-            and self.last_sent_on != today
-        )
+        return self.enabled and today in self.send_dates(today) and self.last_sent_on != today
+
+    def is_last(self, today=None):
+        """Ob ``today`` der letzte Versandtag vor dem Datum ist."""
+        today = today or timezone.localdate()
+        dates = self.send_dates(today)
+        return bool(dates) and dates[-1] == today
 
     @property
     def status(self):
         """
-        "off", "done", "scheduled" (Versand beginnt später) oder "sending".
+        "off", "done", "waiting" (Kündigungsfrist ohne Datum, z. B. Vertrag
+        gekündigt), "scheduled" (Versand beginnt später) oder "sending".
         """
         if not self.enabled:
             return "done" if self.completed_on else "off"
-        if timezone.localdate() < self.send_from:
+        dates = self.upcoming_dates(limit=1)
+        if not dates:
+            return "waiting"
+        if timezone.localdate() < dates[0]:
             return "scheduled"
         return "sending"
 
     @property
     def days_left(self):
-        if self.remind_on is None:
+        target = self.target_date()
+        if target is None:
             return None
-        return (self.remind_on - timezone.localdate()).days
+        return (target - timezone.localdate()).days
 
     def clean(self):
-        if self.enabled and self.remind_on is None:
-            raise ValidationError({"remind_on": _("Please enter a reminder date.")})
-        if self.enabled and self.remind_on < timezone.localdate():
-            raise ValidationError({"remind_on": _("The reminder date must not be in the past.")})
+        if not self.enabled:
+            return
+        if self.basis == self.Basis.DATE:
+            if self.remind_on is None:
+                raise ValidationError({"remind_on": _("Please enter a reminder date.")})
+            if self.remind_on < timezone.localdate():
+                raise ValidationError({"remind_on": _("The reminder date must not be in the past.")})
+        else:
+            contract = self.contract
+            if not (contract.start_date and contract.term_value and contract.notice_value is not None):
+                raise ValidationError({"basis": _(
+                    "For this the contract needs a start date, a term and a notice period."
+                )})
+            if contract.current_term() is None:
+                raise ValidationError({"basis": _(
+                    "The notice period of this contract has already passed and it does not renew itself."
+                )})
 
     def save(self, *args, **kwargs):
         # Wieder eingeschaltet: nicht mehr erledigt

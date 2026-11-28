@@ -525,6 +525,9 @@ class ContractListView(LoginRequiredMixin, HtmxResultsMixin, TemplateView):
 
         rows = contract_rows(contracts, self.request.user)
         rows.sort(key=CONTRACT_SORTS[sort.lstrip("-")], reverse=sort.startswith("-"))
+        # Version 0.13.0: Kästchen für "Auswahl freigeben" nur, wo man darf
+        for row in rows:
+            row["can_share"] = perms.can_share(request.user, row["contract"])
 
         totals = total_current_costs(row["contract"] for row in rows)
 
@@ -566,6 +569,8 @@ class ContractListView(LoginRequiredMixin, HtmxResultsMixin, TemplateView):
             "statuses": Contract.Status.choices,
             "archived_count": visible.filter(status=Contract.Status.ARCHIVED).count(),
             "multi_filters": multi_filters,
+            "any_shareable": any(row["can_share"] for row in rows),
+            "bulk_url": reverse("contract_bulk_sharing"),
         })
         return context
 
@@ -610,6 +615,9 @@ class ContractDetailView(LoginRequiredMixin, OwnedObjectMixin, DetailView):
             ),
             "roles": perms.get_roles(contract) if can_share else None,
             "reminder": Reminder.objects.filter(contract=contract).prefetch_related("recipients").first(),
+            # Version 0.13.0: berechnetes Laufzeitende und "kündigen bis"
+            "term_end": contract.term_end(),
+            "current_term": contract.current_term(),
         })
         return context
 
@@ -633,7 +641,12 @@ class ReminderView(LoginRequiredMixin, View):
         return ReminderForm(data, instance=instance)
 
     def render_form(self, form):
-        return render(self.request, self.template_name, {"form": form, "contract": self.contract})
+        return render(self.request, self.template_name, {
+            "form": form, "contract": self.contract,
+            # Version 0.13.0: "kündigen bis" und Vorschau der Versandtage
+            "current_term": self.contract.current_term(),
+            **reminder_preview(form),
+        })
 
     def get(self, request, pk):
         return self.render_form(self.get_form())
@@ -645,6 +658,32 @@ class ReminderView(LoginRequiredMixin, View):
         form.save()
         messages.success(request, _("The reminder has been saved."))
         return redirect("contract_detail", pk=self.contract.pk)
+
+
+def reminder_preview(form, limit=6):
+    """
+    Nächste Versandtage aus den Formularwerten (Version 0.13.0), auch wenn
+    das Formular noch nicht vollständig ist. Nichts wird gespeichert.
+    """
+    if form.is_bound:
+        form.is_valid()
+    reminder = form.instance
+    try:
+        dates = reminder.upcoming_dates(limit=limit + 1)
+    except (TypeError, ValueError):
+        dates = []
+    return {"preview_dates": dates[:limit], "preview_more": len(dates) > limit}
+
+
+class ReminderPreviewView(ReminderView):
+    """HTMX: Vorschau der Versandtage für das Formular (POST, speichert nichts)."""
+
+    def get(self, request, pk):
+        raise Http404
+
+    def post(self, request, pk):
+        form = self.get_form()
+        return render(request, "web/contracts/_reminder_preview.html", reminder_preview(form))
 
 
 class ContractFormLinksMixin:
@@ -945,6 +984,8 @@ class MasterDataListView(LoginRequiredMixin, MasterDataMixin, HtmxResultsMixin, 
                 "object": obj,
                 "contract_count": stats[obj.pk]["count"],
                 "monthly": stats[obj.pk]["monthly"].quantize(CENT),
+                # Version 0.13.0: Kästchen für "Auswahl freigeben"
+                "can_share": perms.can_share(self.request.user, obj),
             }
             for obj in objects
         ]
@@ -967,6 +1008,8 @@ class MasterDataListView(LoginRequiredMixin, MasterDataMixin, HtmxResultsMixin, 
             "sort": sort,
             "list_url": reverse(self.url_name("list")),
             "visible_count": visible.count(),
+            "any_shareable": any(row["can_share"] for row in rows),
+            "bulk_url": reverse(self.url_name("bulk_sharing")),
         })
         return context
 
