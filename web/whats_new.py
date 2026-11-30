@@ -83,11 +83,14 @@ ENTRIES = (
                "another owner.")),
     )),
     Entry("0.14.0", _("Contracts Manager is now called Priscoma"), (
-        Item(_("New name, same app: Priscoma stands for Private Insurance & Contract Management. Your data "
-               "and settings stay as they are.")),
+        Item(_("New name, same app: Priscoma stands for Private Insurance, Subscription & Contract "
+               "Management. Your data and settings stay as they are.")),
         Item(_("Docker image: brainx9/priscoma. The old name brainx9/contracts-manager still receives updates "
                "for a while. Change the image in your Compose file; the release notes describe the steps."),
              superuser_only=True),
+    )),
+    Entry("0.14.1", _("Priscoma now also names subscriptions"), (
+        Item(_("The full name is now Private Insurance, Subscription & Contract Management.")),
     )),
 )
 

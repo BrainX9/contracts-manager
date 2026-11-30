@@ -639,13 +639,19 @@ Keine neuen Abhängigkeiten. Umgesetzt: #21 und #22 (aus #19).
 ### Version 0.14.0: neuer Name Priscoma
 Keine neuen Abhängigkeiten, keine Migration. Anlass: gleichnamige App „Contracts Manager“ eines anderen Anbieters (Entscheidung des Maintainers, um sicherzugehen).
 
-- Name **Priscoma**, Unterzeile **Private Insurance & Contract Management** mit hervorgehobenem Akronym (**Pri**vate In**s**urance & **Co**ntract **Ma**nagement): README, `docs/docker-hub.md`, Anmeldeseiten (`web/includes/auth_brand.html`, `.app-brand-tagline`). Schreibweise im Text „Priscoma“, nicht übersetzt.
+- Name **Priscoma**, Unterzeile **Private Insurance, Subscription & Contract Management** (seit 0.14.1, vorher ohne „Subscription“) mit hervorgehobenem Akronym (**Pr**ivate **I**nsurance, **S**ubscription & **Co**ntract **Ma**nagement): README, `docs/docker-hub.md`, Anmeldeseiten (`web/includes/auth_brand.html`, `.app-brand-tagline`). Schreibweise im Text „Priscoma“, nicht übersetzt.
 - Alle sichtbaren Texte, E-Mails (Betreff-Präfix `[Priscoma]`), System-Prompt des Assistenten, Doku und Übersetzungen nutzen den neuen Namen. Das Paperless-Tag-Präfix `CM-` bleibt (vorhandene Tags).
 - Technische Namen (Entscheidung des Maintainers: alle ändern): Repository `BrainX9/priscoma` (GitHub leitet alte Links weiter), Image `brainx9/priscoma` und `ghcr.io/brainx9/priscoma`, Container `priscoma-db`/`-app`/`-worker`, Beispielordner `/volume1/docker/priscoma`, `PRISCOMA_IMAGE` im Image, Update-Prüfung `api.github.com/repos/BrainX9/priscoma/…`, Backup-Datei `priscoma-backup-….zip`.
 - **Übergangszeit:** Der Workflow veröffentlicht jede Version zusätzlich unter `brainx9/contracts-manager` und `ghcr.io/brainx9/contracts-manager`, damit alte Compose-Dateien Updates bekommen. Ende in den Release-Notes ankündigen und dann `*_IMAGE_OLD` aus dem Workflow entfernen.
 - Backups: Manifest `"app": "priscoma"`; `contracts.backup.BACKUP_APP_NAMES` akzeptiert auch `contracts-manager`.
 - Umstieg bestehender Installationen: `docs/operations.md#moving-to-the-new-name-0140`, deutsch in `docs/installation-synology-de.md`.
 - Backup: Eintrag `0.14.0` in `backup_upgrades.VERSIONS`, Schritt von 0.13.0 ist `no_changes`. `APP_VERSION` ist `0.14.0`.
+
+### Version 0.14.1: Unterzeile mit „Subscription“
+Keine neuen Abhängigkeiten, keine Migration. Kurzer Eintrag in `web.whats_new` (ein Test verlangt einen Eintrag je Version); der Eintrag 0.14.0 nennt ebenfalls die neue Unterzeile.
+
+- Unterzeile **Private Insurance, Subscription & Contract Management**, Akronym **Pr**ivate **I**nsurance, **S**ubscription & **Co**ntract **Ma**nagement (Wunsch des Maintainers): Anmeldeseiten, README, `docs/docker-hub.md`, Doku, Wiki, GitHub-Beschreibung, Social Preview.
+- Backup: Eintrag `0.14.1` in `backup_upgrades.VERSIONS`, Schritt von 0.14.0 ist `no_changes`. `APP_VERSION` ist `0.14.1`.
 
 ### Spätere Phasen (noch nicht umsetzen, nur Schnittstellen nicht verbauen)
 - REST-API mit `django-ninja` (automatische OpenAPI/Swagger-Doku)

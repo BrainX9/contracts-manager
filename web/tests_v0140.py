@@ -69,5 +69,5 @@ class NameTest(TestCase):
         User.objects.create_superuser("admin", password="x")
         page = self.client.get(reverse("login"))
         self.assertContains(page, "Priscoma")
-        self.assertContains(page, "<b>Pri</b>vate In<b>s</b>urance &amp; <b>Co</b>ntract <b>Ma</b>nagement", html=False)
+        self.assertContains(page, "<b>Pr</b>ivate <b>I</b>nsurance, <b>S</b>ubscription &amp; <b>Co</b>ntract <b>Ma</b>nagement", html=False)
         self.assertNotContains(page, "Contracts Manager")

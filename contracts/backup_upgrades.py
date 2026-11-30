@@ -277,6 +277,16 @@ VERSIONS = (
             "web": ["0011_system_mail"],
             "assistant": ["0004_document_ai"],
         },
+        # 0.14.0 -> 0.14.1: nur die Unterzeile des Namens, keine Migration
+        no_changes,
+    ),
+    BackupVersion(
+        "0.14.1",
+        {
+            "contracts": ["0019_notice_period"],
+            "web": ["0011_system_mail"],
+            "assistant": ["0004_document_ai"],
+        },
     ),
 )
 
