@@ -171,8 +171,8 @@ class ManageEmailSettingsTest(SuperuserMixin, TestCase):
                 self.assertTrue(response.context["form"].errors)
         self.assertEqual(SiteSettings.load().email_host, "smtp.env.test")
         # Absender mit Anzeigename ist erlaubt
-        self.client.post(self.url, self.data(email_sender="Contracts Manager <vertraege@example.test>"))
-        self.assertEqual(SiteSettings.load().email_sender, "Contracts Manager <vertraege@example.test>")
+        self.client.post(self.url, self.data(email_sender="Priscoma <vertraege@example.test>"))
+        self.assertEqual(SiteSettings.load().email_sender, "Priscoma <vertraege@example.test>")
 
     def test_reminder_time_updates_schedule(self):
         from django_q.models import Schedule

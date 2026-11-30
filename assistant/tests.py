@@ -878,7 +878,7 @@ class SelfTestTest(TestCase):
     def test_generated_pdf_has_text_layer(self):
         from . import extraction, selftest
 
-        text, method = extraction.pdf_text(selftest.pdf_bytes("Contracts Manager test document. Test code 123456"))
+        text, method = extraction.pdf_text(selftest.pdf_bytes("Priscoma test document. Test code 123456"))
         self.assertIn("Test code 123456", text)
         # Textebene, keine Texterkennung über Bilder
         self.assertEqual(method, "pdf_text")
@@ -1154,7 +1154,7 @@ class DocumentAITest(TestCase):
     def test_pdf_with_text_does_not_use_the_document_ai(self):
         from . import extraction, selftest
 
-        data = selftest.pdf_bytes("Contracts Manager test document with enough text on this page")
+        data = selftest.pdf_bytes("Priscoma test document with enough text on this page")
         with patch("assistant.vision.read_pdf") as read_pdf:
             text, method = extraction.pdf_text(data, self.reader())
         read_pdf.assert_not_called()

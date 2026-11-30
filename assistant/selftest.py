@@ -154,7 +154,7 @@ def check_tools(config):
 def check_local(config=None):
     code = new_code()
     # Lang genug, damit das PDF nicht als Scan gilt (extraction.MIN_CHARS_PER_PAGE)
-    text = f"Contracts Manager test document. Test code {code}"
+    text = f"Priscoma test document. Test code {code}"
     parts, failed = [], False
     with tempfile.TemporaryDirectory() as directory:
         for name, data, label in (

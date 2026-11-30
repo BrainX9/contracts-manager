@@ -20,7 +20,7 @@
   <div class="alert alert-info" role="status">
     <form method="post" action="{% url 'whats_new_seen' %}" class="d-flex flex-wrap align-items-center gap-2">
       {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <span><i class="bi bi-stars me-1" aria-hidden="true"></i>{% translate "Contracts Manager was updated." %} <a href="{% url 'whats_new' %}">{% translate "What's new" %}</a></span>
+      <span><i class="bi bi-stars me-1" aria-hidden="true"></i>{% translate "Priscoma was updated." %} <a href="{% url 'whats_new' %}">{% translate "What's new" %}</a></span>
       <button type="submit" class="btn btn-sm btn-outline-primary ms-auto">{% translate "Got it" %}</button>
     </form>
   </div>

@@ -138,7 +138,7 @@ class DropRootTest(SimpleTestCase):
 
     def test_switches_user_as_root_in_the_image(self):
         drop_root = self.drop_root()
-        environment = {"CONTRACTS_MANAGER_IMAGE": "1", "APP_UID": "1026", "APP_GID": "100"}
+        environment = {"PRISCOMA_IMAGE": "1", "APP_UID": "1026", "APP_GID": "100"}
         with patch.dict(os.environ, environment), patch("os.getuid", return_value=0), \
                 patch("os.execv") as execv, patch.object(sys, "argv", ["manage.py", "import_backup", "x.zip"]):
             drop_root()
@@ -149,18 +149,18 @@ class DropRootTest(SimpleTestCase):
 
     def test_nothing_happens_outside_the_image_or_as_user(self):
         drop_root = self.drop_root()
-        with patch.dict(os.environ, {"CONTRACTS_MANAGER_IMAGE": ""}), patch("os.getuid", return_value=0), \
+        with patch.dict(os.environ, {"PRISCOMA_IMAGE": ""}), patch("os.getuid", return_value=0), \
                 patch("os.execv") as execv:
             drop_root()
         execv.assert_not_called()
-        with patch.dict(os.environ, {"CONTRACTS_MANAGER_IMAGE": "1"}), patch("os.getuid", return_value=1000), \
+        with patch.dict(os.environ, {"PRISCOMA_IMAGE": "1"}), patch("os.getuid", return_value=1000), \
                 patch("os.execv") as execv:
             drop_root()
         execv.assert_not_called()
 
     def test_refuses_root_as_app_user(self):
         drop_root = self.drop_root()
-        with patch.dict(os.environ, {"CONTRACTS_MANAGER_IMAGE": "1", "APP_UID": "0"}), \
+        with patch.dict(os.environ, {"PRISCOMA_IMAGE": "1", "APP_UID": "0"}), \
                 patch("os.getuid", return_value=0), patch("os.execv") as execv:
             with self.assertRaises(SystemExit):
                 drop_root()

@@ -1,6 +1,6 @@
 {% load i18n %}{% blocktranslate with name=recipient.get_username %}Hello {{ name }},{% endblocktranslate %}
 
-{% blocktranslate %}a new version of Contracts Manager is available: {{ version }} (installed: {{ installed_version }}).{% endblocktranslate %}
+{% blocktranslate %}a new version of Priscoma is available: {{ version }} (installed: {{ installed_version }}).{% endblocktranslate %}
 
 {% translate "Release notes" %}: {{ release_url }}
 {% translate "How to update" %}: {{ operations_url }}

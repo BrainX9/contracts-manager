@@ -1,17 +1,21 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="88" height="88" alt="Contracts Manager logo">
+<img src="docs/logo.svg" width="88" height="88" alt="Priscoma logo">
 
-# Contracts Manager
+# Priscoma
+
+**Pri**vate In**s**urance & **Co**ntract **Ma**nagement
 
 **Keep track of every contract, subscription and insurance policy in your household – self-hosted, private and shareable.**
 
-[![Version](https://img.shields.io/badge/version-0.13.0-4f46e5)](#roadmap)
+[![Version](https://img.shields.io/badge/version-0.14.0-4f46e5)](#roadmap)
 [![Python](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-5.2%20LTS-092e20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169e1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker%20Compose-ready-2496ed?logo=docker&logoColor=white)](docker-compose.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+*Formerly “Contracts Manager” – renamed in version 0.14.0. Existing installations keep working; see [moving to the new name](docs/operations.md#moving-to-the-new-name-0140).*
 
 [Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Docker image](#docker-image) · [Documentation](#documentation) · [Built with Claude](#built-with-claude)
 
@@ -23,7 +27,7 @@
 
 ## What it does
 
-Electricity, internet, mobile, insurance, streaming, the gym – most households have a dozen or more running contracts, each with its own price, payment interval, notice period and paperwork. **Contracts Manager** brings them together in one place:
+Electricity, internet, mobile, insurance, streaming, the gym – most households have a dozen or more running contracts, each with its own price, payment interval, notice period and paperwork. **Priscoma** brings them together in one place:
 
 - See at a glance **what you pay per month and per year**, and where the money goes.
 - Record **price changes over time**, so you always know the current amount and the history behind it.
@@ -100,7 +104,7 @@ The user interface is available in **English and German** (per user).
 - **AI assistant** (optional): ask questions about your contracts, or upload a contract or invoice and let it propose the new contract – changes only after your approval; Claude, **Mistral AI**, OpenAI, an OpenAI-compatible provider or **Ollama** with local models, configured in the app (with a connection test and an editable system prompt); scans and photos are read by local text recognition (Tesseract) or an optional **document AI** – an OCR or vision model, e.g. **Mistral OCR**, a model at IONOS or in Ollama
 - **Backup and import** of all data and files as a single ZIP file (without passwords), in the app or on the command line; backups of older versions (0.1.0 and later) can be imported
 - **Single sign-on** with the Synology SSO Server (OpenID Connect), local login stays available
-- **Paperless-ngx** via its API: Paperless documents open inside Contracts Manager (for everyone who may read the contract), uploads can be transferred to Paperless with tags and correspondent – or simple links only
+- **Paperless-ngx** via its API: Paperless documents open inside Priscoma (for everyone who may read the contract), uploads can be transferred to Paperless with tags and correspondent – or simple links only
 - Clean, responsive interface with a sidebar, **light and dark mode** following the system setting
 - All assets served locally – no CDN, no tracking
 - Login lockout after repeated failed attempts, containers run as non-root
@@ -153,16 +157,16 @@ You need Docker with Docker Compose – on a Synology NAS the **Container Manage
 
 ### On a Synology NAS (Container Manager)
 
-1. In **File Station**, create the folder `docker/contracts-manager` and inside it the two folders `db` and `media`.
-2. Download [`docker-compose.yml`](https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml) and replace `CHANGE_ME` with a password of your own (letters and digits).
-3. In **Container Manager › Project › Create**: name `contracts-manager`, path the folder from step 1, source *Upload docker-compose.yml* (or *Create docker-compose.yml* and paste the file). Click **Next** until **Done**.
+1. In **File Station**, create the folder `docker/priscoma` and inside it the two folders `db` and `media`.
+2. Download [`docker-compose.yml`](https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml) and replace `CHANGE_ME` with a password of your own (letters and digits).
+3. In **Container Manager › Project › Create**: name `priscoma`, path the folder from step 1, source *Upload docker-compose.yml* (or *Create docker-compose.yml* and paste the file). Click **Next** until **Done**.
 4. Open `http://<address-of-your-NAS>:8010` and create the first administrator.
 
 ### With the command line
 
 ```bash
-mkdir contracts-manager && cd contracts-manager
-curl -fsSLO https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml
+mkdir priscoma && cd priscoma
+curl -fsSLO https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml
 mkdir db media
 nano docker-compose.yml   # replace CHANGE_ME with a password of your own
 docker compose up -d
@@ -175,14 +179,14 @@ Open <http://localhost:8010/>.
 On the first visit a new installation shows **Create administrator**: choose user name, email address (optional) and password. That account gets all rights, and the page disappears for good ([details](docs/configuration.md#first-administrator)). Create the administrator before the app is reachable from the internet.
 
 ```
-contracts-manager/
+priscoma/
 ├── docker-compose.yml
 ├── db/        PostgreSQL data   →  /var/lib/postgresql/data
 ├── media/     uploads           →  /app/media
 └── config/    generated key     →  /config   (created automatically)
 ```
 
-Three containers run: `contracts-manager-db`, `contracts-manager-app` and `contracts-manager-worker`. Migrations and translations are applied automatically on every start, and the folders `media` and `config` are given to the app user (`1000:1000`) – no `chown` needed.
+Three containers run: `priscoma-db`, `priscoma-app` and `priscoma-worker`. Migrations and translations are applied automatically on every start, and the folders `media` and `config` are given to the app user (`1000:1000`) – no `chown` needed.
 
 **Next steps**
 
@@ -193,23 +197,23 @@ Three containers run: `contracts-manager-db`, `contracts-manager-app` and `contr
 
 ## Docker image
 
-`app` and `worker` run a ready-made image from [Docker Hub](https://hub.docker.com/r/brainx9/contracts-manager). `docker compose up -d` downloads it; nothing is built on the server.
+`app` and `worker` run a ready-made image from [Docker Hub](https://hub.docker.com/r/brainx9/priscoma). `docker compose up -d` downloads it; nothing is built on the server.
 
 | | |
 |---|---|
-| Image | `brainx9/contracts-manager` on Docker Hub |
-| Mirror | `ghcr.io/brainx9/contracts-manager` (GitHub Container Registry, same image and tags) |
+| Image | `brainx9/priscoma` on Docker Hub |
+| Mirror | `ghcr.io/brainx9/priscoma` (GitHub Container Registry, same image and tags) |
 | Tags | `latest` (newest release) and one per version, e.g. `0.9.0` |
 | Platforms | `linux/amd64` and `linux/arm64` |
 | Built by | GitHub Actions on every version tag (`v…`), after the tests passed |
 
-- **Fixed version:** write e.g. `brainx9/contracts-manager:0.9.0` instead of `:latest` under `image:` (with `.env`: `APP_IMAGE_TAG=0.9.0`).
+- **Fixed version:** write e.g. `brainx9/priscoma:0.9.0` instead of `:latest` under `image:` (with `.env`: `APP_IMAGE_TAG=0.9.0`).
 - **Update:** `docker compose pull`, `docker compose up -d` (see [Operations](docs/operations.md#update)).
-- **Build it yourself** (for example for another platform): `docker build -t brainx9/contracts-manager:latest .` in the repository folder, then `docker compose up -d`. Compose uses the local image as long as it exists. For development use `docker-compose.dev.yml`, which builds locally and mounts the code ([Development](docs/development.md)).
+- **Build it yourself** (for example for another platform): `docker build -t brainx9/priscoma:latest .` in the repository folder, then `docker compose up -d`. Compose uses the local image as long as it exists. For development use `docker-compose.dev.yml`, which builds locally and mounts the code ([Development](docs/development.md)).
 
 ## Configuration
 
-Contracts Manager needs only a few settings before it starts. They are in the block `x-app-settings` at the top of `docker-compose.yml`; optional ones are commented out – remove the `#` to use them. Everything else – email, single sign-on, the AI assistant, Paperless – is set in the app under **Administration** (superusers), without a restart. Superusers also see the installed version there and a hint when a newer version exists (checked once a day at GitHub; can be switched off). After an update, every user sees a short **What's new** window once.
+Priscoma needs only a few settings before it starts. They are in the block `x-app-settings` at the top of `docker-compose.yml`; optional ones are commented out – remove the `#` to use them. Everything else – email, single sign-on, the AI assistant, Paperless – is set in the app under **Administration** (superusers), without a restart. Superusers also see the installed version there and a hint when a newer version exists (checked once a day at GitHub; can be switched off). After an update, every user sees a short **What's new** window once.
 
 | | Variable | Default | Purpose |
 |---|---|---|---|

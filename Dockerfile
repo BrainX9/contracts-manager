@@ -1,4 +1,4 @@
-# Dockerfile für Contracts Manager
+# Dockerfile für Priscoma
 
 FROM python:3.12-slim
 
@@ -6,7 +6,7 @@ FROM python:3.12-slim
 # für gunicorn und lässt sich in .env überschreiben.
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    CONTRACTS_MANAGER_IMAGE=1 \
+    PRISCOMA_IMAGE=1 \
     GUNICORN_CMD_ARGS="--bind 0.0.0.0:8000 --workers 2 --timeout 60 --no-control-socket"
 
 # Arbeitsverzeichnis
@@ -47,7 +47,7 @@ COPY . .
 # Statische Dateien für whitenoise einsammeln und Übersetzungen kompilieren.
 # Beim Bauen gibt es weder Secrets noch Datenbank, daher Platzhalter nur für
 # diese Befehle.
-RUN CONTRACTS_MANAGER_IMAGE= SECRET_KEY=build-only DATABASE_URL=sqlite:////tmp/build.sqlite3 \
+RUN PRISCOMA_IMAGE= SECRET_KEY=build-only DATABASE_URL=sqlite:////tmp/build.sqlite3 \
     sh -c "python manage.py collectstatic --noinput && python manage.py compilemessages --verbosity 0"
 
 # Die App läuft nicht als root. Seit 0.9.0 startet der Container als root,

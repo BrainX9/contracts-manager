@@ -44,9 +44,9 @@ class Entry:
 
 
 ENTRIES = (
-    Entry("0.9.0", _("Paperless inside Contracts Manager"), (
-        Item(_("If Paperless is connected via its API, Paperless documents open directly in Contracts "
-               "Manager. Everyone who may read a contract can open its documents, even without an account "
+    Entry("0.9.0", _("Paperless inside Priscoma"), (
+        Item(_("If Paperless is connected via its API, Paperless documents open directly in Priscoma. "
+               "Everyone who may read a contract can open its documents, even without an account "
                "in Paperless.")),
         Item(_("Uploaded documents can be transferred to Paperless with one button.")),
         Item(_("New page Administration › Paperless. Email, single sign-on and the AI assistant are now "
@@ -81,6 +81,13 @@ ENTRIES = (
                "three emails in total. After a renewal the reminder applies to the next period.")),
         Item(_("In the lists you can tick several entries and share them in one step, or hand them over to "
                "another owner.")),
+    )),
+    Entry("0.14.0", _("Contracts Manager is now called Priscoma"), (
+        Item(_("New name, same app: Priscoma stands for Private Insurance & Contract Management. Your data "
+               "and settings stay as they are.")),
+        Item(_("Docker image: brainx9/priscoma. The old name brainx9/contracts-manager still receives updates "
+               "for a while. Change the image in your Compose file; the release notes describe the steps."),
+             superuser_only=True),
     )),
 )
 

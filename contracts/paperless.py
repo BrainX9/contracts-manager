@@ -7,8 +7,8 @@ Bis Version 0.8.0 nur Links in die Weboberfläche (``PAPERLESS_URL`` in der
 
 - ``off``: keine Links, keine Anfragen;
 - ``links``: Links in die Weboberfläche wie bisher;
-- ``api``: Contracts Manager holt Paperless-Dokumente über die API und zeigt
-  sie selbst an (Rechte von Contracts Manager), und Uploads lassen sich an
+- ``api``: Priscoma holt Paperless-Dokumente über die API und zeigt
+  sie selbst an (Rechte von Priscoma), und Uploads lassen sich an
   Paperless übertragen (``web.paperless_sync``).
 
 Die API wird nur mit der Standardbibliothek angesprochen (``urllib``), mit
@@ -135,7 +135,7 @@ def _open(cfg, path, data=None, headers=None, method=None, timeout=TIMEOUT):
     request = urlrequest.Request(url, data=data, method=method, headers={
         "Authorization": f"Token {cfg.token}",
         "Accept": "application/json",
-        "User-Agent": "contracts-manager",
+        "User-Agent": "priscoma",
         **(headers or {}),
     })
     try:

@@ -31,7 +31,7 @@ LANGUAGE_NAMES = {"de": "German", "en": "English"}
 # Allgemeiner Teil des System-Prompts. Superuser können ihn unter
 # Verwaltung › KI-Assistent ersetzen (web.SiteSettings.ai_system_prompt,
 # Version 0.3.0); die festen Regeln darunter werden immer angehängt.
-DEFAULT_PROMPT = """You are the assistant of “Contracts Manager”, a self-hosted web app in which a household \
+DEFAULT_PROMPT = """You are the assistant of “Priscoma”, a self-hosted web app in which a household \
 keeps its private contracts, subscriptions and insurance policies.
 
 Your job

@@ -5,7 +5,7 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
   <div>
     <h1 class="h3 mb-1">{% translate "System" %}</h1>
-    <p class="text-body-secondary mb-0">Contracts Manager {{ version }}</p>
+    <p class="text-body-secondary mb-0">Priscoma {{ version }}</p>
   </div>
   {% if user.is_superuser %}
   <a class="btn btn-outline-secondary" href="{% url 'admin:index' %}"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>{% translate "Django administration" %}</a>

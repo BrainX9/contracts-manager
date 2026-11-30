@@ -532,7 +532,7 @@ class Document(models.Model):
     def paperless_url(self):
         """
         Adresse zum Öffnen eines Paperless-Dokuments (oder None): im Modus
-        "API" über Contracts Manager (web.document_views.paperless_document),
+        "API" über Priscoma (web.document_views.paperless_document),
         im Modus "Links" in der Weboberfläche von Paperless. Uploads öffnen
         immer die eigene Datei, auch mit Paperless-ID.
         """

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% endblock %} · Contracts Manager</title>
+  <title>{% block title %}{% endblock %} · Priscoma</title>
   <script>
     // Helles oder dunkles Design nach Systemeinstellung, vor dem ersten Zeichnen
     (function () {
@@ -37,7 +37,7 @@
     </button>
     <a class="app-brand" href="{% url 'dashboard' %}">
       <span class="app-brand-mark" aria-hidden="true"><i class="bi bi-file-earmark-check"></i></span>
-      Contracts Manager
+      Priscoma
     </a>
   </header>
 
@@ -46,7 +46,7 @@
       <div class="offcanvas-header">
         <a class="app-brand" href="{% url 'dashboard' %}">
           <span class="app-brand-mark" aria-hidden="true"><i class="bi bi-file-earmark-check"></i></span>
-          Contracts Manager
+          Priscoma
         </a>
         <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"
                 aria-label="{% translate 'Close' %}"></button>
@@ -141,7 +141,7 @@
         {% if user.is_superuser %}
         {# Version und Update-Hinweis (Version 0.5.0), nur für Superuser #}
         <div class="app-version">
-          <a class="app-version-link" href="{% url 'manage_system' %}">Contracts Manager {{ app_version }}</a>
+          <a class="app-version-link" href="{% url 'manage_system' %}">Priscoma {{ app_version }}</a>
           {% if update_available %}
           <a class="badge text-bg-warning app-version-update" href="{{ update_release_url }}" target="_blank" rel="noopener noreferrer"
              title="{% translate 'A newer version is available' %}"><i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i>{% blocktranslate with version=update_available %}Update {{ version }}{% endblocktranslate %}</a>

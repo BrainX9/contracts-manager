@@ -211,7 +211,7 @@ def paperless_document(request, pk):
     Datei eines Paperless-Dokuments über die API (Betriebsart "API"), nur mit
     Leserecht am Vertrag, sonst 404. Standard ist die von Paperless erzeugte
     PDF-Fassung, ``?original=1`` lädt das Original herunter. Es zählen nur
-    die Rechte in Contracts Manager.
+    die Rechte in Priscoma.
     """
     document = get_object_or_404(visible_to(request.user, Document.objects.all()), pk=pk)
     cfg = paperless.config()

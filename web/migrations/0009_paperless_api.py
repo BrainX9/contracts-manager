@@ -23,7 +23,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='sitesettings',
             name='paperless_tags',
-            field=models.CharField(blank=True, help_text='Comma separated, e.g. Contract, Contracts Manager. Missing tags are created in Paperless.', max_length=500, verbose_name='tags'),
+            field=models.CharField(blank=True, help_text='Comma separated, e.g. Contract, Priscoma. Missing tags are created in Paperless.', max_length=500, verbose_name='tags'),
         ),
         migrations.AddField(
             model_name='sitesettings',

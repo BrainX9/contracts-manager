@@ -53,7 +53,7 @@ class CheckTest(TestCase):
         request = urlopen.call_args.args[0]
         self.assertEqual(request.full_url, update_check.LATEST_URL)
         # Anonym: ein allgemeiner Name, keine Angaben zur Installation
-        self.assertEqual(request.get_header("User-agent"), "contracts-manager-update-check")
+        self.assertEqual(request.get_header("User-agent"), "priscoma-update-check")
         site = SiteSettings.load()
         self.assertEqual(site.latest_version, "0.6.0")
         self.assertIsNotNone(site.update_checked_at)
@@ -124,11 +124,11 @@ class DisplayTest(TestCase):
     def test_sidebar_shows_version_to_superusers_only(self):
         self.client.force_login(self.superuser)
         page = self.client.get(reverse("dashboard"))
-        self.assertContains(page, "Contracts Manager 0.5.0")
+        self.assertContains(page, "Priscoma 0.5.0")
         self.assertNotContains(page, "app-version-update")
         self.client.force_login(self.user)
         page = self.client.get(reverse("dashboard"))
-        self.assertNotContains(page, "Contracts Manager 0.5.0")
+        self.assertNotContains(page, "Priscoma 0.5.0")
 
     def test_sidebar_shows_the_update_hint(self):
         self.set_latest("0.6.0")

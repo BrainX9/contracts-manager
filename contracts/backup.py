@@ -58,6 +58,8 @@ from . import backup_upgrades
 FORMAT_VERSION = 1
 
 MANIFEST_NAME = "manifest.json"
+# Seit 0.14.0 heißt die App Priscoma; Backups mit dem alten Namen bleiben lesbar.
+BACKUP_APP_NAMES = ("priscoma", "contracts-manager")
 DATA_NAME = "data.json"
 MEDIA_PREFIX = "media/"
 
@@ -154,7 +156,7 @@ def migration_state():
 
 def default_filename(now=None):
     now = timezone.localtime(now)
-    return f"contracts-manager-backup-{now:%Y-%m-%d_%H%M%S}.zip"
+    return f"priscoma-backup-{now:%Y-%m-%d_%H%M%S}.zip"
 
 
 # --- Export -----------------------------------------------------------------
@@ -230,7 +232,7 @@ def write_backup(target):
             media_bytes += default_storage.size(name)
         manifest = {
             "format": FORMAT_VERSION,
-            "app": "contracts-manager",
+            "app": "priscoma",
             "app_version": settings.APP_VERSION,
             "created_at": timezone.now().isoformat(),
             "migrations": migration_state(),
@@ -293,7 +295,7 @@ def check_version(manifest):
         if backup_upgrades.is_newer(version):
             raise BackupError(
                 _("This backup was created with the newer version %(backup)s (installed: %(installed)s). "
-                  "Update Contracts Manager first, then import the backup.") % names
+                  "Update Priscoma first, then import the backup.") % names
             )
         raise BackupError(
             _("This backup was created with version %(backup)s, which this version cannot import "
@@ -313,9 +315,9 @@ def read_manifest(archive):
     try:
         manifest = json.loads(archive.read(MANIFEST_NAME))
     except (KeyError, ValueError):
-        raise BackupError(_("This file is not a Contracts Manager backup."))
-    if not isinstance(manifest, dict) or manifest.get("app") != "contracts-manager":
-        raise BackupError(_("This file is not a Contracts Manager backup."))
+        raise BackupError(_("This file is not a Priscoma backup."))
+    if not isinstance(manifest, dict) or manifest.get("app") not in BACKUP_APP_NAMES:
+        raise BackupError(_("This file is not a Priscoma backup."))
     if manifest.get("format") != FORMAT_VERSION:
         raise BackupError(_("This backup has a format that this version cannot read."))
     check_version(manifest)
@@ -339,7 +341,7 @@ def open_archive(source):
     try:
         return zipfile.ZipFile(source)
     except (zipfile.BadZipFile, OSError):
-        raise BackupError(_("This file is not a Contracts Manager backup."))
+        raise BackupError(_("This file is not a Priscoma backup."))
 
 
 def inspect_backup(source):
@@ -535,7 +537,7 @@ def import_backup(source):
 
 
 def upload_directory():
-    directory = Path(tempfile.gettempdir()) / "contracts-manager-import"
+    directory = Path(tempfile.gettempdir()) / "priscoma-import"
     directory.mkdir(mode=0o700, exist_ok=True)
     return directory
 

@@ -1,6 +1,6 @@
 {% load i18n %}{% blocktranslate with name=recipient.get_username %}Hello {{ name }},{% endblocktranslate %}
 
-{% blocktranslate %}Contracts Manager has been updated to version {{ version }}. What's new:{% endblocktranslate %}
+{% blocktranslate %}Priscoma has been updated to version {{ version }}. What's new:{% endblocktranslate %}
 {% for entry, items in entries %}
 {{ entry.title }} ({{ entry.version }})
 {% for item in items %}- {{ item.text }}

@@ -95,7 +95,7 @@ The Django admin (`/admin/`) remains available to superusers only.
 
 ## Email and reminders
 
-Contracts Manager sends emails via SMTP: reminders, invitations and password reset links. Without SMTP settings, emails are only written to the log.
+Priscoma sends emails via SMTP: reminders, invitations and password reset links. Without SMTP settings, emails are only written to the log.
 
 ### SMTP in the app
 
@@ -153,7 +153,7 @@ sudo docker compose exec app python manage.py send_reminders
 
 ### System emails
 
-Since 0.11.0 Contracts Manager sends system emails to the members of the group **Systemmail** (with an email address, active accounts only):
+Since 0.11.0 Priscoma sends system emails to the members of the group **Systemmail** (with an email address, active accounts only):
 
 | Email | Who | When |
 |---|---|---|
@@ -170,7 +170,7 @@ Users can optionally sign in with their Synology account (OpenID Connect via the
 
 1. Open the **SSO Server** package and enable **OIDC** under the services. The server URL must be reachable via HTTPS, e.g. `https://nas.example.com`.
 2. Add an application (type OIDC):
-   - Name: e.g. `Contracts Manager`
+   - Name: e.g. `Priscoma`
    - Redirect URI: `https://contracts.example.com/oidc/callback/` (exactly like this, with a trailing slash)
 3. Note the **application ID** (client ID) and **application secret** (client secret).
 
@@ -189,11 +189,11 @@ The SSO Server endpoints (`/webman/sso/…`) are derived from the address of the
 
 ### Rules
 
-- Users are matched by **user name** (claim `username` of the SSO Server), case-insensitive: Synology user `anna` signs in as Contracts Manager user `anna`.
+- Users are matched by **user name** (claim `username` of the SSO Server), case-insensitive: Synology user `anna` signs in as Priscoma user `anna`.
 - With *Create unknown users* off (default) only users created beforehand may sign in; others see an error on the login page.
 - With *Create unknown users* on unknown users are created on first sign-in: groups “Benutzer” and “Alle”, no local password, never superuser or staff.
 - Deactivated users cannot sign in via SSO either.
-- **Log out** ends the Contracts Manager session only, not the SSO Server session.
+- **Log out** ends the Priscoma session only, not the SSO Server session.
 
 ## Payment methods
 
@@ -270,7 +270,7 @@ Every contract has a **Documents** card listing both kinds of documents together
 
 | Icon | Source | Content |
 |---|---|---|
-| Hard drive (blue) | **Upload** | A file stored in Contracts Manager |
+| Hard drive (blue) | **Upload** | A file stored in Priscoma |
 | Archive box (green) | **Paperless** | A document in Paperless-ngx (name and document ID), see [Paperless-ngx](#paperless-ngx) |
 
 - **Allowed files:** PDF, JPG, PNG, WebP, DOCX, XLSX, ODT, ODS, TXT and EML, up to **20 MB** each. PDFs and images open in a new tab, other files are downloaded.
@@ -290,27 +290,27 @@ Contract partners and contract documents can point to [Paperless-ngx](https://do
 
 The IDs appear in the Paperless address bar, e.g. `…/documents/123/details` for document 123. For correspondents, filter the document list by the correspondent and read the ID from the address.
 
-Under **Administration › Paperless** (superusers) choose how Contracts Manager uses Paperless:
+Under **Administration › Paperless** (superusers) choose how Priscoma uses Paperless:
 
 | Mode | What happens |
 |---|---|
 | **Off** (default) | No links and no requests. Paperless documents keep their ID but cannot be opened from here. |
-| **Links only** | IDs become links that open Paperless in a new tab, where you sign in as usual. Contracts Manager does not access Paperless. |
-| **API** | Contracts Manager talks to Paperless with an API token: Paperless documents open **inside Contracts Manager** and uploads can be **transferred to Paperless**. |
+| **Links only** | IDs become links that open Paperless in a new tab, where you sign in as usual. Priscoma does not access Paperless. |
+| **API** | Priscoma talks to Paperless with an API token: Paperless documents open **inside Priscoma** and uploads can be **transferred to Paperless**. |
 
 Installations that had `PAPERLESS_URL` in `.env` start in **Links only** with that address; the variable is copied once and ignored afterwards.
 
 ### Setting up the API
 
-1. In Paperless, create a user, e.g. **Contracts-Manager**, and give it permission to *view* and *add* documents and tags, to *view* correspondents and – recommended – to *view* tasks. It must also be allowed to **see the documents you link** – documents owned by other Paperless users are only visible if they are shared with it (for example through a group).
+1. In Paperless, create a user, e.g. **Priscoma**, and give it permission to *view* and *add* documents and tags, to *view* correspondents and – recommended – to *view* tasks. It must also be allowed to **see the documents you link** – documents owned by other Paperless users are only visible if they are shared with it (for example through a group).
 2. Sign in to Paperless as that user and create an **API token** (profile › API token).
-3. In Contracts Manager open **Administration › Paperless**, choose **API**, enter the address of Paperless and the token, and click **Test**. The test checks the connection and the tags without creating anything.
+3. In Priscoma open **Administration › Paperless**, choose **API**, enter the address of Paperless and the token, and click **Test**. The test checks the connection and the tags without creating anything.
 
 The token is stored in the database, never shown again and not part of a backup.
 
 ### Opening Paperless documents
 
-With the API, a Paperless document opens in Contracts Manager: by default the PDF version Paperless created (with text recognition), or the original via **Download original**. Only the rights in Contracts Manager count – everyone who may read the contract can open the document, even without an account in Paperless. **Open in Paperless** next to it leads to the Paperless web interface.
+With the API, a Paperless document opens in Priscoma: by default the PDF version Paperless created (with text recognition), or the original via **Download original**. Only the rights in Priscoma count – everyone who may read the contract can open the document, even without an account in Paperless. **Open in Paperless** next to it leads to the Paperless web interface.
 
 ### Transferring uploads to Paperless
 
@@ -321,15 +321,15 @@ Uploaded documents without a Paperless ID get a button **Transfer to Paperless**
 - optionally a **user tag**: prefix plus user name, e.g. `CM-anna`, so you can see in Paperless who transferred it,
 - the **correspondent**, if the contract partner has a Paperless correspondent ID.
 
-Paperless processes the file in the background; Contracts Manager waits for the result and then stores the ID of the new Paperless document. If the same file is already in Paperless (same checksum), that document is linked without uploading it again – also when you click **Try again** after an error. Without the permission to view tasks, Contracts Manager finds the new document by its checksum; errors in Paperless (e.g. an unreadable file) are then only reported after an hour. Errors are shown below the document, with a button to try again. The file in Contracts Manager stays.
+Paperless processes the file in the background; Priscoma waits for the result and then stores the ID of the new Paperless document. If the same file is already in Paperless (same checksum), that document is linked without uploading it again – also when you click **Try again** after an error. Without the permission to view tasks, Priscoma finds the new document by its checksum; errors in Paperless (e.g. an unreadable file) are then only reported after an hour. Errors are shown below the document, with a button to try again. The file in Priscoma stays.
 
 ## AI assistant
 
-Contracts Manager has an optional chat assistant that answers questions about your contracts (“How much do I pay for insurance per month?”). It is switched off until you configure a provider.
+Priscoma has an optional chat assistant that answers questions about your contracts (“How much do I pay for insurance per month?”). It is switched off until you configure a provider.
 
 A superuser sets it up under **Administration › AI settings**. Then add the users who may use the assistant to the group **“KI”** (Administration › Groups); superusers can always use it. The assistant appears in the sidebar, and **Administration › System** shows its status.
 
-**Claude specifics:** current Claude models always think before answering. Contracts Manager stores these thinking blocks with the conversation and sends them back unchanged, keeps the system prompt of a conversation fixed, and never changes the tool list within a conversation – Claude rejects changed histories otherwise. When calling Anthropic directly (no own address of the API), a request the model declines for safety reasons is automatically retried on Anthropic's recommended fallback model where possible; otherwise the chat shows that the request was declined.
+**Claude specifics:** current Claude models always think before answering. Priscoma stores these thinking blocks with the conversation and sends them back unchanged, keeps the system prompt of a conversation fixed, and never changes the tool list within a conversation – Claude rejects changed histories otherwise. When calling Anthropic directly (no own address of the API), a request the model declines for safety reasons is automatically retried on Anthropic's recommended fallback model where possible; otherwise the chat shows that the request was declined.
 
 ### Mistral AI
 
@@ -373,9 +373,9 @@ How it works: when an uploaded file has no text, the worker turns its pages into
 
 - `lightonai/LightOnOCR-2-1B` with type **OCR model** – a model made for reading documents; it returns Markdown.
 - Or a model whose model card lists **image input**, with type **Vision model**. IONOS rejects images for other models with error 400.
-- IONOS does not accept PDF files, only images; Contracts Manager converts the pages. Limits per request: 12 MiB per image, 16 MiB in total – the scaled pages stay well below.
+- IONOS does not accept PDF files, only images; Priscoma converts the pages. Limits per request: 12 MiB per image, 16 MiB in total – the scaled pages stay well below.
 
-**Ollama** – pull a vision model, e.g. `ollama pull qwen3-vl:8b`, and enter it with type **Vision model**. Ollama only accepts images embedded in the request (base64), which Contracts Manager does. On a computer without a graphics card, reading a page can take a minute or more; reading stops after about four minutes and notes which pages were read.
+**Ollama** – pull a vision model, e.g. `ollama pull qwen3-vl:8b`, and enter it with type **Vision model**. Ollama only accepts images embedded in the request (base64), which Priscoma does. On a computer without a graphics card, reading a page can take a minute or more; reading stops after about four minutes and notes which pages were read.
 
 **Test** has a step *Document AI*: it sends a generated image with a number and checks whether the model reads it.
 
@@ -446,7 +446,7 @@ The app runs fine behind a reverse proxy, e.g. for HTTPS and access from the int
 
 | Setting | Value |
 |---|---|
-| **Target** | Proxy on the host: `http://<host>:8010` (the port from `ports:` in the Compose file). Proxy as a container in the same Docker network: `http://contracts-manager-app:8000` – the internal port **8000**, not 8010. |
+| **Target** | Proxy on the host: `http://<host>:8010` (the port from `ports:` in the Compose file). Proxy as a container in the same Docker network: `http://priscoma-app:8000` – the internal port **8000**, not 8010. |
 | **Headers** | Pass on `Host` (the address the browser used) and set `X-Forwarded-Proto` (`https`) and `X-Forwarded-For`. Caddy, Traefik and Nginx Proxy Manager do this by themselves; plain Nginx needs the lines below. |
 | **`USE_HTTPS: "True"`** | In the Compose file as soon as the app is reached via HTTPS. Without it, logging in fails with a CSRF error. |
 | **`ALLOWED_HOSTS`** | Optional. If set, it must contain the domain of the proxy, e.g. `contracts.example.com`. |
@@ -458,17 +458,17 @@ Block port 8010 for access from outside (firewall), so the app can only be reach
 
 ### Same Docker network
 
-The Compose file creates a network named after its folder, e.g. `contracts-manager_default`. A proxy from another Compose project joins it like this (in the proxy's Compose file):
+The Compose file creates a network named after its folder, e.g. `priscoma_default`. A proxy from another Compose project joins it like this (in the proxy's Compose file):
 
 ```yaml
 services:
   proxy:
     # …
-    networks: [default, contracts-manager]
+    networks: [default, priscoma]
 
 networks:
-  contracts-manager:
-    name: contracts-manager_default
+  priscoma:
+    name: priscoma_default
     external: true
 ```
 
@@ -487,7 +487,7 @@ server {
     client_max_body_size 25m;
 
     location / {
-        proxy_pass http://contracts-manager-app:8000;   # or http://<host>:8010
+        proxy_pass http://priscoma-app:8000;   # or http://<host>:8010
         proxy_set_header Host $http_host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -500,11 +500,11 @@ server {
 
 ```
 contracts.example.com {
-    reverse_proxy contracts-manager-app:8000
+    reverse_proxy priscoma-app:8000
 }
 ```
 
-**Traefik** (labels on the service `app` in the Compose file of Contracts Manager; Traefik must be in the same network)
+**Traefik** (labels on the service `app` in the Compose file of Priscoma; Traefik must be in the same network)
 
 ```yaml
     labels:
@@ -517,13 +517,13 @@ contracts.example.com {
 
 Traefik passes uploads of any size by default.
 
-**Nginx Proxy Manager:** new proxy host with the domain, scheme `http`, forward hostname `contracts-manager-app` and port `8000` (same Docker network) or the address of the host and port `8010`. On the tab SSL request a certificate and enable *Force SSL*. Under *Advanced* add `client_max_body_size 25m;`. WebSockets support is not needed.
+**Nginx Proxy Manager:** new proxy host with the domain, scheme `http`, forward hostname `priscoma-app` and port `8000` (same Docker network) or the address of the host and port `8010`. On the tab SSL request a certificate and enable *Force SSL*. Under *Advanced* add `client_max_body_size 25m;`. WebSockets support is not needed.
 
 ### Troubleshooting
 
 | Symptom | Cause |
 |---|---|
-| No connection, *502 Bad Gateway* or timeout | Wrong target: in the same Docker network use `contracts-manager-app:8000`; from the host use port `8010`. A proxy in another Docker network cannot reach the container by name. Check that the app runs: `docker compose ps` (state *healthy*). |
+| No connection, *502 Bad Gateway* or timeout | Wrong target: in the same Docker network use `priscoma-app:8000`; from the host use port `8010`. A proxy in another Docker network cannot reach the container by name. Check that the app runs: `docker compose ps` (state *healthy*). |
 | *400 Bad Request* | `ALLOWED_HOSTS` is set but does not contain the domain, or the proxy does not pass on `Host`. |
 | *403 CSRF verification failed* when logging in | `USE_HTTPS` is missing, the proxy does not set `X-Forwarded-Proto`, or it changes the address: set `CSRF_TRUSTED_ORIGINS`. |
 | *413* when uploading | The proxy limits the request size; allow at least 21 MB. |
