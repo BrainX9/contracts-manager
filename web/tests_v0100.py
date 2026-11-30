@@ -75,7 +75,7 @@ class WhatsNewTest(TestCase):
         page = self.client.get(reverse("dashboard"))
         self.assertContains(page, 'id="whats-new"')
         self.assertContains(page, "Zehn")
-        self.assertContains(page, "https://github.com/BrainX9/contracts-manager/releases/tag/v0.10.0")
+        self.assertContains(page, "https://github.com/BrainX9/priscoma/releases/tag/v0.10.0")
         self.assertNotContains(page, "Zukunft")
         self.assertNotContains(page, "nur Chef")
         response = self.client.post(reverse("whats_new_seen"), HTTP_X_REQUESTED_WITH="fetch")

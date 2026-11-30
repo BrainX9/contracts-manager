@@ -424,7 +424,7 @@ class EmailSettingsForm(SecretFieldMixin, BootstrapFormMixin, forms.ModelForm):
         return value
 
     def clean_email_sender(self):
-        # Auch mit Anzeigename: Contracts Manager <contracts@example.com>
+        # Auch mit Anzeigename: Priscoma <contracts@example.com>
         from email.utils import parseaddr
 
         value = self.cleaned_data["email_sender"].strip()
@@ -609,12 +609,12 @@ class PaperlessSettingsForm(SecretFieldMixin, BootstrapFormMixin, forms.ModelFor
         super().__init__(*args, **kwargs)
         self.fields["paperless_url"].widget.attrs["placeholder"] = "https://paperless.example.com"
         self.fields["paperless_url"].help_text = _("Address you open Paperless at in the browser.")
-        self.fields["paperless_tags"].widget.attrs["placeholder"] = "Contracts Manager"
+        self.fields["paperless_tags"].widget.attrs["placeholder"] = "Priscoma"
         self.setup_secret(
             "",
             _("A token is stored. Leave empty to keep it."),
             "",
-            _("Only needed for the API. Create it in Paperless for the user “Contracts-Manager” (profile › API token)."),
+            _("Only needed for the API. Create it in Paperless for the user “Priscoma” (profile › API token)."),
         )
 
     def clean_paperless_url(self):

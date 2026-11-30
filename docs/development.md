@@ -23,7 +23,7 @@ Then start:
 docker compose up --build
 ```
 
-With `COMPOSE_FILE`, Compose loads `docker-compose.dev.yml` automatically: the image is built locally from the `Dockerfile` (as `contracts-manager-app`) instead of being downloaded, the database lives in the Docker volume `postgres_data`, the code is mounted and gunicorn runs with `--reload`, so code changes take effect without a restart. After changing background tasks, restart the worker (`docker compose restart worker`). The containers are named `contracts-manager-app`, `contracts-manager-db` and `contracts-manager-worker`; `docker compose` commands use the service names `app`, `db` and `worker`.
+With `COMPOSE_FILE`, Compose loads `docker-compose.dev.yml` automatically: the image is built locally from the `Dockerfile` (as `priscoma-app`) instead of being downloaded, the database lives in the Docker volume `postgres_data`, the code is mounted and gunicorn runs with `--reload`, so code changes take effect without a restart. After changing background tasks, restart the worker (`docker compose restart worker`). The containers are named `priscoma-app`, `priscoma-db` and `priscoma-worker`; `docker compose` commands use the service names `app`, `db` and `worker`.
 
 The interface runs at <http://localhost:8000/>, the Django admin at <http://localhost:8000/admin/>.
 
@@ -86,7 +86,7 @@ docker compose restart app
 
 The workflow [`.github/workflows/docker-image.yml`](../.github/workflows/docker-image.yml) builds the image on GitHub:
 
-- **A tag `v…`** (e.g. `v0.3.0`) builds the image, runs the tests inside it and, if they pass, publishes it for `amd64` and `arm64` as `brainx9/contracts-manager:<version>` and `:latest` on Docker Hub, and under the same tags as `ghcr.io/brainx9/contracts-manager`.
+- **A tag `v…`** (e.g. `v0.3.0`) builds the image, runs the tests inside it and, if they pass, publishes it for `amd64` and `arm64` as `brainx9/priscoma:<version>` and `:latest` on Docker Hub, and under the same tags as `ghcr.io/brainx9/priscoma`.
 - **Run manually** (Actions › Docker image › Run workflow) builds and tests only; nothing is published.
 
 To release a version: set `APP_VERSION` in `config/settings.py`, merge into `main`, then create and push the tag:
@@ -108,4 +108,4 @@ Since 0.3.0 the Compose file downloads the image from Docker Hub; the GitHub Con
 
 The repository on Docker Hub is created by the first push; it is public by default. Without the secrets the workflow stops at the login and publishes nothing, neither to Docker Hub nor to the GitHub Container Registry. In a fork, change `DOCKERHUB_IMAGE` in the workflow to your own account.
 
-**GitHub Container Registry:** if `docker pull ghcr.io/…` asks for a login, open the package on GitHub (your profile › *Packages* › `contracts-manager` › *Package settings* › *Change package visibility*) and make it **Public**; the visibility of a package is independent of the one of the repository.
+**GitHub Container Registry:** if `docker pull ghcr.io/…` asks for a login, open the package on GitHub (your profile › *Packages* › `priscoma` › *Package settings* › *Change package visibility*) and make it **Public**; the visibility of a package is independent of the one of the repository.

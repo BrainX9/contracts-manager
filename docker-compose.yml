@@ -1,6 +1,6 @@
-# Contracts Manager – Docker Compose (no .env file needed)
+# Priscoma – Docker Compose (no .env file needed)
 #
-# 1. Create a folder, e.g. /volume1/docker/contracts-manager, put this file
+# 1. Create a folder, e.g. /volume1/docker/priscoma, put this file
 #    into it and create the subfolders db and media next to it.
 # 2. Replace CHANGE_ME with a password of your own (letters and digits).
 # 3. Start: docker compose up -d   (or create a project in the Synology
@@ -10,7 +10,7 @@
 #
 # Keep this file private, it contains the database password. A "$" in a
 # value must be written as "$$". More settings: docs/configuration.md
-# (https://github.com/BrainX9/contracts-manager/blob/main/docs/configuration.md).
+# (https://github.com/BrainX9/priscoma/blob/main/docs/configuration.md).
 
 x-app-settings: &app-settings
   # --- Required ------------------------------------------------------------
@@ -37,7 +37,7 @@ x-app-settings: &app-settings
 services:
   db:
     image: pgvector/pgvector:pg17
-    container_name: contracts-manager-db
+    container_name: priscoma-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: *db-name
@@ -58,8 +58,8 @@ services:
       retries: 10
 
   app:
-    image: brainx9/contracts-manager:latest
-    container_name: contracts-manager-app
+    image: brainx9/priscoma:latest
+    container_name: priscoma-app
     restart: unless-stopped
     ports:
       # Change the left number if port 8010 is taken on your server
@@ -96,8 +96,8 @@ services:
       start_period: 30s
 
   worker:
-    image: brainx9/contracts-manager:latest
-    container_name: contracts-manager-worker
+    image: brainx9/priscoma:latest
+    container_name: priscoma-worker
     restart: unless-stopped
     command: ["python", "manage.py", "qcluster"]
     environment:

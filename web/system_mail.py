@@ -29,7 +29,7 @@ from . import update_check, whats_new
 
 logger = logging.getLogger(__name__)
 
-OPERATIONS_URL = "https://github.com/BrainX9/contracts-manager/blob/main/docs/operations.md#update"
+OPERATIONS_URL = "https://github.com/BrainX9/priscoma/blob/main/docs/operations.md#update"
 
 
 def recipients(superusers_only=False):

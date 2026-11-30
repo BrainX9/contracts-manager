@@ -2,7 +2,7 @@
 
 [← Back to README](../README.md)
 
-This guide sets up Contracts Manager on a Synology NAS with Docker Compose only. One file is all you need: `docker-compose.yml` describes the containers and holds the few settings; everything else is set in the app. Nothing is cloned or built on the Synology; the app comes as a [ready-made Docker image](#the-docker-image). For a detailed walkthrough for beginners in German see [Schritt-für-Schritt-Anleitung](installation-synology-de.md).
+This guide sets up Priscoma on a Synology NAS with Docker Compose only. One file is all you need: `docker-compose.yml` describes the containers and holds the few settings; everything else is set in the app. Nothing is cloned or built on the Synology; the app comes as a [ready-made Docker image](#the-docker-image). For a detailed walkthrough for beginners in German see [Schritt-für-Schritt-Anleitung](installation-synology-de.md).
 
 ## Requirements
 
@@ -12,10 +12,10 @@ This guide sets up Contracts Manager on a Synology NAS with Docker Compose only.
 
 ## 1. Create the project folder
 
-The default location is `/volume1/docker/contracts-manager`. Everything lives in this one folder:
+The default location is `/volume1/docker/priscoma`. Everything lives in this one folder:
 
 ```
-/volume1/docker/contracts-manager/
+/volume1/docker/priscoma/
 ├── docker-compose.yml   the containers and settings (from GitHub)
 ├── db/                  database (PostgreSQL)  →  /var/lib/postgresql/data
 ├── media/               uploaded files (logos, documents)  →  /app/media
@@ -23,10 +23,10 @@ The default location is `/volume1/docker/contracts-manager`. Everything lives in
 └── backups/             backups (step 7)
 ```
 
-In **File Station** open the shared folder `docker`, create the folder `contracts-manager` and inside it the folders `db`, `media` and `backups`. Or with SSH:
+In **File Station** open the shared folder `docker`, create the folder `priscoma` and inside it the folders `db`, `media` and `backups`. Or with SSH:
 
 ```bash
-sudo mkdir -p /volume1/docker/contracts-manager/db /volume1/docker/contracts-manager/media /volume1/docker/contracts-manager/backups
+sudo mkdir -p /volume1/docker/priscoma/db /volume1/docker/priscoma/media /volume1/docker/priscoma/backups
 ```
 
 You do not need to change any owner: on every start the app container gives `media` and `config` to the user the app runs as (`1000:1000`, configurable with `APP_UID` and `APP_GID`) and then drops root.
@@ -36,7 +36,7 @@ You do not need to change any owner: on every start the app container gives `med
 
 ## 2. Get the Compose file and set the password
 
-Download [`docker-compose.yml`](https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml) (or with SSH: `cd /volume1/docker/contracts-manager && curl -fsSLO https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml`). `main` is the current file; use a version tag (e.g. `v0.9.0`) in the address for the file of one release.
+Download [`docker-compose.yml`](https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml) (or with SSH: `cd /volume1/docker/priscoma && curl -fsSLO https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml`). `main` is the current file; use a version tag (e.g. `v0.9.0`) in the address for the file of one release.
 
 Open it in a text editor and replace `CHANGE_ME` with a password of your own, **letters and digits only** (e.g. from `openssl rand -hex 24`). That is the only required change. Optional settings are already in the file, commented out – remove the `#` to use them:
 
@@ -56,8 +56,8 @@ Email, single sign-on, the AI assistant and Paperless are set up later in the ap
 
 **Container Manager › Project › Create**:
 
-- Project name: `contracts-manager`
-- Path: `/docker/contracts-manager` (the folder from step 1)
+- Project name: `priscoma`
+- Path: `/docker/priscoma` (the folder from step 1)
 - Source: *Use existing docker-compose.yml* if the file is already in the folder, otherwise *Upload docker-compose.yml* or *Create docker-compose.yml* and paste it
 
 Click **Next** (no web portal needed) until **Done**. Container Manager downloads the images and starts the project.
@@ -65,7 +65,7 @@ Click **Next** (no web portal needed) until **Done**. Container Manager download
 With SSH instead:
 
 ```bash
-cd /volume1/docker/contracts-manager && sudo docker compose up -d
+cd /volume1/docker/priscoma && sudo docker compose up -d
 ```
 
 ## 4. Check the start
@@ -76,7 +76,7 @@ On the first start PostgreSQL creates the database in `db`, then the app applies
 sudo docker compose ps
 ```
 
-`db` and `app` should be `healthy`; then `worker` starts. Logs if something goes wrong (Container Manager › Container › `contracts-manager-app` › Log, or):
+`db` and `app` should be `healthy`; then `worker` starts. Logs if something goes wrong (Container Manager › Container › `priscoma-app` › Log, or):
 
 ```bash
 sudo docker compose logs app
@@ -84,19 +84,19 @@ sudo docker compose logs app
 
 | Service | Container | Purpose |
 |---|---|---|
-| `db` | `contracts-manager-db` | PostgreSQL 17 |
-| `app` | `contracts-manager-app` | the Django application, port 8010 |
-| `worker` | `contracts-manager-worker` | background tasks (reminders, AI assistant, Paperless) |
+| `db` | `priscoma-db` | PostgreSQL 17 |
+| `app` | `priscoma-app` | the Django application, port 8010 |
+| `worker` | `priscoma-worker` | background tasks (reminders, AI assistant, Paperless) |
 
 In `docker compose` commands you use the service name, in the Container Manager and with `docker exec` the container name. On older Synology versions the command may be called `docker-compose`.
 
 ## The Docker image
 
-`app` and `worker` run the image `brainx9/contracts-manager` from Docker Hub (the same image is also available as `ghcr.io/brainx9/contracts-manager`). GitHub builds it whenever a new version is released; nothing is built on the Synology.
+`app` and `worker` run the image `brainx9/priscoma` from Docker Hub (the same image is also available as `ghcr.io/brainx9/priscoma`). GitHub builds it whenever a new version is released; nothing is built on the Synology.
 
 | | |
 |---|---|
-| Image | `brainx9/contracts-manager` on Docker Hub |
+| Image | `brainx9/priscoma` on Docker Hub |
 | Tags | `latest` (newest version) and one per version, e.g. `0.9.0` |
 | Platforms | `linux/amd64` (Intel/AMD) and `linux/arm64` (ARM). Other platforms such as 32-bit ARM are not published; [build the image yourself](../README.md#docker-image) there. |
 | Database | `pgvector/pgvector:pg17` from Docker Hub |
@@ -104,7 +104,7 @@ In `docker compose` commands you use the service name, in the Container Manager 
 **Pin a version.** `latest` moves with every release. To decide yourself when to update, write a fixed version under `image:` for `app` and `worker`:
 
 ```yaml
-    image: brainx9/contracts-manager:0.9.0
+    image: brainx9/priscoma:0.9.0
 ```
 
 `docker compose pull` then changes nothing until you raise it (with `.env`: `APP_IMAGE_TAG=0.9.0`). Updating and going back: [operations › update](operations.md#update).
@@ -143,7 +143,7 @@ Control Panel › Login Portal › Advanced › Reverse Proxy › Create:
 
 Assign a certificate for the host name under Control Panel › Security › Certificate (e.g. Let's Encrypt).
 
-Then set `USE_HTTPS: "True"` and `ALLOWED_HOSTS: "contracts.example.com"` in `docker-compose.yml` (remove the `#`) and apply it: Container Manager › Project › `contracts-manager` › Action › Build (or `sudo docker compose up -d`).
+Then set `USE_HTTPS: "True"` and `ALLOWED_HOSTS: "contracts.example.com"` in `docker-compose.yml` (remove the `#`) and apply it: Container Manager › Project › `priscoma` › Action › Build (or `sudo docker compose up -d`).
 
 Django recognises HTTPS by the header `X-Forwarded-Proto: https`. If you get a CSRF error when logging in, add the custom header `X-Forwarded-Proto` with the value `$scheme` in the reverse proxy, or set `CSRF_TRUSTED_ORIGINS` to the exact address (with `https://`, without a trailing slash).
 
@@ -155,9 +155,9 @@ Control Panel › Task Scheduler › Create › Scheduled Task › User-defined 
 
 ```
 PATH=/usr/local/bin:/usr/bin:/bin:$PATH
-DIR=/volume1/docker/contracts-manager/backups
+DIR=/volume1/docker/priscoma/backups
 FILE="$DIR/contracts-$(date +%Y-%m-%d_%H%M%S).dump"
-if docker exec contracts-manager-db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$FILE.partial" && [ -s "$FILE.partial" ]; then
+if docker exec priscoma-db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$FILE.partial" && [ -s "$FILE.partial" ]; then
   mv "$FILE.partial" "$FILE" && chmod 600 "$FILE"
   find "$DIR" -maxdepth 1 -name 'contracts-*.dump' -mtime +30 -delete
 else
@@ -167,9 +167,11 @@ else
 fi
 ```
 
-It writes a compressed dump to `backups/`, only keeps complete files and deletes dumps older than 30 days (the number in the `find` line). Run the task once and check `ls -lh /volume1/docker/contracts-manager/backups`. Restoring: [operations › restore](operations.md#restore). Also copy `backups` and `media` to an external target with **Hyper Backup**.
+It writes a compressed dump to `backups/`, only keeps complete files and deletes dumps older than 30 days (the number in the `find` line). Run the task once and check `ls -lh /volume1/docker/priscoma/backups`. Restoring: [operations › restore](operations.md#restore). Also copy `backups` and `media` to an external target with **Hyper Backup**.
 
 ## Existing installations
+
+**Installed as Contracts Manager (before 0.14.0):** the old image name keeps receiving updates for a while. How to switch to `brainx9/priscoma`: [moving to the new name](operations.md#moving-to-the-new-name-0140).
 
 **Installed before 0.9.0 (with `.env`):** nothing to do. Your `docker-compose.yml` and `.env` stay as they are and keep working; `docker compose pull` and `docker compose up -d` update the app. On the first start of 0.9.0 the app copies email, single sign-on, AI and Paperless settings from `.env` into Administration once; the log lists the variables you can then remove. The Compose file with `.env` is now called [`docker-compose.env.yml`](../docker-compose.env.yml) on GitHub – download that one if you want the newest version of your file, and keep using your `.env` ([all variables](variables.md)).
 

@@ -1,13 +1,13 @@
-# Deutsche Übersetzung für Contracts Manager.
+# Deutsche Übersetzung für Priscoma.
 # Ausgangstexte im Code sind englisch, siehe README (Übersetzungen).
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Contracts Manager\n"
+"Project-Id-Version: Priscoma\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 21:27+0100\n"
+"POT-Creation-Date: 2026-11-30 19:08+0100\n"
 "PO-Revision-Date: 2026-11-06 22:30+0100\n"
-"Last-Translator: Contracts Manager\n"
+"Last-Translator: Priscoma\n"
 "Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -563,12 +563,11 @@ msgstr "Senden"
 #, python-format
 msgid ""
 "Your question and the contract data needed for the answer are sent to the AI "
-"provider (%(provider)s, %(model)s). Conversations are stored in Contracts "
-"Manager."
+"provider (%(provider)s, %(model)s). Conversations are stored in Priscoma."
 msgstr ""
 "Deine Frage und die für die Antwort nötigen Vertragsdaten werden an den KI-"
 "Anbieter gesendet (%(provider)s, %(model)s). Die Unterhaltungen werden in "
-"Contracts Manager gespeichert."
+"Priscoma gespeichert."
 
 #: assistant/templates/assistant/chat.html:53
 msgid ""
@@ -780,22 +779,22 @@ msgstr "Keine Kosten"
 msgid "Contracts"
 msgstr "Verträge"
 
-#: contracts/backup.py:269 contracts/backup.py:333
+#: contracts/backup.py:271 contracts/backup.py:335
 #, python-format
 msgid "The backup contains a file with an invalid path: %(name)s"
 msgstr "Das Backup enthält eine Datei mit unzulässigem Pfad: %(name)s"
 
-#: contracts/backup.py:295
+#: contracts/backup.py:297
 #, python-format
 msgid ""
 "This backup was created with the newer version %(backup)s (installed: "
-"%(installed)s). Update Contracts Manager first, then import the backup."
+"%(installed)s). Update Priscoma first, then import the backup."
 msgstr ""
 "Dieses Backup wurde mit der neueren Version %(backup)s erstellt "
-"(installiert: %(installed)s). Aktualisiere zuerst Contracts Manager und "
-"importiere das Backup danach."
+"(installiert: %(installed)s). Aktualisiere zuerst Priscoma und importiere "
+"das Backup danach."
 
-#: contracts/backup.py:299
+#: contracts/backup.py:301
 #, python-format
 msgid ""
 "This backup was created with version %(backup)s, which this version cannot "
@@ -806,7 +805,7 @@ msgstr ""
 "importieren kann (installiert: %(installed)s). Backups der Beta-Versionen "
 "werden nicht unterstützt."
 
-#: contracts/backup.py:307
+#: contracts/backup.py:309
 #, python-format
 msgid ""
 "This backup does not match version %(backup)s (different database state) and "
@@ -815,16 +814,16 @@ msgstr ""
 "Dieses Backup passt nicht zu Version %(backup)s (anderer Stand der "
 "Datenbank) und kann nicht importiert werden."
 
-#: contracts/backup.py:316 contracts/backup.py:318 contracts/backup.py:342
-msgid "This file is not a Contracts Manager backup."
-msgstr "Diese Datei ist kein Backup von Contracts Manager."
+#: contracts/backup.py:318 contracts/backup.py:320 contracts/backup.py:344
+msgid "This file is not a Priscoma backup."
+msgstr "Diese Datei ist kein Backup von Priscoma."
 
-#: contracts/backup.py:320
+#: contracts/backup.py:322
 msgid "This backup has a format that this version cannot read."
 msgstr "Dieses Backup hat ein Format, das diese Version nicht lesen kann."
 
-#: contracts/backup.py:365 contracts/backup.py:368 contracts/backup.py:370
-#: contracts/backup.py:373 contracts/backup.py:464 contracts/backup.py:507
+#: contracts/backup.py:367 contracts/backup.py:370 contracts/backup.py:372
+#: contracts/backup.py:375 contracts/backup.py:466 contracts/backup.py:509
 msgid "The backup is damaged."
 msgstr "Das Backup ist beschädigt."
 
@@ -1102,8 +1101,11 @@ msgid "automatic renewal"
 msgstr "Automatische Verlängerung"
 
 #: contracts/models.py:291
-msgid "Period by which the contract renews itself after the term, if not cancelled."
-msgstr "Zeitraum, um den sich der Vertrag nach der Laufzeit verlängert, wenn er nicht gekündigt wird."
+msgid ""
+"Period by which the contract renews itself after the term, if not cancelled."
+msgstr ""
+"Zeitraum, um den sich der Vertrag nach der Laufzeit verlängert, wenn er "
+"nicht gekündigt wird."
 
 #: contracts/models.py:294
 msgid "renewal unit"
@@ -1131,11 +1133,14 @@ msgstr ""
 
 #: contracts/models.py:378
 msgid "Notice period and unit must either both be set or both be empty."
-msgstr "Kündigungsfrist und Einheit müssen entweder beide gesetzt oder beide leer sein."
+msgstr ""
+"Kündigungsfrist und Einheit müssen entweder beide gesetzt oder beide leer "
+"sein."
 
 #: contracts/models.py:380
 msgid "Renewal and unit must either both be set or both be empty."
-msgstr "Verlängerung und Einheit müssen entweder beide gesetzt oder beide leer sein."
+msgstr ""
+"Verlängerung und Einheit müssen entweder beide gesetzt oder beide leer sein."
 
 #: contracts/models.py:382
 msgid "The renewal must be at least 1."
@@ -1337,11 +1342,17 @@ msgstr "Das Erinnerungsdatum darf nicht in der Vergangenheit liegen."
 
 #: contracts/models.py:787
 msgid "For this the contract needs a start date, a term and a notice period."
-msgstr "Dafür braucht der Vertrag einen Vertragsbeginn, eine Laufzeit und eine Kündigungsfrist."
+msgstr ""
+"Dafür braucht der Vertrag einen Vertragsbeginn, eine Laufzeit und eine "
+"Kündigungsfrist."
 
 #: contracts/models.py:791
-msgid "The notice period of this contract has already passed and it does not renew itself."
-msgstr "Die Kündigungsfrist dieses Vertrags ist schon abgelaufen, und er verlängert sich nicht automatisch."
+msgid ""
+"The notice period of this contract has already passed and it does not renew "
+"itself."
+msgstr ""
+"Die Kündigungsfrist dieses Vertrags ist schon abgelaufen, und er verlängert "
+"sich nicht automatisch."
 
 #: contracts/models.py:805
 msgid "contract partner share (user)"
@@ -1561,8 +1572,12 @@ msgstr[1] ""
 "umgerechnet"
 
 #: contracts/templates/emails/_reminder_footer.txt:1
-msgid "This is the last email for this notice period. If the contract renews itself, the reminder applies to the next period."
-msgstr "Das ist die letzte E-Mail für diese Kündigungsfrist. Verlängert sich der Vertrag, gilt die Erinnerung für die nächste Periode."
+msgid ""
+"This is the last email for this notice period. If the contract renews "
+"itself, the reminder applies to the next period."
+msgstr ""
+"Das ist die letzte E-Mail für diese Kündigungsfrist. Verlängert sich der "
+"Vertrag, gilt die Erinnerung für die nächste Periode."
 
 #: contracts/templates/emails/_reminder_footer.txt:1
 msgid "You will receive further emails until the last day to cancel."
@@ -1608,13 +1623,13 @@ msgstr[1] ""
 "das Erinnerungsdatum für diesen Vertrag (%(reason)s) ist in %(days)s Tagen."
 
 #: contracts/templates/emails/base.html:28
-msgid "This email was sent automatically by Contracts Manager."
-msgstr "Diese E-Mail wurde automatisch von Contracts Manager verschickt."
+msgid "This email was sent automatically by Priscoma."
+msgstr "Diese E-Mail wurde automatisch von Priscoma verschickt."
 
 #: contracts/templates/emails/invitation.html:4
 #: contracts/templates/emails/invitation_subject.txt:1
-msgid "Your access to Contracts Manager"
-msgstr "Dein Zugang zu Contracts Manager"
+msgid "Your access to Priscoma"
+msgstr "Dein Zugang zu Priscoma"
 
 #: contracts/templates/emails/invitation.html:5
 #: contracts/templates/emails/invitation.txt:1
@@ -1635,11 +1650,11 @@ msgstr "Hallo %(name)s,"
 #: contracts/templates/emails/invitation.txt:3
 #, python-format
 msgid ""
-"%(inviter)s has created an account for you in Contracts Manager. Open this "
-"link to choose your password:"
+"%(inviter)s has created an account for you in Priscoma. Open this link to "
+"choose your password:"
 msgstr ""
-"%(inviter)s hat für dich ein Konto in Contracts Manager angelegt. Über "
-"diesen Link wählst du dein Passwort:"
+"%(inviter)s hat für dich ein Konto in Priscoma angelegt. Über diesen Link "
+"wählst du dein Passwort:"
 
 #: contracts/templates/emails/invitation.html:8
 msgid "Choose password"
@@ -1668,10 +1683,10 @@ msgstr "Passwort zurücksetzen"
 #: contracts/templates/emails/password_reset.html:6
 #: contracts/templates/emails/password_reset.txt:3
 msgid ""
-"Someone asked to reset the password for your Contracts Manager account. Open "
-"this link to choose a new password:"
+"Someone asked to reset the password for your Priscoma account. Open this "
+"link to choose a new password:"
 msgstr ""
-"Für dein Konto bei Contracts Manager wurde das Zurücksetzen des Passworts "
+"Für dein Konto bei Priscoma wurde das Zurücksetzen des Passworts "
 "angefordert. Über diesen Link wählst du ein neues Passwort:"
 
 #: contracts/templates/emails/password_reset.html:8
@@ -1757,11 +1772,11 @@ msgstr "Update verfügbar"
 #: contracts/templates/emails/system_update.txt:3
 #, python-format
 msgid ""
-"a new version of Contracts Manager is available: %(version)s (installed: "
+"a new version of Priscoma is available: %(version)s (installed: "
 "%(installed_version)s)."
 msgstr ""
-"eine neue Version von Contracts Manager ist verfügbar: %(version)s "
-"(installiert: %(installed_version)s)."
+"eine neue Version von Priscoma ist verfügbar: %(version)s (installiert: "
+"%(installed_version)s)."
 
 #: contracts/templates/emails/system_update.html:9
 #: contracts/templates/emails/system_update.txt:5
@@ -1794,8 +1809,8 @@ msgstr ""
 
 #: contracts/templates/emails/system_update_subject.txt:1
 #, python-format
-msgid "Contracts Manager %(version)s is available"
-msgstr "Contracts Manager %(version)s ist verfügbar"
+msgid "Priscoma %(version)s is available"
+msgstr "Priscoma %(version)s ist verfügbar"
 
 #: contracts/templates/emails/system_whats_new.html:4
 #: contracts/templates/emails/system_whats_new.txt:9
@@ -1809,18 +1824,17 @@ msgstr "Neuigkeiten"
 #: contracts/templates/emails/system_whats_new.html:7
 #: contracts/templates/emails/system_whats_new.txt:3
 #, python-format
-msgid "Contracts Manager has been updated to version %(version)s. What's new:"
-msgstr ""
-"Contracts Manager wurde auf Version %(version)s aktualisiert. Das ist neu:"
+msgid "Priscoma has been updated to version %(version)s. What's new:"
+msgstr "Priscoma wurde auf Version %(version)s aktualisiert. Das ist neu:"
 
 #: contracts/templates/emails/system_whats_new.html:17
-msgid "Open Contracts Manager"
-msgstr "Contracts Manager öffnen"
+msgid "Open Priscoma"
+msgstr "Priscoma öffnen"
 
 #: contracts/templates/emails/system_whats_new_subject.txt:1
 #, python-format
-msgid "What's new in Contracts Manager %(version)s"
-msgstr "Neu in Contracts Manager %(version)s"
+msgid "What's new in Priscoma %(version)s"
+msgstr "Neu in Priscoma %(version)s"
 
 #: contracts/templates/emails/test.html:4
 #: contracts/templates/emails/test_subject.txt:1
@@ -1829,10 +1843,9 @@ msgstr "Test-E-Mail"
 
 #: contracts/templates/emails/test.html:6 contracts/templates/emails/test.txt:3
 msgid ""
-"This is a test email from Contracts Manager. If you can read it, sending "
-"emails works."
+"This is a test email from Priscoma. If you can read it, sending emails works."
 msgstr ""
-"Das ist eine Test-E-Mail von Contracts Manager. Wenn du sie lesen kannst, "
+"Das ist eine Test-E-Mail von Priscoma. Wenn du sie lesen kannst, "
 "funktioniert der Versand."
 
 #: web/apps.py:58
@@ -1844,19 +1857,19 @@ msgstr "Oberfläche"
 msgid "Unchanged"
 msgstr "Unverändert"
 
-#: web/bulk_sharing.py:32 web/forms.py:624
+#: web/bulk_sharing.py:32 web/forms.py:627
 #: web/templates/web/includes/bulk_sharing_rows.html:11
 #: web/templates/web/includes/sharing_rows.html:8
 msgid "No access"
 msgstr "Kein Zugriff"
 
-#: web/bulk_sharing.py:33 web/forms.py:625
+#: web/bulk_sharing.py:33 web/forms.py:628
 #: web/templates/web/includes/bulk_sharing_rows.html:12
 #: web/templates/web/includes/sharing_rows.html:9
 msgid "Reader"
 msgstr "Leser"
 
-#: web/bulk_sharing.py:34 web/forms.py:626
+#: web/bulk_sharing.py:34 web/forms.py:629
 #: web/templates/web/includes/bulk_sharing_rows.html:13
 #: web/templates/web/includes/sharing_rows.html:10
 msgid "Editor"
@@ -2053,19 +2066,19 @@ msgstr "Bitte gib einen Namen an."
 msgid "This Paperless document is already linked to this contract."
 msgstr "Dieses Paperless-Dokument ist bereits mit diesem Vertrag verknüpft."
 
-#: web/forms.py:595
+#: web/forms.py:598
 msgid "Only for “Fixed date”."
 msgstr "Nur für „Festes Datum“."
 
-#: web/forms.py:611 web/templates/web/manage/system.html:109
+#: web/forms.py:614 web/templates/web/manage/system.html:109
 msgid "no email address"
 msgstr "keine E-Mail-Adresse"
 
-#: web/forms.py:618
+#: web/forms.py:621
 msgid "Please select at least one recipient with an email address."
 msgstr "Bitte wähle mindestens einen Empfänger mit E-Mail-Adresse."
 
-#: web/forms.py:636 web/templates/web/bulk_sharing.html:24
+#: web/forms.py:639 web/templates/web/bulk_sharing.html:24
 #: web/templates/web/bulk_sharing.html:35
 #: web/templates/web/includes/access_card.html:6
 #: web/templates/web/includes/sharing_rows.html:18
@@ -2073,7 +2086,7 @@ msgstr "Bitte wähle mindestens einen Empfänger mit E-Mail-Adresse."
 msgid "Owner"
 msgstr "Eigentümer"
 
-#: web/forms.py:685
+#: web/forms.py:688
 #, python-format
 msgid "%(user)s already has an entry with this name. Rename one of them first."
 msgstr ""
@@ -2332,11 +2345,11 @@ msgstr "Ein Token ist gespeichert. Leer lassen, um es zu behalten."
 
 #: web/manage_forms.py:617
 msgid ""
-"Only needed for the API. Create it in Paperless for the user “Contracts-"
-"Manager” (profile › API token)."
+"Only needed for the API. Create it in Paperless for the user “Priscoma” "
+"(profile › API token)."
 msgstr ""
-"Nur für die API nötig. In Paperless für den Benutzer „Contracts-Manager“ "
-"erzeugen (Profil › API-Token)."
+"Nur für die API nötig. In Paperless für den Benutzer „Priscoma“ erzeugen "
+"(Profil › API-Token)."
 
 #: web/manage_forms.py:630
 msgid "Please enter the address of Paperless."
@@ -2682,11 +2695,11 @@ msgstr "Tags"
 
 #: web/models.py:175
 msgid ""
-"Comma separated, e.g. Contract, Contracts Manager. Missing tags are created "
-"in Paperless."
+"Comma separated, e.g. Contract, Priscoma. Missing tags are created in "
+"Paperless."
 msgstr ""
-"Durch Kommas getrennt, z. B. Vertrag, Contracts Manager. Fehlende Tags "
-"werden in Paperless angelegt."
+"Durch Kommas getrennt, z. B. Vertrag, Priscoma. Fehlende Tags werden in "
+"Paperless angelegt."
 
 #: web/models.py:177
 msgid "add a tag for the user"
@@ -2795,12 +2808,12 @@ msgstr "Administrator anlegen"
 
 #: web/templates/registration/first_admin.html:10
 msgid ""
-"Welcome to Contracts Manager. This installation has no administrator yet. "
-"The account you create now gets all rights; this page then disappears."
+"Welcome to Priscoma. This installation has no administrator yet. The account "
+"you create now gets all rights; this page then disappears."
 msgstr ""
-"Willkommen bei Contracts Manager. Diese Installation hat noch keinen "
-"Administrator. Das Konto, das du jetzt anlegst, bekommt alle Rechte; danach "
-"verschwindet diese Seite."
+"Willkommen bei Priscoma. Diese Installation hat noch keinen Administrator. "
+"Das Konto, das du jetzt anlegst, bekommt alle Rechte; danach verschwindet "
+"diese Seite."
 
 #: web/templates/registration/first_admin.html:14
 msgid "Create administrator and log in"
@@ -3397,8 +3410,12 @@ msgid "Done"
 msgstr "Erledigt"
 
 #: web/templates/web/contracts/_reminder.html:23
-msgid "No date at the moment: the contract is not active, or start date, term or notice period are missing."
-msgstr "Zurzeit kein Datum: Der Vertrag ist nicht aktiv, oder Vertragsbeginn, Laufzeit oder Kündigungsfrist fehlen."
+msgid ""
+"No date at the moment: the contract is not active, or start date, term or "
+"notice period are missing."
+msgstr ""
+"Zurzeit kein Datum: Der Vertrag ist nicht aktiv, oder Vertragsbeginn, "
+"Laufzeit oder Kündigungsfrist fehlen."
 
 #: web/templates/web/contracts/_reminder.html:25
 msgid "Remind about"
@@ -3441,8 +3458,14 @@ msgid "Emails on"
 msgstr "E-Mails am"
 
 #: web/templates/web/contracts/_reminder_preview.html:7
-msgid "Enter a date (or use the notice period) to see when the emails are sent. Example: 29 days before 30 June, then every 7 days, at most 3 emails – on 1, 8 and 15 June."
-msgstr "Gib ein Datum ein (oder nutze die Kündigungsfrist), um zu sehen, wann die E-Mails kommen. Beispiel: 29 Tage vor dem 30. Juni, dann alle 7 Tage, höchstens 3 E-Mails – am 1., 8. und 15. Juni."
+msgid ""
+"Enter a date (or use the notice period) to see when the emails are sent. "
+"Example: 29 days before 30 June, then every 7 days, at most 3 emails – on 1, "
+"8 and 15 June."
+msgstr ""
+"Gib ein Datum ein (oder nutze die Kündigungsfrist), um zu sehen, wann die E-"
+"Mails kommen. Beispiel: 29 Tage vor dem 30. Juni, dann alle 7 Tage, "
+"höchstens 3 E-Mails – am 1., 8. und 15. Juni."
 
 #: web/templates/web/contracts/_results.html:16
 #, python-format
@@ -3536,8 +3559,14 @@ msgid "opens in a new tab"
 msgstr "öffnet in neuem Tab"
 
 #: web/templates/web/contracts/form.html:46
-msgid "With start date, term and notice period the app calculates the end of the term and the last day to cancel – also after automatic renewals. A reminder can use this date."
-msgstr "Mit Vertragsbeginn, Laufzeit und Kündigungsfrist berechnet die App das Ende der Laufzeit und den letzten Tag für die Kündigung – auch nach automatischen Verlängerungen. Eine Erinnerung kann dieses Datum nutzen."
+msgid ""
+"With start date, term and notice period the app calculates the end of the "
+"term and the last day to cancel – also after automatic renewals. A reminder "
+"can use this date."
+msgstr ""
+"Mit Vertragsbeginn, Laufzeit und Kündigungsfrist berechnet die App das Ende "
+"der Laufzeit und den letzten Tag für die Kündigung – auch nach automatischen "
+"Verlängerungen. Eine Erinnerung kann dieses Datum nutzen."
 
 #: web/templates/web/contracts/form.html:60
 msgid "Predecessor and successor"
@@ -3582,12 +3611,21 @@ msgstr "Zurück zum Vertrag"
 
 #: web/templates/web/contracts/reminder_form.html:36
 #, python-format
-msgid "Cancel by %(date)s (term until %(end)s), calculated from the contract. After an automatic renewal the reminder applies to the next period."
-msgstr "Kündigen bis %(date)s (Laufzeit bis %(end)s), berechnet aus dem Vertrag. Nach einer automatischen Verlängerung gilt die Erinnerung für die nächste Periode."
+msgid ""
+"Cancel by %(date)s (term until %(end)s), calculated from the contract. After "
+"an automatic renewal the reminder applies to the next period."
+msgstr ""
+"Kündigen bis %(date)s (Laufzeit bis %(end)s), berechnet aus dem Vertrag. "
+"Nach einer automatischen Verlängerung gilt die Erinnerung für die nächste "
+"Periode."
 
 #: web/templates/web/contracts/reminder_form.html:36
-msgid "For the notice period, enter start date, term and notice period in the contract."
-msgstr "Für die Kündigungsfrist trage im Vertrag Vertragsbeginn, Laufzeit und Kündigungsfrist ein."
+msgid ""
+"For the notice period, enter start date, term and notice period in the "
+"contract."
+msgstr ""
+"Für die Kündigungsfrist trage im Vertrag Vertragsbeginn, Laufzeit und "
+"Kündigungsfrist ein."
 
 #: web/templates/web/contracts/reminder_form.html:55
 msgid ""
@@ -3695,8 +3733,8 @@ msgid "Without archived contracts"
 msgstr "Ohne archivierte Verträge"
 
 #: web/templates/web/includes/document_source_icon.html:1
-msgid "Stored in Contracts Manager"
-msgstr "In Contracts Manager gespeichert"
+msgid "Stored in Priscoma"
+msgstr "In Priscoma gespeichert"
 
 #: web/templates/web/includes/document_source_icon.html:1
 msgid "In Paperless"
@@ -3771,8 +3809,8 @@ msgid "Got it"
 msgstr "Verstanden"
 
 #: web/templates/web/includes/whats_new_modal.html:23
-msgid "Contracts Manager was updated."
-msgstr "Contracts Manager wurde aktualisiert."
+msgid "Priscoma was updated."
+msgstr "Priscoma wurde aktualisiert."
 
 #: web/templates/web/lockout.html:3 web/templates/web/lockout.html:8
 msgid "Login temporarily locked"
@@ -4256,14 +4294,14 @@ msgstr "Freigegebene Objekte"
 #: web/templates/web/manage/paperless.html:7
 msgid ""
 "Connection to Paperless-ngx. With links, documents open in Paperless. With "
-"the API, Contracts Manager shows Paperless documents itself – everyone who "
-"may read the contract sees them, without an account in Paperless – and can "
-"transfer uploaded files to Paperless."
+"the API, Priscoma shows Paperless documents itself – everyone who may read "
+"the contract sees them, without an account in Paperless – and can transfer "
+"uploaded files to Paperless."
 msgstr ""
 "Verbindung zu Paperless-ngx. Mit Links öffnen sich Dokumente in Paperless. "
-"Mit der API zeigt Contracts Manager Paperless-Dokumente selbst an – jeder, "
-"der den Vertrag lesen darf, sieht sie, auch ohne Konto in Paperless – und "
-"kann hochgeladene Dateien an Paperless übertragen."
+"Mit der API zeigt Priscoma Paperless-Dokumente selbst an – jeder, der den "
+"Vertrag lesen darf, sieht sie, auch ohne Konto in Paperless – und kann "
+"hochgeladene Dateien an Paperless übertragen."
 
 #: web/templates/web/manage/paperless.html:17
 msgid "Use of Paperless"
@@ -4286,12 +4324,12 @@ msgstr ""
 #: web/templates/web/manage/paperless.html:41
 msgid ""
 "Only with the API: uploaded documents get a button to transfer them to "
-"Paperless. Contracts Manager then stores the ID of the new Paperless "
-"document. The correspondent is set from the contract partner if it has a "
-"Paperless correspondent ID."
+"Paperless. Priscoma then stores the ID of the new Paperless document. The "
+"correspondent is set from the contract partner if it has a Paperless "
+"correspondent ID."
 msgstr ""
 "Nur mit der API: Hochgeladene Dokumente bekommen einen Knopf, um sie an "
-"Paperless zu übertragen. Contracts Manager speichert danach die ID des neuen "
+"Paperless zu übertragen. Priscoma speichert danach die ID des neuen "
 "Paperless-Dokuments. Der Korrespondent kommt vom Vertragspartner, wenn "
 "dieser eine Paperless-Korrespondenten-ID hat."
 
@@ -5154,18 +5192,18 @@ msgstr ""
 "Hauptkategorie gilt nicht für ihre Unterkategorien."
 
 #: web/whats_new.py:47
-msgid "Paperless inside Contracts Manager"
-msgstr "Paperless direkt in Contracts Manager"
+msgid "Paperless inside Priscoma"
+msgstr "Paperless direkt in Priscoma"
 
 #: web/whats_new.py:48
 msgid ""
 "If Paperless is connected via its API, Paperless documents open directly in "
-"Contracts Manager. Everyone who may read a contract can open its documents, "
-"even without an account in Paperless."
+"Priscoma. Everyone who may read a contract can open its documents, even "
+"without an account in Paperless."
 msgstr ""
 "Ist Paperless über die API angebunden, öffnen sich Paperless-Dokumente "
-"direkt in Contracts Manager. Wer einen Vertrag lesen darf, kann seine "
-"Dokumente öffnen, auch ohne Konto in Paperless."
+"direkt in Priscoma. Wer einen Vertrag lesen darf, kann seine Dokumente "
+"öffnen, auch ohne Konto in Paperless."
 
 #: web/whats_new.py:51
 msgid "Uploaded documents can be transferred to Paperless with one button."
@@ -5259,13 +5297,51 @@ msgid "Notice periods and sharing several entries"
 msgstr "Kündigungsfristen und Freigaben für mehrere Einträge"
 
 #: web/whats_new.py:78
-msgid "Contracts have a notice period and an automatic renewal. The contract page shows until when the current term runs and the last day to cancel – also after renewals."
-msgstr "Verträge haben eine Kündigungsfrist und eine automatische Verlängerung. Die Vertragsseite zeigt, bis wann die Laufzeit läuft und bis wann du kündigen musst – auch nach Verlängerungen."
+msgid ""
+"Contracts have a notice period and an automatic renewal. The contract page "
+"shows until when the current term runs and the last day to cancel – also "
+"after renewals."
+msgstr ""
+"Verträge haben eine Kündigungsfrist und eine automatische Verlängerung. Die "
+"Vertragsseite zeigt, bis wann die Laufzeit läuft und bis wann du kündigen "
+"musst – auch nach Verlängerungen."
 
 #: web/whats_new.py:80
-msgid "Reminders can use this date: for example the first email a month before, then every week, three emails in total. After a renewal the reminder applies to the next period."
-msgstr "Erinnerungen können dieses Datum nutzen: zum Beispiel die erste E-Mail einen Monat vorher, dann jede Woche, insgesamt drei E-Mails. Nach einer Verlängerung gilt die Erinnerung für die nächste Periode."
+msgid ""
+"Reminders can use this date: for example the first email a month before, "
+"then every week, three emails in total. After a renewal the reminder applies "
+"to the next period."
+msgstr ""
+"Erinnerungen können dieses Datum nutzen: zum Beispiel die erste E-Mail einen "
+"Monat vorher, dann jede Woche, insgesamt drei E-Mails. Nach einer "
+"Verlängerung gilt die Erinnerung für die nächste Periode."
 
 #: web/whats_new.py:82
-msgid "In the lists you can tick several entries and share them in one step, or hand them over to another owner."
-msgstr "In den Listen kannst du mehrere Einträge ankreuzen und in einem Schritt freigeben oder an einen anderen Eigentümer übergeben."
+msgid ""
+"In the lists you can tick several entries and share them in one step, or "
+"hand them over to another owner."
+msgstr ""
+"In den Listen kannst du mehrere Einträge ankreuzen und in einem Schritt "
+"freigeben oder an einen anderen Eigentümer übergeben."
+
+#: web/whats_new.py:85
+msgid "Contracts Manager is now called Priscoma"
+msgstr "Contracts Manager heißt jetzt Priscoma"
+
+#: web/whats_new.py:86
+msgid ""
+"New name, same app: Priscoma stands for Private Insurance & Contract "
+"Management. Your data and settings stay as they are."
+msgstr ""
+"Neuer Name, gleiche App: Priscoma steht für Private Insurance & Contract "
+"Management. Deine Daten und Einstellungen bleiben, wie sie sind."
+
+#: web/whats_new.py:88
+msgid ""
+"Docker image: brainx9/priscoma. The old name brainx9/contracts-manager still "
+"receives updates for a while. Change the image in your Compose file; the "
+"release notes describe the steps."
+msgstr ""
+"Docker-Image: brainx9/priscoma. Der alte Name brainx9/contracts-manager "
+"bekommt noch eine Weile Updates. Ändere das Image in deiner Compose-Datei; "
+"die Release-Notes beschreiben die Schritte."

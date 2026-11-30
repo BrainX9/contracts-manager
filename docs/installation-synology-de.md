@@ -1,4 +1,4 @@
-# Contracts Manager auf der Synology installieren – Schritt für Schritt
+# Priscoma auf der Synology installieren – Schritt für Schritt
 
 [← Zurück zum README](../README.md) · Kurzfassung auf Englisch: [Installation on a Synology NAS](installation-synology.md)
 
@@ -18,7 +18,7 @@ Zeitbedarf: etwa 30 Minuten.
 Am Ende sieht es so aus:
 
 ```
-/volume1/docker/contracts-manager/
+/volume1/docker/priscoma/
 ├── docker-compose.yml     beschreibt die drei Container (von GitHub)
 ├── db/                    PostgreSQL-Datenbank
 ├── media/                 Logos und Vertragsdokumente
@@ -30,9 +30,9 @@ Auf der Synology laufen drei Container:
 
 | Compose-Dienst | Container-Name | Aufgabe |
 |---|---|---|
-| `db` | `contracts-manager-db` | PostgreSQL 17 |
-| `app` | `contracts-manager-app` | die Django-Anwendung, erreichbar auf Port 8010 der Synology |
-| `worker` | `contracts-manager-worker` | Hintergrunddienst für Erinnerungen, den KI-Assistenten und Paperless |
+| `db` | `priscoma-db` | PostgreSQL 17 |
+| `app` | `priscoma-app` | die Django-Anwendung, erreichbar auf Port 8010 der Synology |
+| `worker` | `priscoma-worker` | Hintergrunddienst für Erinnerungen, den KI-Assistenten und Paperless |
 
 In Befehlen mit `docker compose` verwendest du den kurzen Dienstnamen
 (z. B. `app`), im Container Manager von DSM und bei `docker exec` siehst
@@ -41,14 +41,14 @@ du den langen Container-Namen.
 Davor sitzt der Reverse Proxy der Synology, der HTTPS übernimmt.
 
 **Die App kommt als fertiges Docker-Image.** `app` und `worker` laufen mit
-dem Image `brainx9/contracts-manager` von Docker Hub, das GitHub bei jeder
+dem Image `brainx9/priscoma` von Docker Hub, das GitHub bei jeder
 neuen Version baut (für Intel/AMD und für ARM). Auf der Synology wird nichts
 gebaut und kein Programmcode installiert, es wird nur das Image
 heruntergeladen.
 
 | Image | Woher | Inhalt |
 |---|---|---|
-| `brainx9/contracts-manager` | Docker Hub (zusätzlich `ghcr.io/brainx9/contracts-manager`) | die App, auch für den `worker` |
+| `brainx9/priscoma` | Docker Hub (zusätzlich `ghcr.io/brainx9/priscoma`) | die App, auch für den `worker` |
 | `pgvector/pgvector:pg17` | Docker Hub | PostgreSQL 17 |
 
 Das App-Image hat zwei Arten von Namen (Tags): `latest` ist immer die
@@ -88,7 +88,7 @@ Systemsteuerung › Gemeinsamer Ordner steht `docker`.
 
 ## Schritt 2: Speicherort festlegen (optional verschlüsseln)
 
-Standard ist der Ordner `/volume1/docker/contracts-manager`. Den legst du
+Standard ist der Ordner `/volume1/docker/priscoma`. Den legst du
 in Schritt 4 an, hier ist nichts zu tun.
 
 Die App enthält private Vertragsdaten. Wenn du sie gegen Diebstahl der
@@ -105,7 +105,7 @@ gemeinsamen Ordner** an und verwende ihn statt `docker`:
    Ohne Passwort oder Schlüsseldatei sind alle Verträge verloren.
 6. Berechtigungen: deinem Admin-Benutzer **Lesen/Schreiben** geben, allen anderen **Kein Zugriff**.
 
-Der Projektordner heißt dann `/volume1/contracts/contracts-manager`.
+Der Projektordner heißt dann `/volume1/contracts/priscoma`.
 **Ersetze in der ganzen Anleitung `/volume1/docker` durch `/volume1/contracts`.**
 Beachte außerdem Schritt 11: Nach einem Neustart der Synology ist ein
 verschlüsselter Ordner gesperrt.
@@ -137,8 +137,8 @@ einen Fehler meldet, verwende überall `docker-compose` statt `docker compose`.
 ## Schritt 4: Ordner anlegen
 
 1. **File Station** öffnen, den gemeinsamen Ordner `docker` wählen.
-2. **Erstellen › Ordner erstellen**: `contracts-manager`.
-3. In `contracts-manager` drei Ordner erstellen: `db`, `media` und `backups`.
+2. **Erstellen › Ordner erstellen**: `priscoma`.
+3. In `priscoma` drei Ordner erstellen: `db`, `media` und `backups`.
 
 Den Ordner `config` legt Docker beim ersten Start selbst an. Besitzer und
 Rechte musst du nicht ändern: Der App-Container gibt `media` und `config`
@@ -146,9 +146,9 @@ bei jedem Start dem Benutzer, als der die App läuft (Standard `1000:1000`),
 und arbeitet danach nicht mehr als root.
 
 > **Mit SSH:**
-> `sudo mkdir -p /volume1/docker/contracts-manager/db /volume1/docker/contracts-manager/media /volume1/docker/contracts-manager/backups`
+> `sudo mkdir -p /volume1/docker/priscoma/db /volume1/docker/priscoma/media /volume1/docker/priscoma/backups`
 
-**Prüfen:** In File Station siehst du unter `docker/contracts-manager` die
+**Prüfen:** In File Station siehst du unter `docker/priscoma` die
 Ordner `db`, `media` und `backups`.
 
 ---
@@ -156,7 +156,7 @@ Ordner `db`, `media` und `backups`.
 ## Schritt 5: Compose-Datei holen und Passwort eintragen
 
 1. Die Datei herunterladen:
-   <https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml>
+   <https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml>
    (im Browser öffnen und mit „Speichern unter …“ als `docker-compose.yml` sichern).
 2. Die Datei im Texteditor öffnen und in der Zeile
 
@@ -168,7 +168,7 @@ Ordner `db`, `media` und `backups`.
    Ziffern**, z. B. `Vertraege2026Sicher`. Die Anführungszeichen bleiben.
    Das ist die einzige Pflichtänderung.
 3. Speichern und die Datei mit File Station in den Ordner
-   `docker/contracts-manager` hochladen.
+   `docker/priscoma` hochladen.
 
 Das Passwort gilt ab dem ersten Start. Später ändern geht nur mit
 zusätzlichem Aufwand in der Datenbank – also gleich ein gutes wählen.
@@ -198,8 +198,8 @@ KI-Assistenten und Paperless richtest du später in der App ein, unter
 **Verwaltung** (siehe [Konfiguration](configuration.md)). Für die
 Installation sind sie nicht nötig.
 
-> **Mit SSH:** `cd /volume1/docker/contracts-manager`, dann
-> `curl -fsSLO https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml`
+> **Mit SSH:** `cd /volume1/docker/priscoma`, dann
+> `curl -fsSLO https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml`
 > und mit `vi docker-compose.yml` bearbeiten (`i` zum Bearbeiten, `Esc` und
 > `:wq` zum Speichern). `main` lädt die aktuelle Fassung; für die Datei einer
 > bestimmten Version schreibst du ihren Tag in die Adresse, z. B. `v0.9.0`.
@@ -209,8 +209,8 @@ Installation sind sie nicht nötig.
 ## Schritt 6: Projekt im Container Manager anlegen und starten
 
 1. **Container Manager › Projekt › Erstellen**
-2. Projektname: `contracts-manager`
-3. Pfad: **Festlegen** › `docker/contracts-manager` (der Ordner aus Schritt 4)
+2. Projektname: `priscoma`
+3. Pfad: **Festlegen** › `docker/priscoma` (der Ordner aus Schritt 4)
 4. Quelle: **Vorhandene docker-compose.yml verwenden** (DSM findet die
    hochgeladene Datei). Alternativ „docker-compose.yml erstellen“ und den
    Inhalt einfügen.
@@ -220,15 +220,15 @@ Installation sind sie nicht nötig.
 Beim ersten Mal lädt die Synology die fertigen Images herunter (Datenbank
 und App), gebaut wird nichts. Das dauert ein paar Minuten.
 
-> **Mit SSH:** `cd /volume1/docker/contracts-manager && sudo docker compose up -d`
+> **Mit SSH:** `cd /volume1/docker/priscoma && sudo docker compose up -d`
 
 **Prüfen** (nach ca. einer Minute): Unter **Container Manager › Projekt**
-zeigt `contracts-manager` den Status „Wird ausgeführt“, unter **Container**
-laufen `contracts-manager-db`, `contracts-manager-app` und
-`contracts-manager-worker`. Im Browser antwortet
+zeigt `priscoma` den Status „Wird ausgeführt“, unter **Container**
+laufen `priscoma-db`, `priscoma-app` und
+`priscoma-worker`. Im Browser antwortet
 `http://192.168.1.10:8010/health/` mit `{"status": "ok"}`.
 
-Wenn nicht: **Container › contracts-manager-app › Details › Protokoll**
+Wenn nicht: **Container › priscoma-app › Details › Protokoll**
 ansehen und im Abschnitt [Fehlerbehebung](#fehlerbehebung) nachschlagen.
 
 > **Mit SSH:** `sudo docker compose ps` zeigt den Status (`db` und `app`
@@ -304,7 +304,7 @@ Reiter **Allgemein**:
 | Quelle | HTTPS | `vertraege.deinname.synology.me` | `443` |
 | Ziel | HTTP | `localhost` | `8010` |
 
-Beschreibung: `contracts-manager`. HSTS darf an.
+Beschreibung: `priscoma`. HSTS darf an.
 
 Reiter **Benutzerdefinierte Kopfzeile › Erstellen › Benutzerdefiniert**:
 
@@ -351,10 +351,10 @@ Regeln, die oft schiefgehen:
   nicht mehr – das ist gewollt
 
 Dann die Änderung übernehmen: **Container Manager › Projekt ›
-contracts-manager › Aktion › Erstellen** (baut die Container mit der neuen
+priscoma › Aktion › Erstellen** (baut die Container mit der neuen
 Datei neu auf, die Daten bleiben).
 
-> **Mit SSH:** `cd /volume1/docker/contracts-manager && sudo docker compose up -d`
+> **Mit SSH:** `cd /volume1/docker/priscoma && sudo docker compose up -d`
 
 ### 9.6 Port 8010 abschotten
 
@@ -372,7 +372,7 @@ einer allgemeinen „Zulassen“-Regel stehen). Der Reverse Proxy greift
 ## Schritt 10: Tägliche Sicherung einrichten
 
 Die Sicherung ist ein kurzes Skript in der Aufgabenplanung von DSM. Es
-nutzt den festen Container-Namen `contracts-manager-db`, braucht also
+nutzt den festen Container-Namen `priscoma-db`, braucht also
 nichts aus dem Repository.
 
 ### 10.1 Aufgabe anlegen
@@ -389,9 +389,9 @@ Benutzerdefiniertes Script**
 
 ```
 PATH=/usr/local/bin:/usr/bin:/bin:$PATH
-DIR=/volume1/docker/contracts-manager/backups
+DIR=/volume1/docker/priscoma/backups
 FILE="$DIR/contracts-$(date +%Y-%m-%d_%H%M%S).dump"
-if docker exec contracts-manager-db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$FILE.partial" && [ -s "$FILE.partial" ]; then
+if docker exec priscoma-db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > "$FILE.partial" && [ -s "$FILE.partial" ]; then
   mv "$FILE.partial" "$FILE" && chmod 600 "$FILE"
   find "$DIR" -maxdepth 1 -name 'contracts-*.dump' -mtime +30 -delete
 else
@@ -411,14 +411,14 @@ sind. Die Zahl `30` in der `find`-Zeile ist die Aufbewahrungszeit.
 Aufgabe markieren › **Ausführen**. Danach liegt eine neue Datei im Ordner:
 
 ```bash
-ls -lh /volume1/docker/contracts-manager/backups
+ls -lh /volume1/docker/priscoma/backups
 ```
 
 ### 10.3 Kopie außerhalb der Synology
 
 Die Sicherungen liegen auf derselben Synology wie die Datenbank. Gegen
 Defekt oder Diebstahl zusätzlich mit **Hyper Backup** (Paket-Zentrum)
-die Ordner `contracts-manager/backups` und `contracts-manager/media` auf
+die Ordner `priscoma/backups` und `priscoma/media` auf
 eine USB-Platte oder in die Cloud sichern. Nicht `db` direkt sichern –
 die laufende Datenbank ist als Dateikopie nicht zuverlässig.
 
@@ -441,8 +441,8 @@ So bringst du alles wieder hoch:
 
 1. **Systemsteuerung › Gemeinsamer Ordner** › `contracts` markieren ›
    **Verschlüsselung › Einhängen** › Passwort eingeben
-2. **Container Manager › Projekt › contracts-manager › Aktion › Starten**
-   (mit SSH: `cd /volume1/contracts/contracts-manager && sudo docker compose up -d`)
+2. **Container Manager › Projekt › priscoma › Aktion › Starten**
+   (mit SSH: `cd /volume1/contracts/priscoma && sudo docker compose up -d`)
 
 Alternativ in DSM die Schlüsselverwaltung nutzen, damit der Ordner beim
 Start automatisch eingehängt wird. Bequemer, schützt aber nicht mehr,
@@ -461,7 +461,7 @@ per SSH (Schritt 3):
 2. **Neues Image laden und starten:**
 
 ```bash
-cd /volume1/docker/contracts-manager && sudo docker compose pull
+cd /volume1/docker/priscoma && sudo docker compose pull
 ```
 
 ```bash
@@ -483,7 +483,7 @@ neu (am besten unter anderem Namen), trägst dein Passwort ein und
 vergleichst sie:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.yml -o docker-compose.neu.yml
+curl -fsSL https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.yml -o docker-compose.neu.yml
 ```
 
 ```bash
@@ -500,7 +500,28 @@ App die Einstellungen für E-Mail, Single Sign-on, KI und Paperless einmalig
 aus der `.env` in die Verwaltung; das Protokoll nennt danach die Zeilen, die
 du löschen kannst. Die Compose-Datei mit `.env` heißt auf GitHub jetzt
 `docker-compose.env.yml` – zum Vergleichen also diese holen:
-`curl -fsSL https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.env.yml -o docker-compose.neu.yml`.
+`curl -fsSL https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.env.yml -o docker-compose.neu.yml`.
+
+### Umstieg auf den neuen Namen (0.14.0)
+
+Seit Version 0.14.0 heißt die App **Priscoma** (**Pri**vate In**s**urance &
+**Co**ntract **Ma**nagement), vorher *Contracts Manager*. Daten, Einstellungen
+und Benutzer bleiben unverändert. Eine Übergangszeit lang erscheint jede
+Version auch unter dem alten Image-Namen `brainx9/contracts-manager`; eine
+alte Compose-Datei bekommt also weiter Updates.
+
+1. Sicherung machen (Aufgabe `contracts-backup` einmal ausführen).
+2. In der `docker-compose.yml` bei `app` und `worker` `brainx9/contracts-manager`
+   durch `brainx9/priscoma` ersetzen. Optional auch die Container umbenennen:
+   `container_name: priscoma-db`, `priscoma-app` und `priscoma-worker`.
+3. **Container Manager › Projekt › dein Projekt › Aktion › Erstellen**
+   (mit SSH: `sudo docker compose pull`, dann `sudo docker compose up -d`).
+4. **Nur wenn du die Container umbenannt hast:** in der Sicherungsaufgabe
+   `contracts-manager-db` durch `priscoma-db` ersetzen und einen Reverse Proxy
+   im selben Docker-Netz auf `priscoma-app:8000` umstellen.
+
+Der Ordner darf seinen Namen behalten. Mehr dazu:
+[Betrieb › Moving to the new name](operations.md#moving-to-the-new-name-0140).
 
 ### Eine Version festhalten
 
@@ -510,7 +531,7 @@ der `docker-compose.yml` bei `app` und `worker` eine feste Version statt
 `latest`:
 
 ```yaml
-    image: brainx9/contracts-manager:0.9.0
+    image: brainx9/priscoma:0.9.0
 ```
 
 (Mit `.env`: `APP_IMAGE_TAG=0.9.0`.) Dann ändert `docker compose pull`
@@ -541,7 +562,7 @@ Git-Historie**. Deshalb funktioniert `git pull` in einem alten Klon nicht
 mehr. Es gibt zwei Wege:
 
 - Die Compose-Datei mit `.env` per `curl` holen, ganz ohne Git:
-  `curl -fsSL https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.env.yml -o docker-compose.yml`
+  `curl -fsSL https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.env.yml -o docker-compose.yml`
 - Den Klon auf die neue Historie stellen: `git fetch origin`, dann
   `git reset --hard origin/main` (deine `.env` ist nicht versioniert und
   bleibt erhalten). Seit 0.9.0 ist `docker-compose.yml` im Repository die
@@ -550,10 +571,10 @@ mehr. Es gibt zwei Wege:
   weiter deine `.env`.
 
 Danach `sudo docker compose pull` und `sudo docker compose up -d`. Dabei
-werden die Container nur umbenannt (`contracts-manager-app` usw.), die
+werden die Container nur umbenannt (`priscoma-app` usw.), die
 Daten bleiben, wo sie sind. Das alte, selbst gebaute Image
-`contracts-manager-app` kannst du mit
-`sudo docker image rm contracts-manager-app` löschen.
+`priscoma-app` kannst du mit
+`sudo docker image rm priscoma-app` löschen.
 
 **Umzug auf die neue Ordnerstruktur (optional):**
 
@@ -567,11 +588,11 @@ cd /volume1/contracts/app && sudo docker compose down
 ```
 
 3. **Neuen Ordner anlegen** (Schritt 4) und die Compose-Datei mit `.env`
-   holen: `curl -fsSL https://raw.githubusercontent.com/BrainX9/contracts-manager/main/docker-compose.env.yml -o docker-compose.yml`.
+   holen: `curl -fsSL https://raw.githubusercontent.com/BrainX9/priscoma/main/docker-compose.env.yml -o docker-compose.yml`.
    Die `.env` **nicht** neu anlegen, sondern die alte übernehmen:
 
 ```bash
-sudo cp /volume1/contracts/app/.env /volume1/docker/contracts-manager/.env
+sudo cp /volume1/contracts/app/.env /volume1/docker/priscoma/.env
 ```
 
    In der neuen `.env` die Zeile `DATA_PATH=…` (und `BACKUP_DIR=…`, falls
@@ -579,18 +600,18 @@ sudo cp /volume1/contracts/app/.env /volume1/docker/contracts-manager/.env
 4. **Daten kopieren** (mit `-a`, damit Besitzer und Rechte erhalten bleiben):
 
 ```bash
-sudo cp -a /volume1/contracts/data/db/. /volume1/docker/contracts-manager/db/
+sudo cp -a /volume1/contracts/data/db/. /volume1/docker/priscoma/db/
 ```
 
 ```bash
-sudo cp -a /volume1/contracts/data/media/. /volume1/docker/contracts-manager/media/
+sudo cp -a /volume1/contracts/data/media/. /volume1/docker/priscoma/media/
 ```
 
 ```bash
-sudo cp -a /volume1/contracts/data/backups/. /volume1/docker/contracts-manager/backups/
+sudo cp -a /volume1/contracts/data/backups/. /volume1/docker/priscoma/backups/
 ```
 
-5. **Starten und prüfen:** `cd /volume1/docker/contracts-manager && sudo docker compose up -d`,
+5. **Starten und prüfen:** `cd /volume1/docker/priscoma && sudo docker compose up -d`,
    dann `sudo docker compose ps` und in der App anmelden: Verträge und
    Dokumente müssen da sein.
 6. **Aufgabenplanung** auf das Skript aus Schritt 10 umstellen, bestehende
@@ -611,12 +632,12 @@ Dann den neuen Ordner ebenfalls in einem verschlüsselten Ordner anlegen
 |---|---|---|
 | `permission denied ... docker.sock` | `sudo` vergessen | Befehl mit `sudo` wiederholen |
 | `docker: 'compose' is not a docker command` | ältere Container-Manager-Version | `docker-compose` statt `docker compose` |
-| `no configuration file provided: not found` | Befehl nicht im Projektordner ausgeführt | `cd /volume1/docker/contracts-manager` |
+| `no configuration file provided: not found` | Befehl nicht im Projektordner ausgeführt | `cd /volume1/docker/priscoma` |
 | `bind source path does not exist` / `Bind mount failed` | Ordner `db` oder `media` fehlt neben der `docker-compose.yml`, oder der verschlüsselte Ordner ist gesperrt | Ordner anlegen (Schritt 4), Ordner einhängen (Schritt 11) |
-| `Conflict. The container name "/contracts-manager-app" is already in use` | ein alter Stack mit denselben Containern läuft noch | im alten Ordner `sudo docker compose down` ausführen |
+| `Conflict. The container name "/priscoma-app" is already in use` | ein alter Stack mit denselben Containern läuft noch | im alten Ordner `sudo docker compose down` ausführen |
 | `Bind for 0.0.0.0:8010 failed: port is already allocated` | Port 8010 belegt | in der `docker-compose.yml` die linke Zahl bei `"8010:8000"` ändern (z. B. `"8020:8000"`), Reverse Proxy anpassen |
 | `db` startet nicht, Log: `password authentication failed` | `POSTGRES_PASSWORD` nachträglich geändert | Das Passwort gilt nur beim allerersten Start. Altes Passwort zurück in die Compose-Datei – oder bei leerer Installation den Ordner `db` leeren und neu starten |
-| `db`-Log: `data directory ... has invalid permissions` / `Operation not permitted` | Rechte des Synology-Ordners | `sudo docker compose down`, `sudo chown -R 999:999 /volume1/docker/contracts-manager/db`, `sudo chmod 700 /volume1/docker/contracts-manager/db`, neu starten |
+| `db`-Log: `data directory ... has invalid permissions` / `Operation not permitted` | Rechte des Synology-Ordners | `sudo docker compose down`, `sudo chown -R 999:999 /volume1/docker/priscoma/db`, `sudo chmod 700 /volume1/docker/priscoma/db`, neu starten |
 | Browser: **Bad Request (400)** | Adresse fehlt in `ALLOWED_HOSTS`, oder im Hostnamen steht ein Unterstrich (`_`) | Hostname eintragen (ohne `http://`) bzw. einen Namen ohne Unterstrich verwenden, Projekt neu erstellen (9.5) |
 | Beim Anmelden: **CSRF-Überprüfung fehlgeschlagen** | `CSRF_TRUSTED_ORIGINS` passt nicht oder Header fehlt | exakte Adresse mit `https://` eintragen, Kopfzeile `X-Forwarded-Proto` im Proxy (9.2) |
 | Anmeldung über `http://IP:8010` springt immer zurück zum Login | `USE_HTTPS` ist `True`, aber ohne HTTPS aufgerufen | über die HTTPS-Adresse aufrufen oder `USE_HTTPS` wieder auskommentieren |
@@ -626,7 +647,7 @@ Dann den neuen Ordner ebenfalls in einem verschlüsselten Ordner anlegen
 | `curl: (22) ... 404` oder `Not Found` beim Holen der Dateien | Die Adresse ist falsch geschrieben, oder der Tag darin existiert nicht | Adresse aus Schritt 4 neu kopieren |
 | `manifest unknown` / `not found` beim Laden des Images | die Version unter `image:` (bzw. in `APP_IMAGE_TAG`) gibt es nicht (Tippfehler, ohne `v`) | Schreibweise prüfen, z. B. `0.9.0`, oder `latest` |
 | Kein Administrator, die Seite „Administrator anlegen“ erscheint nicht | Es gibt schon einen Benutzer (z. B. nach einem Import) | `sudo docker compose exec app python manage.py createsuperuser` (Schritt 7) |
-| Aufgabe `contracts-backup` meldet „Sicherung fehlgeschlagen“ | Container `contracts-manager-db` läuft nicht oder heißt anders (alte Compose-Datei) | `sudo docker ps` prüfen; ggf. Compose-Datei erneuern (siehe „Updates einspielen“) |
+| Aufgabe `contracts-backup` meldet „Sicherung fehlgeschlagen“ | Container `priscoma-db` läuft nicht oder heißt anders (alte Compose-Datei) | `sudo docker ps` prüfen; ggf. Compose-Datei erneuern (siehe „Updates einspielen“) |
 | Alle sind plötzlich abgemeldet | Der Ordner `config` wurde gelöscht oder geleert; die App hat einen neuen Schlüssel erzeugt | Nichts zu tun: neu anmelden. Daten gehen dabei nicht verloren |
 
 Änderungen an der `docker-compose.yml` (oder `.env`) wirken erst, wenn das
@@ -634,7 +655,7 @@ Projekt neu erstellt wird (9.5) bzw. nach `sudo docker compose up -d`.
 
 ---
 
-## Nützliche Befehle (immer in `/volume1/docker/contracts-manager`)
+## Nützliche Befehle (immer in `/volume1/docker/priscoma`)
 
 | Zweck | Befehl |
 |---|---|

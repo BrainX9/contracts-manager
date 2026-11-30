@@ -3,7 +3,7 @@
 #
 # Aufruf aus beliebigem Verzeichnis, z. B. über die Aufgabenplanung der
 # Synology (als root):
-#   sh /volume1/docker/contracts-manager/scripts/backup.sh
+#   sh /volume1/docker/priscoma/scripts/backup.sh
 #
 # Nur für Installationen mit Repository (git clone). Ohne Repository siehe
 # docs/operations.md, Abschnitt "Create a backup" (Einzeiler mit docker exec).

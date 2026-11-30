@@ -1,6 +1,6 @@
 # Environment variables
 
-Contracts Manager needs only a few settings before it starts; everything else is set in the app under **Administration** (superusers). This page lists every variable, in four groups:
+Priscoma needs only a few settings before it starts; everything else is set in the app under **Administration** (superusers). This page lists every variable, in four groups:
 
 | Group | Meaning |
 |---|---|

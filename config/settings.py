@@ -301,7 +301,7 @@ EMAIL_TIMEOUT = 20
 # Absender, bei IONOS meist dieselbe Adresse wie EMAIL_HOST_USER
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER or "contracts@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
-EMAIL_SUBJECT_PREFIX = "[Contracts Manager] "
+EMAIL_SUBJECT_PREFIX = "[Priscoma] "
 # Öffentliche Adresse der App für Links in E-Mails, die ohne Anfrage
 # entstehen (Erinnerungen im Hintergrund), z. B. https://vertraege.example.de
 APP_BASE_URL = env("APP_BASE_URL", default="").rstrip("/")
@@ -339,7 +339,7 @@ Q_CLUSTER = {
 REMINDER_SEND_TIME = env("REMINDER_SEND_TIME", default="07:00")
 
 # Angezeigte Version (Administration › System)
-APP_VERSION = "0.13.0"
+APP_VERSION = "0.14.0"
 
 # Tests unabhängig von den früheren Variablen der .env (config.test_runner)
 TEST_RUNNER = "config.test_runner.TestRunner"

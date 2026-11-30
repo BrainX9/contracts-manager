@@ -15,7 +15,7 @@ services:
 
   app:
     build: .
-    image: contracts-manager-app
+    image: priscoma-app
     environment:
       GUNICORN_CMD_ARGS: "--bind 0.0.0.0:8000 --workers 1 --reload --no-control-socket"
     volumes:
@@ -26,7 +26,7 @@ services:
   worker:
     # Code eingebunden; nach Änderungen an Aufgaben neu starten:
     #   docker compose restart worker
-    image: contracts-manager-app
+    image: priscoma-app
     volumes:
       - .:/app
       - ./config-data:/config

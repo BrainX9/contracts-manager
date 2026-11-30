@@ -1,6 +1,6 @@
 {% load i18n %}{% blocktranslate with name=user.get_username %}Hello {{ name }},{% endblocktranslate %}
 
-{% blocktranslate with inviter=invited_by.get_username %}{{ inviter }} has created an account for you in Contracts Manager. Open this link to choose your password:{% endblocktranslate %}
+{% blocktranslate with inviter=invited_by.get_username %}{{ inviter }} has created an account for you in Priscoma. Open this link to choose your password:{% endblocktranslate %}
 
 {{ reset_url }}
 

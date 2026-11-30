@@ -1,6 +1,6 @@
 """
 Tests für Version 0.9.0, Teil 1: Paperless über die API (Verwaltung,
-Anzeige über Contracts Manager, Paperless-ID für Uploads, Übertragung an
+Anzeige über Priscoma, Paperless-ID für Uploads, Übertragung an
 Paperless, Übernahme von PAPERLESS_URL). Paperless selbst wird nie
 angefragt; die Anfragen sind ersetzt. Die Oberfläche ist standardmäßig deutsch.
 """
@@ -95,7 +95,7 @@ class ConfigTest(TestCase):
             self.assertFalse(paperless.config().api)
 
     def test_tags_and_user_tag(self):
-        self.assertEqual(paperless.split_tags(" Vertrag, , vertrag,Contracts Manager "), ("Vertrag", "Contracts Manager"))
+        self.assertEqual(paperless.split_tags(" Vertrag, , vertrag,Priscoma "), ("Vertrag", "Priscoma"))
         user = User(username="anna")
         with api_settings(user_tag=True, user_tag_prefix="CM-"):
             self.assertEqual(paperless.config().user_tag_for(user), "CM-anna")
@@ -292,7 +292,7 @@ class DocumentApiTest(MediaMixin, TestCase):
         self.proxy_url = reverse("document_paperless", args=[self.linked.pk])
         self.detail_url = reverse("contract_detail", args=[self.contract.pk])
 
-    def test_paperless_url_in_api_mode_points_to_contracts_manager(self):
+    def test_paperless_url_in_api_mode_points_to_priscoma(self):
         with api_settings():
             self.assertEqual(self.linked.paperless_url, self.proxy_url)
             self.client.force_login(self.ben)

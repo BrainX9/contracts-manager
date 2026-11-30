@@ -4,7 +4,11 @@
 # Auslöser:
 # - Tag "v…" (z. B. v0.3.0): Tests, dann Image für amd64 und arm64 als
 #   <Docker-Hub-Name>:<Version> und :latest sowie unter gleichem Tag als
-#   ghcr.io/<owner>/contracts-manager
+#   ghcr.io/<owner>/priscoma
+#   Übergangszeit seit 0.14.0: zusätzlich unter den alten Namen
+#   brainx9/contracts-manager und ghcr.io/<owner>/contracts-manager, damit
+#   bestehende Installationen das Update und den Hinweis auf den neuen Namen
+#   bekommen
 # - Manuell (Actions › Docker image › Run workflow): nur Bauen und Tests,
 #   nichts wird veröffentlicht
 #
@@ -27,8 +31,11 @@ permissions:
 
 env:
   # Name bei Docker Hub; in einem Fork auf das eigene Konto ändern
-  DOCKERHUB_IMAGE: brainx9/contracts-manager
-  GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/contracts-manager
+  DOCKERHUB_IMAGE: brainx9/priscoma
+  GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/priscoma
+  # Alte Namen bis Contracts Manager → Priscoma (0.14.0), nur in der Übergangszeit
+  DOCKERHUB_IMAGE_OLD: brainx9/contracts-manager
+  GHCR_IMAGE_OLD: ghcr.io/${{ github.repository_owner }}/contracts-manager
 
 jobs:
   build:
@@ -60,7 +67,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: contracts-manager:test
+          tags: priscoma:test
           # Version 0.12.0: neuestes Basis-Image und die Schicht mit
           # apt-get upgrade bei jedem Lauf neu bauen (sonst nimmt der Cache
           # die alte Schicht ohne die Sicherheitskorrekturen von Debian)
@@ -74,7 +81,7 @@ jobs:
           docker run --rm --network host --entrypoint python
           -e SECRET_KEY=nur-fuer-tests
           -e DATABASE_URL=postgres://contracts:contracts@localhost:5432/contracts
-          contracts-manager:test manage.py test
+          priscoma:test manage.py test
 
       - name: Namen und Tags des Images
         id: meta
@@ -83,6 +90,8 @@ jobs:
           images: |
             ${{ env.DOCKERHUB_IMAGE }}
             ${{ env.GHCR_IMAGE }}
+            ${{ env.DOCKERHUB_IMAGE_OLD }}
+            ${{ env.GHCR_IMAGE_OLD }}
           # v0.3.0 -> 0.3.0, dazu latest
           flavor: latest=false
           tags: |

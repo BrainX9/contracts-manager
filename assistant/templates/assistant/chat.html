@@ -50,7 +50,7 @@
           {% if not conversation %}{% for error in form.non_field_errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}{% endif %}
           {% for error in form.text.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
           {% for error in form.file.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
-          <div class="form-text">{% blocktranslate with provider=provider model=model %}Your question and the contract data needed for the answer are sent to the AI provider ({{ provider }}, {{ model }}). Conversations are stored in Contracts Manager.{% endblocktranslate %}{% if allow_files %} {% blocktranslate %}Text in documents is recognised locally; only the text needed goes to the provider (the file itself only if no text can be recognised).{% endblocktranslate %}{% endif %}</div>
+          <div class="form-text">{% blocktranslate with provider=provider model=model %}Your question and the contract data needed for the answer are sent to the AI provider ({{ provider }}, {{ model }}). Conversations are stored in Priscoma.{% endblocktranslate %}{% if allow_files %} {% blocktranslate %}Text in documents is recognised locally; only the text needed goes to the provider (the file itself only if no text can be recognised).{% endblocktranslate %}{% endif %}</div>
         </form>
       </div>
     </div>

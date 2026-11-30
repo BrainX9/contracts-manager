@@ -172,7 +172,7 @@ class SiteSettings(models.Model):
     paperless_token = models.CharField(_("API token"), max_length=500, blank=True)
     paperless_tags = models.CharField(
         _("tags"), max_length=500, blank=True,
-        help_text=_("Comma separated, e.g. Contract, Contracts Manager. Missing tags are created in Paperless."),
+        help_text=_("Comma separated, e.g. Contract, Priscoma. Missing tags are created in Paperless."),
     )
     paperless_user_tag = models.BooleanField(_("add a tag for the user"), default=False)
     paperless_user_tag_prefix = models.CharField(

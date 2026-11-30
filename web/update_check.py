@@ -19,7 +19,7 @@ from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
-REPOSITORY = "BrainX9/contracts-manager"
+REPOSITORY = "BrainX9/priscoma"
 LATEST_URL = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 RELEASES_URL = f"https://github.com/{REPOSITORY}/releases"
 TIMEOUT = 10
@@ -52,7 +52,7 @@ def fetch_latest(timeout=TIMEOUT):
         headers={
             "Accept": "application/vnd.github+json",
             # Bewusst allgemein: keine Angaben zur Installation
-            "User-Agent": "contracts-manager-update-check",
+            "User-Agent": "priscoma-update-check",
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (feste https-Adresse)

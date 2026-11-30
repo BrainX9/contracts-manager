@@ -1,5 +1,5 @@
 /*
- * Design von Contracts Manager (Version 0.4 beta)
+ * Design von Priscoma (Version 0.4 beta)
  *
  * Ergänzt Bootstrap 5.3: eigene Farben über CSS-Variablen (hell und
  * dunkel), App-Gerüst mit Seitenleiste, Karten, Tabellen und Kennzahlen.
@@ -282,6 +282,19 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5 {
 
 .app-brand:hover {
   color: var(--bs-body-color);
+}
+
+/* Unterzeile mit dem Akronym (Version 0.14.0), Buchstaben des Namens hervorgehoben */
+.app-brand-tagline {
+  margin-top: 0.375rem;
+  padding-left: 2.625rem;
+  font-size: 0.8125rem;
+  color: var(--bs-secondary-color);
+}
+
+.app-brand-tagline b {
+  font-weight: 700;
+  color: var(--app-primary);
 }
 
 .app-brand-mark {

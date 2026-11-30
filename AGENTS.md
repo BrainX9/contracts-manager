@@ -1,4 +1,4 @@
-# Projekt: Contracts Manager
+# Projekt: Priscoma (bis 0.13.0: Contracts Manager)
 
 ## Ziel
 Eine selbst gehostete Webanwendung zur Verwaltung privater Verträge, Abos und Versicherungen.
@@ -311,11 +311,11 @@ Keine neuen Abhängigkeiten. Letzte Beta vor der öffentlichen Version.
 - `Contract.consumer` und `Contract.start_date` sind optional (Migration `0014`). Anzeige „–“; im Assistenten sind `consumer_id` und `start_date` keine Pflichtangaben mehr, ohne Vertragsbeginn gilt der erste Kosteneintrag ab heute.
 
 ### Docker-Image (nach 0.9 beta)
-- `.github/workflows/docker-image.yml`: bei einem Tag `v…` Image bauen, Tests im Image gegen PostgreSQL ausführen, dann für `amd64` und `arm64` nach `ghcr.io/brainx9/contracts-manager` schieben (`<Version>` und `latest`). Manuell gestartet: nur Bauen und Tests. Docker Hub erst, wenn das Repository öffentlich ist (im Workflow vorbereitet).
-- `docker-compose.yml` lädt das fertige Image (`APP_IMAGE_TAG`, Standard `latest`), gebaut wird nur noch in der Entwicklung (`docker-compose.dev.yml`: `build: .`, Image `contracts-manager-app`).
-- Betrieb nur mit Docker Compose: Ordner `/volume1/docker/contracts-manager` mit `docker-compose.yml`, `.env`, `db/`, `media/` und `backups/` (relative Pfade `${DATA_PATH:-.}/…`, `DATA_PATH` nur noch optional für bestehende Installationen mit `app/` und `data/`). Dateien per `curl` von GitHub (raw-Adresse), kein git auf der Synology.
-- Container heißen `contracts-manager-app`, `contracts-manager-db` und `contracts-manager-worker` (`container_name`); die Compose-Dienste bleiben `app`, `db`, `worker`.
-- Backup auf der Synology als Skript in der Aufgabenplanung mit `docker exec contracts-manager-db pg_dump …`; `scripts/backup.sh` nur noch für Installationen mit Repository.
+- `.github/workflows/docker-image.yml`: bei einem Tag `v…` Image bauen, Tests im Image gegen PostgreSQL ausführen, dann für `amd64` und `arm64` nach `ghcr.io/brainx9/priscoma` schieben (`<Version>` und `latest`). Manuell gestartet: nur Bauen und Tests. Docker Hub erst, wenn das Repository öffentlich ist (im Workflow vorbereitet).
+- `docker-compose.yml` lädt das fertige Image (`APP_IMAGE_TAG`, Standard `latest`), gebaut wird nur noch in der Entwicklung (`docker-compose.dev.yml`: `build: .`, Image `priscoma-app`).
+- Betrieb nur mit Docker Compose: Ordner `/volume1/docker/priscoma` mit `docker-compose.yml`, `.env`, `db/`, `media/` und `backups/` (relative Pfade `${DATA_PATH:-.}/…`, `DATA_PATH` nur noch optional für bestehende Installationen mit `app/` und `data/`). Dateien per `curl` von GitHub (raw-Adresse), kein git auf der Synology.
+- Container heißen `priscoma-app`, `priscoma-db` und `priscoma-worker` (`container_name`); die Compose-Dienste bleiben `app`, `db`, `worker`.
+- Backup auf der Synology als Skript in der Aufgabenplanung mit `docker exec priscoma-db pg_dump …`; `scripts/backup.sh` nur noch für Installationen mit Repository.
 - Veröffentlichung: `APP_VERSION` setzen, nach `main` mergen, Tag `vX.Y.Z` setzen und pushen (nur auf Anweisung).
 
 ### Version 0.9.1 beta: Administrator aus der .env
@@ -426,7 +426,7 @@ Keine neuen Abhängigkeiten. Die Werkzeuge des KI-Assistenten (`assistant/tools.
 
 **Versionsanzeige und Update-Hinweis (`web.update_check`, nur Superuser)**
 - Seitenleiste: Version und, wenn neuer, „Update x.y.z“ mit Link auf die Release-Notes (`web.context_processors.version_notice`, nur Superuser, eine Abfrage, kein Netzzugriff). Karte „Version und Updates“ unter Verwaltung › System (nur Superuser) mit „Jetzt prüfen“ und Schalter.
-- Der Worker fragt täglich `api.github.com/repos/BrainX9/contracts-manager/releases/latest` (Zeitplan `web.check_for_updates`, `web.apps.ensure_update_schedule`, erste Prüfung 5 Minuten nach dem Anlegen; Aufgabe `web.tasks.check_for_updates`). Ergebnis in `SiteSettings.latest_version` und `update_checked_at`; Seiten fragen nie selbst. Anonyme Anfrage, nur Standardbibliothek (`urllib`), allgemeiner User-Agent. **Standardmäßig an** (Entscheidung des Maintainers), abschaltbar (`SiteSettings.update_check`). Versionen werden numerisch verglichen, Beta-Namen ignoriert, Fehler lassen den letzten Stand stehen.
+- Der Worker fragt täglich `api.github.com/repos/BrainX9/priscoma/releases/latest` (Zeitplan `web.check_for_updates`, `web.apps.ensure_update_schedule`, erste Prüfung 5 Minuten nach dem Anlegen; Aufgabe `web.tasks.check_for_updates`). Ergebnis in `SiteSettings.latest_version` und `update_checked_at`; Seiten fragen nie selbst. Anonyme Anfrage, nur Standardbibliothek (`urllib`), allgemeiner User-Agent. **Standardmäßig an** (Entscheidung des Maintainers), abschaltbar (`SiteSettings.update_check`). Versionen werden numerisch verglichen, Beta-Namen ignoriert, Fehler lassen den letzten Stand stehen.
 - Neue Migration `web/0006`.
 
 **Sicherheit (Docker Scout)**
@@ -530,7 +530,7 @@ Keine neuen Abhängigkeiten (`setpriv` aus util-linux ist im Basis-Image).
 
 **Start ohne `chown`**
 - Dockerfile ohne `USER`; `docker/entrypoint.sh` als root: Besitzer von `media` und `config` auf `APP_UID:APP_GID` (nur abweichende Einträge, Fehler brechen nicht ab), `config` 700, dann `setpriv --reuid --regid --clear-groups --inh-caps=-all`. Mit `user:` in alten Compose-Dateien läuft es wie bisher ohne root.
-- `manage.py` wechselt im Image (`CONTRACTS_MANAGER_IMAGE=1`) als root ebenfalls zum App-Benutzer (`docker compose exec app python manage.py …`); der Bauschritt im Dockerfile setzt die Variable leer.
+- `manage.py` wechselt im Image (`PRISCOMA_IMAGE=1`) als root ebenfalls zum App-Benutzer (`docker compose exec app python manage.py …`); der Bauschritt im Dockerfile setzt die Variable leer.
 
 **Compose-Dateien und Port**
 - `docker-compose.yml` = Standard ohne `.env`: nur Pflicht- (`POSTGRES_*`) und optionale Werte (auskommentiert), Port `8010:8000`, Ordner `db`, `media` (müssen existieren) und `config` (entsteht von selbst). Die bisherige Datei heißt `docker-compose.env.yml` (Port-Standard `8010`, ohne `user:`, mit `config`); die `no-env`-Dateien sind entfallen. Entwicklung: `COMPOSE_FILE=docker-compose.env.yml:docker-compose.dev.yml`, Schlüssel in `./config-data`.
@@ -606,7 +606,7 @@ Keine neuen Abhängigkeiten, keine Migration. Anlass: Issue #19 (erstes Issue ei
 - Oberfläche: Klappfeld mit Kästchen (`web/includes/multi_filter.html`, `<details>`, Angaben aus `_multi_filter`), funktioniert ohne JavaScript; `app.js` passt nur die Beschriftung an, schließt bei Klick daneben oder Esc und richtet das Menü rechtsbündig aus, wenn es sonst aus dem Bild ragt. Angeboten werden weiter nur Werte aus sichtbaren Verträgen.
 
 **Reverse Proxy**
-- `docs/configuration.md#reverse-proxy`: Ziel (`<host>:8010` bzw. `contracts-manager-app:8000` im selben Docker-Netz), Header (`Host` mit Port, `X-Forwarded-Proto`), `USE_HTTPS`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, 21 MB, Beispiele für Nginx, Caddy, Traefik und Nginx Proxy Manager, typische Fehler. Nginx und Caddy lokal geprüft (Anmeldung über HTTPS, Upload-Grenze). Bei Nginx `proxy_set_header Host $http_host` (mit Port), sonst schlägt die CSRF-Prüfung bei einem Port außer 443 fehl.
+- `docs/configuration.md#reverse-proxy`: Ziel (`<host>:8010` bzw. `priscoma-app:8000` im selben Docker-Netz), Header (`Host` mit Port, `X-Forwarded-Proto`), `USE_HTTPS`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, 21 MB, Beispiele für Nginx, Caddy, Traefik und Nginx Proxy Manager, typische Fehler. Nginx und Caddy lokal geprüft (Anmeldung über HTTPS, Upload-Grenze). Bei Nginx `proxy_set_header Host $http_host` (mit Port), sonst schlägt die CSRF-Prüfung bei einem Port außer 443 fehl.
 
 **Sicherheitskorrekturen (Docker Scout „Fixable“)**
 - CVE-2026-135901 (shadow/passwd) und CVE-2026-124851 (libzstd): Korrekturen in Debian `stable-security`. Der Workflow baut mit `pull: true` und dem Build-Argument `APT_REFRESH` (Run-ID), das der `RUN`-Schritt mit `apt-get upgrade` nutzt; sonst nimmt `cache-from: type=gha` die alte Schicht ohne Korrekturen.
@@ -636,6 +636,17 @@ Keine neuen Abhängigkeiten. Umgesetzt: #21 und #22 (aus #19).
 - Reverse-Proxy-Anleitung: Fehlerzeile „Port an eine IP gebunden, Proxy zeigt auf `localhost`“ (Zusage aus #19); Inhaltsverzeichnis von `docs/configuration.md` um „Payment methods“ und „Reverse proxy“ ergänzt.
 - Backup: Eintrag `0.13.0` in `backup_upgrades.VERSIONS`, Schritt von 0.12.0 ist `no_changes` (neue Felder mit Standardwerten). `APP_VERSION` ist `0.13.0`.
 
+### Version 0.14.0: neuer Name Priscoma
+Keine neuen Abhängigkeiten, keine Migration. Anlass: gleichnamige App „Contracts Manager“ eines anderen Anbieters (Entscheidung des Maintainers, um sicherzugehen).
+
+- Name **Priscoma**, Unterzeile **Private Insurance & Contract Management** mit hervorgehobenem Akronym (**Pri**vate In**s**urance & **Co**ntract **Ma**nagement): README, `docs/docker-hub.md`, Anmeldeseiten (`web/includes/auth_brand.html`, `.app-brand-tagline`). Schreibweise im Text „Priscoma“, nicht übersetzt.
+- Alle sichtbaren Texte, E-Mails (Betreff-Präfix `[Priscoma]`), System-Prompt des Assistenten, Doku und Übersetzungen nutzen den neuen Namen. Das Paperless-Tag-Präfix `CM-` bleibt (vorhandene Tags).
+- Technische Namen (Entscheidung des Maintainers: alle ändern): Repository `BrainX9/priscoma` (GitHub leitet alte Links weiter), Image `brainx9/priscoma` und `ghcr.io/brainx9/priscoma`, Container `priscoma-db`/`-app`/`-worker`, Beispielordner `/volume1/docker/priscoma`, `PRISCOMA_IMAGE` im Image, Update-Prüfung `api.github.com/repos/BrainX9/priscoma/…`, Backup-Datei `priscoma-backup-….zip`.
+- **Übergangszeit:** Der Workflow veröffentlicht jede Version zusätzlich unter `brainx9/contracts-manager` und `ghcr.io/brainx9/contracts-manager`, damit alte Compose-Dateien Updates bekommen. Ende in den Release-Notes ankündigen und dann `*_IMAGE_OLD` aus dem Workflow entfernen.
+- Backups: Manifest `"app": "priscoma"`; `contracts.backup.BACKUP_APP_NAMES` akzeptiert auch `contracts-manager`.
+- Umstieg bestehender Installationen: `docs/operations.md#moving-to-the-new-name-0140`, deutsch in `docs/installation-synology-de.md`.
+- Backup: Eintrag `0.14.0` in `backup_upgrades.VERSIONS`, Schritt von 0.13.0 ist `no_changes`. `APP_VERSION` ist `0.14.0`.
+
 ### Spätere Phasen (noch nicht umsetzen, nur Schnittstellen nicht verbauen)
 - REST-API mit `django-ninja` (automatische OpenAPI/Swagger-Doku)
 - MCP-Server auf Basis derselben Modelle
@@ -649,7 +660,7 @@ Keine neuen Abhängigkeiten. Umgesetzt: #21 und #22 (aus #19).
 - Wenn Anforderungen unklar sind, frage nach, statt zu raten.
 
 ## Git
-- Das Repository ist initialisiert (Branch `main`), Remote `origin` ist `https://github.com/BrainX9/contracts-manager.git` (GitHub).
+- Das Repository ist initialisiert (Branch `main`), Remote `origin` ist `https://github.com/BrainX9/priscoma.git` (GitHub).
 - Arbeite pro Phase auf einem eigenen Branch (`phase-1`, `phase-2`, ...).
 - Committe nur nach Freigabe des Maintainers, in kleinen Schritten, Commit-Messages auf Deutsch im Format "Phase 1: ...".
 - Committe niemals `.env`, Datenbankdateien oder Secrets. Prüfe vor jedem Commit `git status`.

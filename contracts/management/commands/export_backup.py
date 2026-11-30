@@ -18,7 +18,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
             "--output", "-o", default=None,
-            help="Zieldatei, '-' für die Standardausgabe (Standard: contracts-manager-backup-<Datum>.zip)",
+            help="Zieldatei, '-' für die Standardausgabe (Standard: priscoma-backup-<Datum>.zip)",
         )
 
     def handle(self, *args, **options):

@@ -1806,7 +1806,7 @@ class ManageUserTest(ManageTestMixin, TestCase):
         self.assertEqual(len(mail.outbox), 1)
         message = mail.outbox[0]
         self.assertEqual(message.to, ["neu@example.com"])
-        self.assertIn("Dein Zugang zu Contracts Manager", message.subject)
+        self.assertIn("Dein Zugang zu Priscoma", message.subject)
         self.assertIn("admin hat für dich ein Konto", message.body)
 
         # Mit dem Link Passwort wählen und anmelden
@@ -2363,7 +2363,7 @@ class ManageBackupTest(ManageTestMixin, TestCase):
 
         self.client.force_login(self.superuser)
         response = self.client.post(reverse("manage_backup_download"))
-        self.assertIn("attachment; filename=\"contracts-manager-backup-", response["Content-Disposition"])
+        self.assertIn("attachment; filename=\"priscoma-backup-", response["Content-Disposition"])
         import io
         archive = zipfile.ZipFile(io.BytesIO(b"".join(response.streaming_content)))
         rows = json.loads(archive.read("data.json"))
@@ -2444,7 +2444,7 @@ class ManageBackupTest(ManageTestMixin, TestCase):
     def test_invalid_file_rejected(self):
         self.client.force_login(self.superuser)
         response = self.upload(b"kein zip", name="notizen.zip")
-        self.assertContains(response, "Diese Datei ist kein Backup von Contracts Manager.")
+        self.assertContains(response, "Diese Datei ist kein Backup von Priscoma.")
         self.assertNotContains(response, 'name="token"')
         response = self.client.post(reverse("manage_backup_import"), {"token": "../etc", "confirm": "1"})
         self.assertRedirects(response, reverse("manage_backup"))
@@ -2471,7 +2471,7 @@ class ManageAISettingsTest(ManageTestMixin, TestCase):
         page = self.client.get(self.url)
         self.assertContains(page, "KI-Einstellungen")
         # Das Fenster zeigt den Standard-Prompt und die festen Regeln
-        self.assertContains(page, "You are the assistant of “Contracts Manager”")
+        self.assertContains(page, "You are the assistant of “Priscoma”")
         self.assertContains(page, "Fixed rules of the app")
         self.assertContains(self.client.get(reverse("manage_system")), 'href="/manage/ai/"')
 

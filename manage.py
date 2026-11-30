@@ -10,7 +10,7 @@ def drop_root():
     als root. Dann mit setpriv zum App-Benutzer wechseln, damit z. B. ein
     Import keine Dateien anlegt, die die App nicht mehr ändern kann.
     """
-    if not os.environ.get("CONTRACTS_MANAGER_IMAGE") or not hasattr(os, "getuid") or os.getuid() != 0:
+    if not os.environ.get("PRISCOMA_IMAGE") or not hasattr(os, "getuid") or os.getuid() != 0:
         return
     uid = os.environ.get("APP_UID", "1000")
     gid = os.environ.get("APP_GID", "1000")
