@@ -504,8 +504,8 @@ du löschen kannst. Die Compose-Datei mit `.env` heißt auf GitHub jetzt
 
 ### Umstieg auf den neuen Namen (0.14.0)
 
-Seit Version 0.14.0 heißt die App **Priscoma** (**Pri**vate In**s**urance &
-**Co**ntract **Ma**nagement), vorher *Contracts Manager*. Daten, Einstellungen
+Seit Version 0.14.0 heißt die App **Priscoma** (**Pr**ivate **I**nsurance,
+**S**ubscription & **Co**ntract **Ma**nagement), vorher *Contracts Manager*. Daten, Einstellungen
 und Benutzer bleiben unverändert. Eine Übergangszeit lang erscheint jede
 Version auch unter dem alten Image-Namen `brainx9/contracts-manager`; eine
 alte Compose-Datei bekommt also weiter Updates.

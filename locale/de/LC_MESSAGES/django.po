@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Priscoma\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 19:08+0100\n"
+"POT-Creation-Date: 2026-11-30 20:48+0100\n"
 "PO-Revision-Date: 2026-11-06 22:30+0100\n"
 "Last-Translator: Priscoma\n"
 "Language-Team: German\n"
@@ -5330,11 +5330,11 @@ msgstr "Contracts Manager heißt jetzt Priscoma"
 
 #: web/whats_new.py:86
 msgid ""
-"New name, same app: Priscoma stands for Private Insurance & Contract "
-"Management. Your data and settings stay as they are."
+"New name, same app: Priscoma stands for Private Insurance, Subscription & "
+"Contract Management. Your data and settings stay as they are."
 msgstr ""
-"Neuer Name, gleiche App: Priscoma steht für Private Insurance & Contract "
-"Management. Deine Daten und Einstellungen bleiben, wie sie sind."
+"Neuer Name, gleiche App: Priscoma steht für Private Insurance, Subscription "
+"& Contract Management. Deine Daten und Einstellungen bleiben, wie sie sind."
 
 #: web/whats_new.py:88
 msgid ""
@@ -5345,3 +5345,14 @@ msgstr ""
 "Docker-Image: brainx9/priscoma. Der alte Name brainx9/contracts-manager "
 "bekommt noch eine Weile Updates. Ändere das Image in deiner Compose-Datei; "
 "die Release-Notes beschreiben die Schritte."
+
+#: web/whats_new.py:92
+msgid "Priscoma now also names subscriptions"
+msgstr "Priscoma nennt jetzt auch Abos"
+
+#: web/whats_new.py:93
+msgid ""
+"The full name is now Private Insurance, Subscription & Contract Management."
+msgstr ""
+"Der vollständige Name lautet jetzt Private Insurance, Subscription & "
+"Contract Management."

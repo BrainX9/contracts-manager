@@ -5,7 +5,7 @@
 -->
 # Priscoma
 
-**Pri**vate In**s**urance & **Co**ntract **Ma**nagement
+**Pr**ivate **I**nsurance, **S**ubscription & **Co**ntract **Ma**nagement
 
 **Keep track of every contract, subscription and insurance policy in your household – self-hosted, private and shareable.**
 

@@ -43,7 +43,7 @@ If `diff` prints nothing you are up to date (`rm docker-compose.new.yml`); other
 
 ## Moving to the new name (0.14.0)
 
-Since version 0.14.0 the app is called **Priscoma** (**Pri**vate In**s**urance & **Co**ntract **Ma**nagement); before, it was called *Contracts Manager*. Your data, settings and users stay as they are.
+Since version 0.14.0 the app is called **Priscoma** (**Pr**ivate **I**nsurance, **S**ubscription & **Co**ntract **Ma**nagement); before, it was called *Contracts Manager*. Your data, settings and users stay as they are.
 
 - **Image:** `brainx9/priscoma` (mirror `ghcr.io/brainx9/priscoma`). For a transition period every version is also published under the old name `brainx9/contracts-manager`, so an old Compose file keeps receiving updates. The release notes announce when the old name stops.
 - **Repository:** `github.com/BrainX9/priscoma`. Old links to `BrainX9/contracts-manager` are redirected.
