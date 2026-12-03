@@ -5368,3 +5368,11 @@ msgstr "Administratoren können ein gemeinsames ChatGPT-Konto verbinden. Anfrage
 #: web/whats_new.py
 msgid "AI profiles now have separate defaults for language models and document AI. Administrators can add, edit and choose those defaults in one list."
 msgstr "KI-Profile haben jetzt getrennte Standards für Sprachmodelle und Dokument-KI. Administratoren können die Profile in einer Liste hinzufügen, bearbeiten und als Standard festlegen."
+
+#: web/whats_new.py
+msgid "More reliable ChatGPT sign-in"
+msgstr "Zuverlässigere ChatGPT-Anmeldung"
+
+#: web/whats_new.py
+msgid "ChatGPT sign-in now uses the required persistent host identifier format."
+msgstr "Die ChatGPT-Anmeldung verwendet jetzt das erforderliche dauerhafte Format der Host-Kennung."

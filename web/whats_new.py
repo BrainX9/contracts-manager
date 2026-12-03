@@ -101,6 +101,9 @@ ENTRIES = (
         Item(_("Administrators can connect one shared ChatGPT account. Requests made with it count toward that account's usage limits."), superuser_only=True),
         Item(_("AI profiles now have separate defaults for language models and document AI. Administrators can add, edit and choose those defaults in one list."), superuser_only=True),
     )),
+    Entry("0.16.1", _("More reliable ChatGPT sign-in"), (
+        Item(_("ChatGPT sign-in now uses the required persistent host identifier format."), superuser_only=True),
+    )),
 )
 
 
