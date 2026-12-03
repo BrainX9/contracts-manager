@@ -27,6 +27,10 @@ class Conversation(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="assistant_conversations",
         verbose_name=_("user"),
     )
+    ai_configuration = models.ForeignKey(
+        "web.AIConfiguration", on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="conversations", verbose_name=_("AI configuration"),
+    )
     title = models.CharField(_("title"), max_length=200, blank=True)
     status = models.CharField(_("status"), max_length=20, choices=Status.choices, default=Status.IDLE)
     error = models.TextField(_("error"), blank=True)

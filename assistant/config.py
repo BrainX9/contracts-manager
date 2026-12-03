@@ -126,5 +126,20 @@ def current():
     return merge(SiteSettings.load())
 
 
+def for_profile(profile):
+    """Baut die Laufzeitkonfiguration aus einem gespeicherten Anbieterprofil."""
+    base = current()
+    return AIConfig(
+        enabled=base.enabled, provider=profile.provider, model=profile.model.strip(),
+        base_url=profile.base_url.strip() or DEFAULT_URLS.get(profile.provider, ""),
+        api_key=profile.api_key, prompt=base.prompt, timeout=base.timeout,
+        max_retries=base.max_retries, reader=base.reader,
+    )
+
+
+def conversation_config(conversation):
+    return for_profile(conversation.ai_configuration) if conversation.ai_configuration_id else current()
+
+
 def enabled():
     return current().enabled

@@ -20,6 +20,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views import View
 
 from contracts import permissions as perms
+from web.models import AIConfiguration
 
 from . import config, extraction, proposals
 from .agent import add_event, add_user_message
@@ -34,6 +35,7 @@ MAX_CONVERSATIONS = 30
 
 
 class MessageForm(forms.Form):
+    ai_configuration = forms.ChoiceField(label=_("AI configuration"), required=False)
     text = forms.CharField(
         label=_("Message"), max_length=MAX_MESSAGE_LENGTH, strip=True, required=False,
         widget=forms.Textarea(attrs={
@@ -49,6 +51,10 @@ class MessageForm(forms.Form):
 
     def __init__(self, *args, allow_files=True, **kwargs):
         super().__init__(*args, **kwargs)
+        from web.models import AIConfiguration
+        self.fields["ai_configuration"].choices = [("", str(_("Default configuration")))] + [
+            (str(item.pk), str(item)) for item in AIConfiguration.objects.all()
+        ]
         if not allow_files:
             del self.fields["file"]
 
@@ -89,18 +95,23 @@ class AssistantMixin(LoginRequiredMixin):
         return conversation is None or conversation.toolset == "documents"
 
     def message_form(self, conversation=None, data=None, files=None):
-        return MessageForm(data, files, allow_files=self.allow_files(conversation))
+        initial = {"ai_configuration": str(conversation.ai_configuration_id or "")} if conversation else None
+        form = MessageForm(data, files, allow_files=self.allow_files(conversation), initial=initial)
+        return form
 
     def page_context(self, conversation=None, form=None):
         ai = config.current()
+        selected = config.conversation_config(conversation) if conversation else ai
+        form = form or self.message_form(conversation)
         return {
             "conversation": conversation,
             "conversations": self.request.user.assistant_conversations.all()[:MAX_CONVERSATIONS],
             "chat_messages": visible_messages(conversation) if conversation else [],
-            "form": form or self.message_form(conversation),
+            "form": form,
             "allow_files": self.allow_files(conversation),
-            "provider": ai.provider,
-            "model": ai.model,
+            "provider": selected.provider,
+            "model": selected.model,
+            "ai_configurations": AIConfiguration.objects.all(),
         }
 
 
@@ -163,6 +174,11 @@ class AssistantHomeView(AssistantMixin, View):
         if not form.is_valid():
             return render(request, "assistant/chat.html", self.page_context(form=form))
         conversation = Conversation.objects.create(user=request.user, toolset=DEFAULT_TOOLSET)
+        profile_id = form.cleaned_data.get("ai_configuration")
+        if profile_id:
+            from web.models import AIConfiguration
+            conversation.ai_configuration = AIConfiguration.objects.get(pk=profile_id)
+            conversation.save(update_fields=["ai_configuration"])
         add_user_message(conversation, form.message_text(), form.cleaned_data.get("file"))
         queue_answer(conversation)
         return redirect("assistant_conversation", pk=conversation.pk)
@@ -183,6 +199,13 @@ class ConversationView(AssistantMixin, View):
         if conversation.is_running:
             form.add_error(None, _("Please wait until the current answer is complete."))
         if form.is_valid():
+            profile_id = form.cleaned_data.get("ai_configuration")
+            if profile_id:
+                from web.models import AIConfiguration
+                conversation.ai_configuration = AIConfiguration.objects.get(pk=profile_id)
+            else:
+                conversation.ai_configuration = None
+            conversation.save(update_fields=["ai_configuration"])
             add_user_message(conversation, form.message_text(), form.cleaned_data.get("file"))
             queue_answer(conversation)
             form = self.message_form(conversation)

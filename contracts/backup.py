@@ -75,6 +75,7 @@ BACKUP_MODELS = (
     "auth.user",
     "web.userpreferences",
     "web.sitesettings",
+    "web.aiconfiguration",
     "contracts.provider",
     "contracts.category",
     "contracts.consumer",
@@ -184,6 +185,9 @@ def serialize_objects():
             for row in rows:
                 for name in site_secret_fields():
                     row["fields"][name] = ""
+        elif model._meta.label_lower == "web.aiconfiguration":
+            for row in rows:
+                row["fields"]["api_key"] = ""
         counts[model._meta.label_lower] = len(rows)
         objects.extend(rows)
     return objects, counts
@@ -431,7 +435,10 @@ def installed_secrets():
     from web.models import SiteSettings
 
     row = SiteSettings.objects.filter(pk=1).values(*SiteSettings.SECRET_FIELDS).first() or {}
-    return {name: row.get(name) or "" for name in SiteSettings.SECRET_FIELDS}
+    secrets = {name: row.get(name) or "" for name in SiteSettings.SECRET_FIELDS}
+    from web.models import AIConfiguration
+    secrets["ai_configurations"] = dict(AIConfiguration.objects.values_list("name", "api_key"))
+    return secrets
 
 
 def load_into_database(objects, secrets=None):
@@ -452,6 +459,8 @@ def load_into_database(objects, secrets=None):
                 # bleiben die Zugangsdaten dieser Installation
                 for name in site_secret_fields():
                     setattr(item.object, name, secrets.get(name, ""))
+            elif item.object._meta.label_lower == "web.aiconfiguration":
+                item.object.api_key = secrets.get("ai_configurations", {}).get(item.object.name, "")
             item.save()
             if item.deferred_fields:
                 deferred.append(item)

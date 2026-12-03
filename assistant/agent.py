@@ -99,13 +99,13 @@ def fixed_rules(language="German", toolset="read"):
     return FIXED_RULES.format(language=language, changes=changes)
 
 
-def system_prompt(user, toolset="read"):
+def system_prompt(user, toolset="read", ai=None):
     """
     Allgemeiner Teil (eigener Text aus der Verwaltung oder Standard) und
     die festen Regeln. Nur die festen Regeln enthalten Platzhalter.
     """
     language = LANGUAGE_NAMES.get(user_language(user), "German")
-    return (config.current().prompt or DEFAULT_PROMPT) + "\n\n" + fixed_rules(language, toolset)
+    return ((ai or config.current()).prompt or DEFAULT_PROMPT) + "\n\n" + fixed_rules(language, toolset)
 
 
 def conversation_system_prompt(conversation):
@@ -115,7 +115,8 @@ def conversation_system_prompt(conversation):
     steht deshalb an jeder Benutzer-Nachricht statt im System-Prompt.
     """
     if not conversation.system_prompt:
-        conversation.system_prompt = system_prompt(conversation.user, conversation.toolset)
+        conversation.system_prompt = system_prompt(conversation.user, conversation.toolset,
+                                                   config.conversation_config(conversation))
         conversation.save(update_fields=["system_prompt"])
     return conversation.system_prompt
 
@@ -220,7 +221,8 @@ def _answer(conversation):
     user = conversation.user
     try:
         read_pending_attachments(conversation)
-        provider = get_provider()
+        ai = config.conversation_config(conversation)
+        provider = get_provider(ai)
         definitions = tools.tool_definitions(conversation.toolset)
         system = conversation_system_prompt(conversation)
         for _round in range(settings.AI_MAX_TOOL_ROUNDS):

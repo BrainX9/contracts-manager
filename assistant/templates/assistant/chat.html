@@ -32,8 +32,9 @@
         {% endif %}
         <form class="chat-form mt-3" method="post" enctype="multipart/form-data" action="{% if conversation %}{% url 'assistant_conversation' conversation.pk %}{% else %}{% url 'assistant_home' %}{% endif %}"
               {% if conversation %}hx-post="{% url 'assistant_conversation' conversation.pk %}" hx-target="#chat-messages" hx-swap="outerHTML" hx-encoding="multipart/form-data"
-              hx-on::after-request="if (event.detail.successful) { this.reset(); this.querySelector('.chat-file-name').textContent = '' }"{% endif %}>
+              hx-on::after-request="if (event.detail.successful) { this.querySelector('[name=text]').value = ''; var file = this.querySelector('[name=file]'); if (file) { file.value = ''; } var label = this.querySelector('.chat-file-name'); if (label) { label.textContent = ''; } }"{% endif %}>
           {% csrf_token %}
+          {% if ai_configurations %}<div class="mb-2">{% include "web/includes/field.html" with field=form.ai_configuration %}</div>{% endif %}
           <label class="visually-hidden" for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
           <div class="d-flex gap-2 align-items-end">
             {% if form.file %}

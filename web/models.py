@@ -113,6 +113,7 @@ class SiteSettings(models.Model):
     ai_api_key = models.CharField(_("API key"), max_length=500, blank=True)
     ai_system_prompt = models.TextField(_("system prompt"), blank=True)
 
+
     # Version 0.6.0: Dokument-KI, die Scans und Fotos liest (assistant.vision).
     # Ohne Modell aus; leere Felder bedeuten "wie beim Hauptmodell".
     reader_provider = models.CharField(_("provider"), max_length=20, blank=True, choices=READER_PROVIDER_CHOICES)
@@ -201,3 +202,21 @@ class SiteSettings(models.Model):
     @property
     def sso_button_label(self):
         return self.sso_login_label.strip() or _("SSO Login")
+
+
+class AIConfiguration(models.Model):
+    """Zusätzliche Anbieterprofile für den KI-Chat (Version 0.15.0)."""
+    name = models.CharField(_("name"), max_length=80, unique=True)
+    provider = models.CharField(_("provider"), max_length=20, choices=SiteSettings.AI_PROVIDER_CHOICES)
+    model = models.CharField(_("model"), max_length=200)
+    base_url = models.CharField(_("address of the API (base URL)"), max_length=500, blank=True)
+    api_key = models.CharField(_("API key"), max_length=500, blank=True)
+    SECRET_FIELDS = ("api_key",)
+
+    class Meta:
+        ordering = ["name", "pk"]
+        verbose_name = _("AI configuration")
+        verbose_name_plural = _("AI configurations")
+
+    def __str__(self):
+        return f"{self.name} ({self.provider}: {self.model})"

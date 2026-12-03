@@ -92,6 +92,11 @@ ENTRIES = (
     Entry("0.14.1", _("Priscoma now also names subscriptions"), (
         Item(_("The full name is now Private Insurance, Subscription & Contract Management.")),
     )),
+    Entry("0.15.0", _("More AI choices and formatted assistant replies"), (
+        Item(_("Save additional AI provider configurations and choose one for each assistant conversation. The "
+               "previous connection remains the default."), superuser_only=True),
+        Item(_("Assistant replies and notes support Markdown formatting.")),
+    )),
 )
 
 
