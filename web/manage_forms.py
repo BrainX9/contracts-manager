@@ -319,6 +319,37 @@ class AISettingsForm(BootstrapFormMixin, forms.ModelForm):
         return super().save(commit)
 
 
+class AIConfigurationForm(BootstrapFormMixin, forms.ModelForm):
+    api_key = forms.CharField(label=_("API key"), required=False, max_length=500,
+                              widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}))
+    clear_api_key = forms.BooleanField(label=_("Remove the stored API key"), required=False)
+
+    class Meta:
+        from .models import AIConfiguration
+        model = AIConfiguration
+        fields = ["name", "provider", "model", "base_url"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk and self.instance.api_key:
+            self.fields["api_key"].help_text = _("A key is stored. Leave empty to keep it.")
+        else:
+            self.fields.pop("clear_api_key")
+
+    def clean_base_url(self):
+        value = self.cleaned_data["base_url"].strip()
+        if value:
+            URLValidator(schemes=["http", "https"])(value)
+        return value
+
+    def save(self, commit=True):
+        if self.cleaned_data.get("api_key"):
+            self.instance.api_key = self.cleaned_data["api_key"]
+        elif self.cleaned_data.get("clear_api_key"):
+            self.instance.api_key = ""
+        return super().save(commit)
+
+
 class SecretFieldMixin:
     """
     Zugangsdaten in den Einstellungen (Version 0.4.0): gespeichert, aber nie

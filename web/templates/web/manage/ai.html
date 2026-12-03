@@ -86,6 +86,28 @@
   </div>
 </form>
 
+<section class="card mb-3" style="max-width: 56rem" aria-labelledby="ai-profiles-heading">
+  <div class="card-body">
+    <h2 class="h5" id="ai-profiles-heading">{% translate "Additional AI configurations" %}</h2>
+    <p class="small text-body-secondary">{% translate "Saved profiles can be selected in the assistant chat. The existing connection above remains available as the default." %}</p>
+    {% for profile in ai_configurations %}
+    <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
+      <span>{{ profile.name }} · {{ profile.provider }} · {{ profile.model }}{% if profile.api_key %} · {% translate "API key set" %}{% endif %}</span>
+      <form method="post" action="{% url 'manage_ai' %}">{% csrf_token %}<input type="hidden" name="action" value="delete_profile"><input type="hidden" name="profile_id" value="{{ profile.pk }}"><button class="btn btn-sm btn-outline-danger" type="submit">{% translate "Remove" %}</button></form>
+    </div>
+    {% empty %}<p class="small text-body-secondary">{% translate "No additional configurations yet." %}</p>{% endfor %}
+    <form method="post" action="{% url 'manage_ai' %}" class="row g-2 mt-2">
+      {% csrf_token %}<input type="hidden" name="action" value="save_profile">
+      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.name %}</div>
+      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.provider %}</div>
+      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.model %}</div>
+      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.base_url %}</div>
+      <div class="col-md-6">{% include "web/includes/field.html" with field=profile_form.api_key %}</div>
+      <div class="col-12"><button class="btn btn-outline-primary" type="submit">{% translate "Add configuration" %}</button></div>
+    </form>
+  </div>
+</section>
+
 <div class="card mb-3" style="max-width: 56rem"><div class="card-body">
   <h2 class="h5 card-title mb-1"><i class="bi bi-clipboard-check me-2 text-body-secondary" aria-hidden="true"></i>{% translate "Test" %}</h2>
   <p class="small text-body-secondary">{% translate "“Test” checks the values entered above without saving them: connection and answer, tool call, local text recognition, the document AI and the file upload to the model. It sends a few short requests to the provider." %}</p>

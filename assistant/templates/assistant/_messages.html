@@ -1,11 +1,11 @@
-{% load i18n %}
+{% load i18n web_format %}
 <div id="chat-messages" class="chat-messages" aria-live="polite"
      {% if conversation.is_running %}hx-get="{% url 'assistant_messages' conversation.pk %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
   {% for message in chat_messages %}
   <div class="chat-message chat-message-{{ message.role }}">
     <div class="chat-bubble">
       {% if message.tools %}<div class="chat-tools small text-body-secondary mb-1"><i class="bi bi-search me-1" aria-hidden="true"></i>{{ message.tools|join:", " }}</div>{% endif %}
-      {% if message.content %}<div class="chat-text">{{ message.content|urlize }}</div>{% endif %}
+      {% if message.content %}<div class="chat-text">{{ message.content|markdown }}</div>{% endif %}
       {% for attachment in message.attachments %}
       <div class="chat-attachment small mt-1"><i class="bi bi-paperclip me-1" aria-hidden="true"></i>{{ attachment.original_name }}
         <span class="opacity-75">· {{ attachment.size|filesizeformat }}{% if attachment.method != "pending" %} · {{ attachment.get_method_display }}{% endif %}</span></div>

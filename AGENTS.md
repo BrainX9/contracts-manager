@@ -653,6 +653,13 @@ Keine neuen Abhängigkeiten, keine Migration. Kurzer Eintrag in `web.whats_new` 
 - Unterzeile **Private Insurance, Subscription & Contract Management**, Akronym **Pr**ivate **I**nsurance, **S**ubscription & **Co**ntract **Ma**nagement (Wunsch des Maintainers): Anmeldeseiten, README, `docs/docker-hub.md`, Doku, Wiki, GitHub-Beschreibung, Social Preview.
 - Backup: Eintrag `0.14.1` in `backup_upgrades.VERSIONS`, Schritt von 0.14.0 ist `no_changes`. `APP_VERSION` ist `0.14.1`.
 
+### Version 0.15.0: mehrere KI-Profile und Markdown im Assistenten
+- `web.AIConfiguration` speichert zusätzliche Anbieterprofile. Schlüssel werden nie angezeigt oder exportiert; `contracts.backup` erhält passende installierte Schlüssel beim Import nach Profilname. Die frühere Einzelkonfiguration bleibt unter `SiteSettings` als Standard verfügbar.
+- `assistant.Conversation.ai_configuration` speichert das fürs nächste Chat-Turn ausgewählte Profil; `NULL` nutzt weiterhin die frühere Einzelkonfiguration. Provider-Konfiguration wird im Worker über `assistant.config.conversation_config` geladen.
+- Markdown-Ausgabe verwendet den bestehenden sicheren Renderer `web.markdown` (HTML aus Eingaben bleibt deaktiviert); Notiztext wird unverändert als Markdown gespeichert.
+- ChatGPT-Kontoanmeldung ist nicht integriert: OpenAI dokumentiert „Sign in with ChatGPT“ für Codex, aber keine OAuth-Integration für beliebige Drittanbieter-Apps; die ChatGPT-Plan-Nutzung ist an Codex gebunden.
+- Backup: Eintrag `0.15.0` in `backup_upgrades.VERSIONS`; `APP_VERSION` ist `0.15.0`.
+
 ### Spätere Phasen (noch nicht umsetzen, nur Schnittstellen nicht verbauen)
 - REST-API mit `django-ninja` (automatische OpenAPI/Swagger-Doku)
 - MCP-Server auf Basis derselben Modelle

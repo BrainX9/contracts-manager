@@ -44,11 +44,11 @@ from contracts.models import Contract, Reminder
 from . import site_config, update_check
 from .mail_backend import smtp_backend
 from .manage_forms import (
-    AISettingsForm, BackupUploadForm, EmailSettingsForm, GroupForm, PaperlessSettingsForm, SiteSettingsForm,
+    AIConfigurationForm, AISettingsForm, BackupUploadForm, EmailSettingsForm, GroupForm, PaperlessSettingsForm, SiteSettingsForm,
     SSOSettingsForm,
     TransferOwnershipForm, UserForm,
 )
-from .models import SiteSettings
+from .models import AIConfiguration, SiteSettings
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -610,6 +610,8 @@ class AISettingsView(ManageMixin, View):
 
         return {
             "form": form,
+            "profile_form": AIConfigurationForm(),
+            "ai_configurations": AIConfiguration.objects.all(),
             "results": results,
             "current": ai_config.current(),
             "fixed_rules": fixed_rules("German", "documents"),
@@ -623,6 +625,19 @@ class AISettingsView(ManageMixin, View):
 
     def post(self, request):
         action = request.POST.get("action")
+        if action == "save_profile":
+            profile_id = request.POST.get("profile_id")
+            instance = AIConfiguration.objects.filter(pk=profile_id).first() if profile_id else None
+            profile_form = AIConfigurationForm(request.POST, instance=instance)
+            if profile_form.is_valid():
+                profile_form.save()
+                messages.success(request, _("The AI configuration has been saved."))
+                return redirect("manage_ai")
+            return render(request, self.template_name, {**self.context(self.form()), "profile_form": profile_form})
+        if action == "delete_profile":
+            AIConfiguration.objects.filter(pk=request.POST.get("profile_id")).delete()
+            messages.success(request, _("The AI configuration has been removed."))
+            return redirect("manage_ai")
         if action == "reset_prompt":
             site_settings = SiteSettings.load()
             site_settings.ai_system_prompt = ""
