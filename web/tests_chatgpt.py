@@ -1,6 +1,7 @@
 """Prüfungen für die instanzweite SIWC-Verbindung und Responses API."""
 
 import json
+import importlib
 import tempfile
 from datetime import timedelta
 from types import SimpleNamespace
@@ -8,6 +9,7 @@ from unittest.mock import patch
 
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
+from django.apps import apps
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -32,7 +34,9 @@ class ChatGPTAuthTests(TestCase):
         self.assertEqual(params["nonce"][0], flow.nonce)
         self.assertEqual(params["code_challenge_method"][0], "S256")
         self.assertTrue(params["code_challenge"][0])
-        self.assertEqual(params["ext_agent_host_id"][0], SiteSettings.load().chatgpt_ext_agent_host_id)
+        host_id = SiteSettings.load().chatgpt_ext_agent_host_id
+        self.assertRegex(host_id, r"^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        self.assertEqual(params["ext_agent_host_id"][0], host_id)
         values = chatgpt_auth._take_flow(flow.pk, self.admin, flow.state)
         self.assertTrue(values["verifier"])
         with self.assertRaises(chatgpt_auth.ChatGPTAuthError):
@@ -96,6 +100,25 @@ class ChatGPTAuthTests(TestCase):
         page = self.client.get(reverse("manage_ai"))
         self.assertNotContains(page, "v1:")
         self.assertNotContains(page, "access-token")
+
+    def test_existing_bare_host_uuid_is_migrated_to_the_required_urn(self):
+        site = SiteSettings.load()
+        site.chatgpt_ext_agent_host_id = "6ba394bd-4635-4f32-861d-ef3e70758954"
+        site.save(update_fields=["chatgpt_ext_agent_host_id"])
+        migration = importlib.import_module("web.migrations.0014_chatgpt_ext_agent_host_id_urn")
+        migration.add_host_id_urn_prefix(apps, SimpleNamespace(connection=SimpleNamespace(alias="default")))
+        site.refresh_from_db()
+        self.assertEqual(site.chatgpt_ext_agent_host_id, "urn:uuid:6ba394bd-4635-4f32-861d-ef3e70758954")
+
+    def test_0_16_0_backup_host_id_is_upgraded(self):
+        from contracts.backup_upgrades import upgrade
+
+        rows = [{"model": "web.sitesettings", "fields": {
+            "chatgpt_ext_agent_host_id": "6ba394bd-4635-4f32-861d-ef3e70758954",
+        }}]
+        upgraded = upgrade(rows, "0.16.0")
+        self.assertEqual(upgraded[0]["fields"]["chatgpt_ext_agent_host_id"],
+                         "urn:uuid:6ba394bd-4635-4f32-861d-ef3e70758954")
 
     def test_refresh_rotates_encrypted_tokens_before_expiry(self):
         connection = ChatGPTConnection.objects.create(

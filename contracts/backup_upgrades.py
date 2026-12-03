@@ -90,6 +90,17 @@ def upgrade_0_10_1(objects):
     return objects
 
 
+def upgrade_0_16_0(objects):
+    """0.16.0 -> 0.16.1: SIWC-Host-ID als urn:uuid speichern."""
+    for row in objects:
+        fields = row.get("fields")
+        if row.get("model") == "web.sitesettings" and isinstance(fields, dict):
+            host_id = fields.get("chatgpt_ext_agent_host_id")
+            if isinstance(host_id, str) and host_id and not host_id.startswith("urn:uuid:"):
+                fields["chatgpt_ext_agent_host_id"] = f"urn:uuid:{host_id}"
+    return objects
+
+
 # In aufsteigender Reihenfolge, die letzte ist die aktuelle Version
 VERSIONS = (
     BackupVersion(
@@ -303,6 +314,15 @@ VERSIONS = (
         {
             "contracts": ["0019_notice_period"],
             "web": ["0013_ai_profiles_chatgpt"],
+            "assistant": ["0005_ai_profiles"],
+        },
+        upgrade_0_16_0,
+    ),
+    BackupVersion(
+        "0.16.1",
+        {
+            "contracts": ["0019_notice_period"],
+            "web": ["0014_chatgpt_ext_agent_host_id_urn"],
             "assistant": ["0005_ai_profiles"],
         },
     ),

@@ -7,6 +7,11 @@ from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 
+def new_chatgpt_ext_agent_host_id():
+    """SIWC verlangt die dauerhafte Host-ID als URN im UUID-Namespace."""
+    return f"urn:uuid:{uuid.uuid4()}"
+
+
 class UserPreferences(models.Model):
     """
     Persönliche Einstellungen eines Benutzers, z. B. die Sprache der Oberfläche.
@@ -116,7 +121,7 @@ class SiteSettings(models.Model):
     ai_base_url = models.CharField(_("address of the API (base URL)"), max_length=500, blank=True)
     ai_api_key = models.CharField(_("API key"), max_length=500, blank=True)
     ai_system_prompt = models.TextField(_("system prompt"), blank=True)
-    chatgpt_ext_agent_host_id = models.CharField(max_length=36, default=uuid.uuid4, editable=False)
+    chatgpt_ext_agent_host_id = models.CharField(max_length=45, default=new_chatgpt_ext_agent_host_id, editable=False)
 
 
     # Version 0.6.0: Dokument-KI, die Scans und Fotos liest (assistant.vision).
