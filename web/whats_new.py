@@ -97,6 +97,10 @@ ENTRIES = (
                "previous connection remains the default."), superuser_only=True),
         Item(_("Assistant replies and notes support Markdown formatting.")),
     )),
+    Entry("0.16.0", _("Shared ChatGPT sign-in and clearer AI profiles"), (
+        Item(_("Administrators can connect one shared ChatGPT account. Requests made with it count toward that account's usage limits."), superuser_only=True),
+        Item(_("AI profiles now have separate defaults for language models and document AI. Administrators can add, edit and choose those defaults in one list."), superuser_only=True),
+    )),
 )
 
 

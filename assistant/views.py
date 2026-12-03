@@ -52,8 +52,9 @@ class MessageForm(forms.Form):
     def __init__(self, *args, allow_files=True, **kwargs):
         super().__init__(*args, **kwargs)
         from web.models import AIConfiguration
+        profiles = AIConfiguration.objects.filter(kind=AIConfiguration.Kind.LLM)
         self.fields["ai_configuration"].choices = [("", str(_("Default configuration")))] + [
-            (str(item.pk), str(item)) for item in AIConfiguration.objects.all()
+            (str(item.pk), str(item)) for item in profiles
         ]
         if not allow_files:
             del self.fields["file"]
@@ -111,7 +112,8 @@ class AssistantMixin(LoginRequiredMixin):
             "allow_files": self.allow_files(conversation),
             "provider": selected.provider,
             "model": selected.model,
-            "ai_configurations": AIConfiguration.objects.all(),
+            "ai_configurations": AIConfiguration.objects.filter(kind=AIConfiguration.Kind.LLM),
+            "chatgpt_shared_usage": selected.provider == "chatgpt",
         }
 
 

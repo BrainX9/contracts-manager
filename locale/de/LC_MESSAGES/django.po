@@ -5356,3 +5356,15 @@ msgid ""
 msgstr ""
 "Der vollständige Name lautet jetzt Private Insurance, Subscription & "
 "Contract Management."
+
+#: web/whats_new.py
+msgid "Shared ChatGPT sign-in and clearer AI profiles"
+msgstr "Gemeinsame ChatGPT-Anmeldung und übersichtlichere KI-Profile"
+
+#: web/whats_new.py
+msgid "Administrators can connect one shared ChatGPT account. Requests made with it count toward that account's usage limits."
+msgstr "Administratoren können ein gemeinsames ChatGPT-Konto verbinden. Anfragen darüber zählen zu dessen Nutzungslimits."
+
+#: web/whats_new.py
+msgid "AI profiles now have separate defaults for language models and document AI. Administrators can add, edit and choose those defaults in one list."
+msgstr "KI-Profile haben jetzt getrennte Standards für Sprachmodelle und Dokument-KI. Administratoren können die Profile in einer Liste hinzufügen, bearbeiten und als Standard festlegen."
