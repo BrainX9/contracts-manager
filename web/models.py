@@ -1,6 +1,9 @@
+import uuid
+
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 
@@ -66,6 +69,7 @@ class SiteSettings(models.Model):
         ("anthropic", "Anthropic (Claude)"),
         ("ollama", _("Ollama (local models)")),
         ("mistral", "Mistral AI"),
+        ("chatgpt", _("ChatGPT plan (Sign in with ChatGPT)")),
     ]
 
     # Dokument-KI (Version 0.6.0): Anbieter mit OpenAI-Schnittstelle
@@ -112,6 +116,7 @@ class SiteSettings(models.Model):
     ai_base_url = models.CharField(_("address of the API (base URL)"), max_length=500, blank=True)
     ai_api_key = models.CharField(_("API key"), max_length=500, blank=True)
     ai_system_prompt = models.TextField(_("system prompt"), blank=True)
+    chatgpt_ext_agent_host_id = models.CharField(max_length=36, default=uuid.uuid4, editable=False)
 
 
     # Version 0.6.0: Dokument-KI, die Scans und Fotos liest (assistant.vision).
@@ -205,18 +210,77 @@ class SiteSettings(models.Model):
 
 
 class AIConfiguration(models.Model):
-    """Zusätzliche Anbieterprofile für den KI-Chat (Version 0.15.0)."""
+    """Instanzweite KI-Profile; Typ und Standardauswahl sind unabhängig von der Verbindung."""
+    class Kind(models.TextChoices):
+        LLM = "llm", _("Language model")
+        DOCUMENT = "document", _("Scans and photos (document AI)")
+        EMBEDDING = "embedding", _("Embedding (reserved for later use)")
+
     name = models.CharField(_("name"), max_length=80, unique=True)
+    kind = models.CharField(_("configuration type"), max_length=20, choices=Kind.choices, default=Kind.LLM)
     provider = models.CharField(_("provider"), max_length=20, choices=SiteSettings.AI_PROVIDER_CHOICES)
     model = models.CharField(_("model"), max_length=200)
+    reader_kind = models.CharField(_("document AI type"), max_length=20,
+                                   choices=SiteSettings.READER_KIND_CHOICES, default="vision")
     base_url = models.CharField(_("address of the API (base URL)"), max_length=500, blank=True)
     api_key = models.CharField(_("API key"), max_length=500, blank=True)
+    is_default = models.BooleanField(_("default configuration"), default=False)
     SECRET_FIELDS = ("api_key",)
 
     class Meta:
         ordering = ["name", "pk"]
         verbose_name = _("AI configuration")
         verbose_name_plural = _("AI configurations")
+        constraints = [models.UniqueConstraint(fields=["kind"], condition=Q(is_default=True),
+                                                name="unique_default_ai_configuration_per_kind")]
 
     def __str__(self):
         return f"{self.name} ({self.provider}: {self.model})"
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        if self.provider == "chatgpt" and self.kind != self.Kind.LLM:
+            raise ValidationError({"provider": _("Sign in with ChatGPT is available for language models only.")})
+
+
+class ChatGPTConnection(models.Model):
+    """ChatGPT-OAuth-Verbindung. NULL owner bezeichnet die gemeinsame Admin-Verbindung."""
+    SECRET_FIELDS = ("access_token_encrypted", "refresh_token_encrypted")
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE,
+                              related_name="chatgpt_connections", verbose_name=_("user"))
+    scope_key = models.CharField(max_length=100, unique=True, default="instance")
+    client_id = models.CharField(_("OAuth client ID"), max_length=255)
+    account_subject = models.CharField(_("verified account ID"), max_length=255)
+    account_email = models.EmailField(_("verified account email"), blank=True)
+    access_token_encrypted = models.TextField(blank=True)
+    refresh_token_encrypted = models.TextField(blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    models_available = models.JSONField(default=list, blank=True)
+    reauth_required = models.BooleanField(default=False)
+    last_error = models.CharField(max_length=80, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("ChatGPT account connection")
+        verbose_name_plural = _("ChatGPT account connections")
+
+    @property
+    def has_tokens(self):
+        return bool(self.access_token_encrypted and self.refresh_token_encrypted and not self.reauth_required)
+
+
+class ChatGPTAuthFlow(models.Model):
+    """Kurzlebiger, nur einmal verwendbarer OAuth-Flow, gebunden an den Admin."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="chatgpt_auth_flows")
+    verifier = models.CharField(max_length=128)
+    state = models.CharField(max_length=128)
+    nonce = models.CharField(max_length=128)
+    saved_client_id = models.CharField(max_length=255, blank=True)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("ChatGPT sign-in flow")
+        verbose_name_plural = _("ChatGPT sign-in flows")

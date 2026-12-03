@@ -174,32 +174,26 @@ class SiteSettingsForm(BootstrapFormMixin, forms.ModelForm):
 
 
 class AISettingsForm(BootstrapFormMixin, forms.ModelForm):
-    """
-    KI-Assistent unter Verwaltung › KI-Einstellungen (Version 0.3.0, nur
-    Superuser). Seit 0.9.0 nur noch hier, nicht mehr in der .env
-    (assistant.config). Der API-Schlüssel wird gespeichert, aber nie wieder
-    angezeigt: leer lassen = unverändert.
-    """
+    """Globale Assistentenoptionen; Anbieterdaten liegen in AIConfiguration-Profilen."""
     MAX_PROMPT_LENGTH = 20_000
-
-    api_key = forms.CharField(
-        label=_("API key"), required=False, max_length=500,
-        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
-    )
-    clear_api_key = forms.BooleanField(label=_("Remove the stored API key"), required=False)
-    # Dokument-KI (Version 0.6.0): eigener Schlüssel, ebenfalls nie angezeigt
-    reader_key = forms.CharField(
-        label=_("API key"), required=False, max_length=500,
-        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
-    )
-    clear_reader_key = forms.BooleanField(label=_("Remove the stored API key"), required=False)
+    # Legacy-POST-Felder halten Integrationen und alte gespeicherte Formulare
+    # während des Umstiegs verwendbar. Die neue Oberfläche zeigt diese Felder
+    # nicht mehr; Bestandswerte wurden per Migration in Profile kopiert.
+    ai_provider = forms.ChoiceField(required=False, choices=SiteSettings.AI_PROVIDER_CHOICES)
+    ai_model = forms.CharField(required=False, max_length=200)
+    ai_base_url = forms.CharField(required=False, max_length=500)
+    api_key = forms.CharField(required=False, max_length=500, widget=forms.PasswordInput)
+    clear_api_key = forms.BooleanField(required=False)
+    reader_provider = forms.ChoiceField(required=False, choices=[("", _("Same as the main model")), *SiteSettings.READER_PROVIDER_CHOICES])
+    reader_model = forms.CharField(required=False, max_length=200)
+    reader_base_url = forms.CharField(required=False, max_length=500)
+    reader_kind = forms.ChoiceField(required=False, choices=SiteSettings.READER_KIND_CHOICES)
+    reader_key = forms.CharField(required=False, max_length=500, widget=forms.PasswordInput)
+    clear_reader_key = forms.BooleanField(required=False)
 
     class Meta:
         model = SiteSettings
-        fields = [
-            "ai_enabled", "ai_provider", "ai_model", "ai_base_url", "ai_system_prompt",
-            "reader_provider", "reader_model", "reader_base_url", "reader_kind",
-        ]
+        fields = ["ai_enabled", "ai_system_prompt"]
         widgets = {"ai_system_prompt": forms.Textarea(attrs={"rows": 20, "spellcheck": "false"})}
 
     def __init__(self, *args, **kwargs):
@@ -209,45 +203,14 @@ class AISettingsForm(BootstrapFormMixin, forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.env = env = ai_config.defaults()
         self.default_prompt = DEFAULT_PROMPT
-        # Version 0.9.0: keine Auswahl "wie in der .env" mehr; leer = Standard
         self.fields["ai_enabled"].choices = list(SiteSettings.AI_ENABLED_CHOICES)
-        self.fields["ai_provider"].choices = list(SiteSettings.AI_PROVIDER_CHOICES)
         if not self.instance.ai_enabled:
             self.initial["ai_enabled"] = SiteSettings.AI_OFF
-        if not self.instance.ai_provider:
-            self.initial["ai_provider"] = env.provider
-        self.fields["ai_model"].widget.attrs["placeholder"] = "claude-sonnet-5-5"
-        self.fields["ai_base_url"].widget.attrs["placeholder"] = _("Default address of the provider")
-        self.fields["ai_base_url"].help_text = _(
-            "Only for OpenAI-compatible providers, Ollama or a proxy, e.g. https://example.com/v1 or "
-            "http://192.168.1.20:11434/v1 for Ollama on another computer. Empty: for Mistral AI "
-            "https://api.mistral.ai/v1, for Ollama the Docker host (host.docker.internal), otherwise "
-            "the default address of the provider."
-        )
-        # Dokument-KI: leere Felder gelten wie beim Hauptmodell
-        self.fields["reader_kind"].required = False
-        self.fields["reader_provider"].choices = [("", _("Same as the main model")), *SiteSettings.READER_PROVIDER_CHOICES]
-        self.fields["reader_model"].help_text = _(
-            "Empty: no document AI, scans and photos are read with the local text recognition. "
-            "Example Mistral: mistral-ocr-latest (type Mistral OCR). Example IONOS: lightonai/LightOnOCR-2-1B "
-            "(OCR model)."
-        )
-        self.fields["reader_base_url"].help_text = _(
-            "Empty: the address of the main model (Ollama: the Docker host)."
-        )
-        if self.instance.reader_api_key:
-            self.fields["reader_key"].help_text = _("A key is stored. Leave empty to keep it.")
-        else:
-            del self.fields["clear_reader_key"]
-            self.fields["reader_key"].help_text = _("Empty: the key of the main model (same provider).")
-        if self.instance.ai_api_key:
-            self.fields["api_key"].help_text = _("A key is stored. Leave empty to keep it.")
-        else:
-            del self.fields["clear_api_key"]
-            self.fields["api_key"].help_text = _("No key is set yet.")
-        # Das Fenster zeigt immer einen Text: den eigenen oder den Standard
         if not self.instance.ai_system_prompt:
             self.initial["ai_system_prompt"] = DEFAULT_PROMPT
+        for field in ("ai_provider", "ai_model", "ai_base_url", "reader_provider", "reader_model",
+                      "reader_base_url", "reader_kind"):
+            self.initial.setdefault(field, getattr(self.instance, field, ""))
 
     def clean_ai_base_url(self):
         value = self.cleaned_data["ai_base_url"].strip()
@@ -255,23 +218,19 @@ class AISettingsForm(BootstrapFormMixin, forms.ModelForm):
             URLValidator(schemes=["http", "https"])(value)
         return value
 
-    def clean_reader_kind(self):
-        return self.cleaned_data.get("reader_kind") or "vision"
-
-    def clean(self):
-        cleaned = super().clean()
-        # Mistral OCR ist ein Dienst von Mistral: nur mit dem Anbieter Mistral
-        if cleaned.get("reader_kind") == "mistral_ocr" and cleaned.get("reader_model"):
-            provider = cleaned.get("reader_provider") or cleaned.get("ai_provider") or self.env.provider
-            if provider != "mistral":
-                self.add_error("reader_kind", _("Mistral OCR only works with the provider Mistral AI."))
-        return cleaned
-
     def clean_reader_base_url(self):
         value = self.cleaned_data["reader_base_url"].strip()
         if value:
             URLValidator(schemes=["http", "https"])(value)
         return value
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("reader_kind") == "mistral_ocr" and cleaned.get("reader_model"):
+            provider = cleaned.get("reader_provider") or cleaned.get("ai_provider")
+            if provider != "mistral":
+                self.add_error("reader_kind", _("Mistral OCR only works with the provider Mistral AI."))
+        return cleaned
 
     def clean_ai_system_prompt(self):
         value = self.cleaned_data["ai_system_prompt"].replace("\r\n", "\n").strip()
@@ -281,56 +240,59 @@ class AISettingsForm(BootstrapFormMixin, forms.ModelForm):
         # Verbesserungen des Standards ankommen
         return "" if value == self.default_prompt else value
 
-    def chosen_api_key(self):
-        """Schlüssel nach dem Speichern: neu eingegeben, entfernt oder wie bisher."""
-        if self.cleaned_data.get("api_key"):
-            return self.cleaned_data["api_key"]
-        if self.cleaned_data.get("clear_api_key"):
-            return ""
-        return self.instance.ai_api_key
-
-    def chosen_reader_key(self):
-        """Schlüssel der Dokument-KI nach dem Speichern: neu, entfernt oder wie bisher."""
-        if self.cleaned_data.get("reader_key"):
-            return self.cleaned_data["reader_key"]
-        if self.cleaned_data.get("clear_reader_key"):
-            return ""
-        return self.instance.reader_api_key
-
     def candidate(self):
-        """Konfiguration aus den eingegebenen Werten (für den Test, ungespeichert)."""
+        from assistant import config as ai_config
+        from dataclasses import replace
         from types import SimpleNamespace
 
-        from assistant import config as ai_config
-
         data = self.cleaned_data
-        return ai_config.merge(SimpleNamespace(
-            ai_enabled=data["ai_enabled"], ai_provider=data["ai_provider"], ai_model=data["ai_model"],
-            ai_base_url=data["ai_base_url"], ai_api_key=self.chosen_api_key(),
-            ai_system_prompt=data["ai_system_prompt"],
-            reader_provider=data["reader_provider"], reader_model=data["reader_model"],
-            reader_base_url=data["reader_base_url"], reader_api_key=self.chosen_reader_key(),
-            reader_kind=data["reader_kind"],
-        ), self.env)
-
-    def save(self, commit=True):
-        self.instance.ai_api_key = self.chosen_api_key()
-        self.instance.reader_api_key = self.chosen_reader_key()
-        return super().save(commit)
+        if any(self.add_prefix(name) in self.data for name in ("ai_provider", "ai_model", "reader_model")):
+            settings = self.instance
+            def secret(field, clear_field, old_value):
+                return data.get(field) or ("" if data.get(clear_field) else old_value)
+            return ai_config.merge(SimpleNamespace(
+                ai_enabled=data["ai_enabled"], ai_provider=data["ai_provider"], ai_model=data["ai_model"],
+                ai_base_url=data["ai_base_url"], ai_api_key=secret("api_key", "clear_api_key", settings.ai_api_key),
+                ai_system_prompt=data["ai_system_prompt"], reader_provider=data["reader_provider"],
+                reader_model=data["reader_model"], reader_base_url=data["reader_base_url"],
+                reader_api_key=secret("reader_key", "clear_reader_key", settings.reader_api_key),
+                reader_kind=data["reader_kind"] or "vision",
+            ), self.env)
+        current = ai_config.current()
+        return replace(
+            current, enabled=data["ai_enabled"] == SiteSettings.AI_ON,
+            prompt=data["ai_system_prompt"],
+        )
 
 
 class AIConfigurationForm(BootstrapFormMixin, forms.ModelForm):
     api_key = forms.CharField(label=_("API key"), required=False, max_length=500,
                               widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}))
     clear_api_key = forms.BooleanField(label=_("Remove the stored API key"), required=False)
+    profile_id = forms.IntegerField(required=False, widget=forms.HiddenInput)
 
     class Meta:
         from .models import AIConfiguration
         model = AIConfiguration
-        fields = ["name", "provider", "model", "base_url"]
+        fields = ["name", "kind", "provider", "model", "reader_kind", "base_url", "is_default"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        from assistant.chatgpt_auth import ChatGPTConnection
+        from .models import AIConfiguration, SiteSettings
+
+        data_provider = self.data.get(self.add_prefix("provider")) if self.is_bound else ""
+        provider = data_provider or (self.instance.provider if self.instance.pk else self.initial.get("provider", "openai"))
+        kind = (self.data.get(self.add_prefix("kind")) if self.is_bound else "") or (
+            self.instance.kind if self.instance.pk else self.initial.get("kind", AIConfiguration.Kind.LLM)
+        )
+        connection = ChatGPTConnection.objects.filter(owner__isnull=True).first()
+        self.chatgpt_models = connection.models_available if connection and connection.has_tokens else []
+        if provider == "chatgpt":
+            self.fields["model"] = forms.ChoiceField(
+                label=_("model"), choices=[(model["id"], model["label"]) for model in self.chatgpt_models],
+                required=True,
+            )
         if self.instance.pk and self.instance.api_key:
             self.fields["api_key"].help_text = _("A key is stored. Leave empty to keep it.")
         else:
@@ -341,6 +303,27 @@ class AIConfigurationForm(BootstrapFormMixin, forms.ModelForm):
         if value:
             URLValidator(schemes=["http", "https"])(value)
         return value
+
+    def clean(self):
+        cleaned = super().clean()
+        kind, provider = cleaned.get("kind"), cleaned.get("provider")
+        if kind == self.instance.Kind.DOCUMENT and provider not in {"openai", "ollama", "mistral"}:
+            self.add_error("provider", _("Choose OpenAI, Ollama or Mistral AI for document AI."))
+        if kind == self.instance.Kind.EMBEDDING and provider == "chatgpt":
+            self.add_error("provider", _("ChatGPT plan connections cannot be used for embeddings."))
+        if cleaned.get("provider") == "chatgpt":
+            if cleaned.get("kind") != "llm":
+                self.add_error("provider", _("Sign in with ChatGPT is available for language models only."))
+            if not self.chatgpt_models:
+                self.add_error("provider", _("Connect a ChatGPT account before adding this profile."))
+            if cleaned.get("base_url"):
+                self.add_error("base_url", _("ChatGPT uses its fixed Responses API address."))
+            if cleaned.get("api_key"):
+                self.add_error("api_key", _("ChatGPT uses the connected account instead of an API key."))
+        if cleaned.get("kind") == "document" and cleaned.get("reader_kind") == "mistral_ocr" and \
+                cleaned.get("provider") != "mistral":
+            self.add_error("reader_kind", _("Mistral OCR only works with the provider Mistral AI."))
+        return cleaned
 
     def save(self, commit=True):
         if self.cleaned_data.get("api_key"):

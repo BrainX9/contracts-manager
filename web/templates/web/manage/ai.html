@@ -4,120 +4,155 @@
 {% block content %}
 <div class="mb-4">
   <h1 class="h3 mb-1">{% translate "AI settings" %}</h1>
-  <p class="text-body-secondary mb-0" style="max-width: 48rem">{% translate "Connection and system prompt of the AI assistant. Changes apply immediately, without a restart." %}</p>
+  <p class="text-body-secondary mb-0" style="max-width: 56rem">{% translate "Manage language models and document AI in one list. Choose a default for each type; embedding profiles are reserved for later use." %}</p>
 </div>
 
-<form method="post" action="{% url 'manage_ai' %}" id="ai-form" novalidate style="max-width: 56rem">
-  {% csrf_token %}
-  {% if form.non_field_errors %}
-  <div class="alert alert-danger" role="alert">{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
-  {% endif %}
+{% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>{% endfor %}{% endif %}
 
-  <div class="card mb-3"><div class="card-body">
-    <h2 class="h5 card-title mb-3"><i class="bi bi-plug me-2 text-body-secondary" aria-hidden="true"></i>{% translate "Connection" %}</h2>
-    <dl class="row small mb-3">
-      <dt class="col-sm-4">{% translate "Currently in use" %}</dt>
-      <dd class="col-sm-8 mb-0">{% if current.enabled %}<span class="badge text-bg-success">{% translate "On" %}</span>{% else %}<span class="badge text-bg-secondary">{% translate "Off" %}</span>{% endif %}
-        {{ current.provider }}{% if current.model %} · {{ current.model }}{% endif %}{% if current.base_url %} · <span class="text-break">{{ current.base_url }}</span>{% endif %}
-        · {% if current.api_key %}{% translate "API key set" %}{% else %}{% translate "no API key" %}{% endif %}</dd>
-    </dl>
-    <div class="row">
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.ai_enabled %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.ai_provider %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.ai_model %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.ai_base_url %}</div>
-      <div class="col-md-6">
-        {% include "web/includes/field.html" with field=form.api_key %}
-        {% if form.clear_api_key %}
-        <div class="form-check mt-n2 mb-3">{{ form.clear_api_key }}<label class="form-check-label" for="{{ form.clear_api_key.id_for_label }}">{{ form.clear_api_key.label }}</label></div>
-        {% endif %}
-      </div>
+<section class="card mb-3" style="max-width: 64rem" aria-labelledby="chatgpt-heading">
+  <div class="card-body">
+    <h2 class="h5" id="chatgpt-heading"><i class="bi bi-person-check me-2 text-body-secondary" aria-hidden="true"></i>{% translate "Sign in with ChatGPT" %}</h2>
+    <div class="alert alert-warning small" role="note">{% blocktranslate %}All AI requests from Priscoma users run through the connected ChatGPT account and count toward its usage limits. Users cannot connect their own ChatGPT accounts.{% endblocktranslate %}</div>
+    {% if chatgpt_connection %}
+      <p class="mb-2">{% translate "Connected ChatGPT account" %}: <strong>{{ chatgpt_connection.account_email|default:chatgpt_connection.account_subject }}</strong></p>
+      {% if chatgpt_connection.reauth_required or not chatgpt_connection.has_tokens %}
+      <div class="alert alert-warning small" role="status">{% translate "Administrator sign-in is required again before this connection can be used." %}</div>
+      {% else %}<p class="small text-body-secondary">{% translate "The access token is refreshed automatically before it expires." %}</p>{% endif %}
+      {% if chatgpt_models %}<p class="small mb-2">{% translate "Models available to configure" %}: {{ chatgpt_models|length }}</p>{% endif %}
+      <form method="post" action="{% url 'manage_ai' %}" class="d-flex flex-wrap gap-2">
+        {% csrf_token %}<button class="btn btn-outline-primary" type="submit" name="action" value="start_chatgpt_auth">{% translate "Sign in again" %}</button>
+        <button class="btn btn-outline-danger" type="submit" name="action" value="disconnect_chatgpt">{% translate "Sign out and delete tokens" %}</button>
+      </form>
+    {% else %}
+      <p class="text-body-secondary">{% translate "No ChatGPT account is connected." %}</p>
+      {% if not chatgpt_authorize_url %}<form method="post" action="{% url 'manage_ai' %}">{% csrf_token %}<button class="btn btn-primary" type="submit" name="action" value="start_chatgpt_auth">{% translate "Connect shared ChatGPT account" %}</button></form>{% endif %}
+    {% endif %}
+    {% if chatgpt_authorize_url %}
+    <div class="border rounded p-3 mt-3">
+      <ol class="mb-3">
+        <li>{% translate "Open the ChatGPT sign-in in a separate tab and complete the sign-in." %} <a class="btn btn-sm btn-outline-primary ms-1" href="{{ chatgpt_authorize_url }}" target="_blank" rel="noopener noreferrer">{% translate "Open ChatGPT sign-in" %}</a></li>
+        <li class="mt-2">{% blocktranslate %}Copy the full address shown after sign-in. It starts with <code>http://127.0.0.1:1455/auth/callback</code>, even if Priscoma runs on another computer.{% endblocktranslate %}</li>
+      </ol>
+      <form method="post" action="{% url 'manage_ai' %}" style="max-width: 56rem">
+        {% csrf_token %}<input type="hidden" name="action" value="finish_chatgpt_auth"><input type="hidden" name="flow_id" value="{{ chatgpt_flow_id }}">
+        <label class="form-label" for="chatgpt-callback-url">{% translate "Paste the complete callback address" %}</label>
+        <input class="form-control font-monospace mb-2" type="url" name="callback_url" id="chatgpt-callback-url" required autocomplete="off" placeholder="http://127.0.0.1:1455/auth/callback?code=…&state=…">
+        <button class="btn btn-primary" type="submit">{% translate "Verify and connect account" %}</button>
+      </form>
     </div>
-    <p class="small text-body-secondary mb-0">{% translate "The API key is stored in the database, is never shown again and is not part of a backup." %}</p>
-  </div></div>
-
-  <div class="card mb-3"><div class="card-body">
-    <h2 class="h5 card-title mb-1"><i class="bi bi-file-earmark-image me-2 text-body-secondary" aria-hidden="true"></i>{% translate "Scans and photos (document AI)" %}</h2>
-    <p class="small text-body-secondary">{% translate "Optional. Files without text (scans, photos) are read with the local text recognition (Tesseract). A model that can see images reads them better: the pages are sent to it as images and come back as text. This can be another model than the one above, for example an OCR or vision model at IONOS with the same key, or a vision model in Ollama." %}</p>
-    <dl class="row small mb-3">
-      <dt class="col-sm-4">{% translate "Currently in use" %}</dt>
-      <dd class="col-sm-8 mb-0">{% if current.reader %}<span class="badge text-bg-success">{% translate "On" %}</span>
-        {{ current.reader.provider }} · {{ current.reader.model }}{% if current.reader.base_url %} · <span class="text-break">{{ current.reader.base_url }}</span>{% endif %}
-        · {% if current.reader.api_key %}{% translate "API key set" %}{% else %}{% translate "no API key" %}{% endif %}
-        {% else %}<span class="badge text-bg-secondary">{% translate "Off" %}</span> {% translate "local text recognition only" %}{% endif %}</dd>
-    </dl>
-    <div class="row">
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.reader_model %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.reader_kind %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.reader_provider %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=form.reader_base_url %}</div>
-      <div class="col-md-6">
-        {% include "web/includes/field.html" with field=form.reader_key %}
-        {% if form.clear_reader_key %}
-        <div class="form-check mt-n2 mb-3">{{ form.clear_reader_key }}<label class="form-check-label" for="{{ form.clear_reader_key.id_for_label }}">{{ form.clear_reader_key.label }}</label></div>
-        {% endif %}
-      </div>
-    </div>
-    <p class="small text-body-secondary mb-0">{% translate "Only the pages of such files are sent to this model (at most 8 per file). Choose a provider you trust with your documents. The key is stored like the one above." %}</p>
-  </div></div>
-
-  <div class="card mb-3"><div class="card-body">
-    <h2 class="h5 card-title mb-1"><i class="bi bi-chat-square-text me-2 text-body-secondary" aria-hidden="true"></i>{% translate "System prompt" %}
-      {% if custom_prompt %}<span class="badge text-bg-primary ms-1">{% translate "Customised" %}</span>{% else %}<span class="badge text-bg-light border ms-1">{% translate "Default" %}</span>{% endif %}</h2>
-    <p class="small text-body-secondary">{% translate "Tells the assistant who it is and how it should answer. A changed prompt applies to new conversations; existing conversations keep theirs." %}</p>
-    {{ form.ai_system_prompt }}
-    {% for error in form.ai_system_prompt.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
-    <details class="mt-3">
-      <summary class="small">{% translate "Fixed rules that are always added (not editable)" %}</summary>
-      <p class="small text-body-secondary mt-2 mb-1">{% translate "They set the language of the answer (the language of the user) and make sure the assistant never deletes anything and changes data only as a proposal that the user approves." %}</p>
-      <pre class="small border rounded p-2 mb-0" style="white-space: pre-wrap">{{ fixed_rules }}</pre>
-    </details>
-  </div></div>
-
-  <div class="d-flex flex-wrap gap-2 mb-3">
-    <button type="submit" name="action" value="save" class="btn btn-primary">{% translate "Save" %}</button>
-    <button type="submit" name="action" value="test" class="btn btn-outline-primary"
-            hx-post="{% url 'manage_ai' %}" hx-target="#ai-test" hx-swap="innerHTML" hx-disabled-elt="this"
-            hx-vals='{"action": "test", "step": "connection"}' hx-indicator="#ai-test-running">
-      <i class="bi bi-play-circle me-1" aria-hidden="true"></i>{% translate "Test" %}</button>
-    {% if custom_prompt %}
-    <button type="submit" name="action" value="reset_prompt" class="btn btn-outline-secondary" formnovalidate>{% translate "Reset system prompt to default" %}</button>
     {% endif %}
   </div>
-</form>
+</section>
 
-<section class="card mb-3" style="max-width: 56rem" aria-labelledby="ai-profiles-heading">
+<section class="card mb-3" style="max-width: 64rem" aria-labelledby="configuration-list-heading">
   <div class="card-body">
-    <h2 class="h5" id="ai-profiles-heading">{% translate "Additional AI configurations" %}</h2>
-    <p class="small text-body-secondary">{% translate "Saved profiles can be selected in the assistant chat. The existing connection above remains available as the default." %}</p>
-    {% for profile in ai_configurations %}
-    <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2">
-      <span>{{ profile.name }} · {{ profile.provider }} · {{ profile.model }}{% if profile.api_key %} · {% translate "API key set" %}{% endif %}</span>
-      <form method="post" action="{% url 'manage_ai' %}">{% csrf_token %}<input type="hidden" name="action" value="delete_profile"><input type="hidden" name="profile_id" value="{{ profile.pk }}"><button class="btn btn-sm btn-outline-danger" type="submit">{% translate "Remove" %}</button></form>
-    </div>
-    {% empty %}<p class="small text-body-secondary">{% translate "No additional configurations yet." %}</p>{% endfor %}
-    <form method="post" action="{% url 'manage_ai' %}" class="row g-2 mt-2">
-      {% csrf_token %}<input type="hidden" name="action" value="save_profile">
-      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.name %}</div>
-      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.provider %}</div>
-      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.model %}</div>
-      <div class="col-md-3">{% include "web/includes/field.html" with field=profile_form.base_url %}</div>
-      <div class="col-md-6">{% include "web/includes/field.html" with field=profile_form.api_key %}</div>
-      <div class="col-12"><button class="btn btn-outline-primary" type="submit">{% translate "Add configuration" %}</button></div>
+    <h2 class="h5" id="configuration-list-heading">{% translate "AI configurations" %}</h2>
+    <p class="small text-body-secondary">{% translate "Every profile has one type. Set one default per type below; the language-model default is used for new conversations, and the document AI default reads scans and photos." %}</p>
+    {% if ai_configurations %}
+    <div class="table-responsive"><table class="table table-sm align-middle">
+      <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Type" %}</th><th>{% translate "Provider and model" %}</th><th>{% translate "Default" %}</th><th><span class="visually-hidden">{% translate "Actions" %}</span></th></tr></thead>
+      <tbody>{% for profile in ai_configurations %}
+        <tr><td>{{ profile.name }}</td><td>{{ profile.get_kind_display }}</td>
+          <td>{{ profile.provider }} · {{ profile.model }}{% if profile.api_key %} · {% translate "A key is stored. Leave empty to keep it." %}{% endif %}</td>
+          <td>{% if profile.is_default %}<span class="badge text-bg-success">{% translate "Default" %}</span>{% else %}—{% endif %}</td>
+          <td class="text-end text-nowrap">
+            {% if not profile.is_default %}<form class="d-inline" method="post" action="{% url 'manage_ai' %}">{% csrf_token %}<input type="hidden" name="action" value="set_default_profile"><input type="hidden" name="profile_id" value="{{ profile.pk }}"><button class="btn btn-sm btn-outline-primary" type="submit">{% translate "Set as default" %}</button></form>{% endif %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'manage_ai' %}?edit_profile={{ profile.pk }}">{% translate "Edit" %}</a>
+            <form class="d-inline" method="post" action="{% url 'manage_ai' %}" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{% translate 'Remove this AI configuration?' %}">{% csrf_token %}<input type="hidden" name="action" value="delete_profile"><input type="hidden" name="profile_id" value="{{ profile.pk }}"><button class="btn btn-sm btn-outline-danger" type="submit">{% translate "Remove" %}</button></form>
+          </td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="small text-body-secondary">{% translate "No AI configurations have been added." %}</p>{% endif %}
+  </div>
+</section>
+
+<section class="card mb-3" style="max-width: 64rem" aria-labelledby="profile-form-heading">
+  <div class="card-body">
+    <h2 class="h5" id="profile-form-heading">{% if profile_form.instance.pk %}{% translate "Edit AI configuration" %}{% else %}{% translate "Add AI configuration" %}{% endif %}</h2>
+    {% if profile_form.non_field_errors %}<div class="alert alert-danger">{{ profile_form.non_field_errors }}</div>{% endif %}
+    <form method="post" action="{% url 'manage_ai' %}" id="ai-profile-form" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="save_profile"><input type="hidden" name="profile_id" value="{{ profile_form.instance.pk|default:'' }}">
+      <div class="row">
+        <div class="col-md-6">{% include "web/includes/field.html" with field=profile_form.name %}</div>
+        <div class="col-md-6">{% include "web/includes/field.html" with field=profile_form.kind %}</div>
+        <div class="col-md-6">{% include "web/includes/field.html" with field=profile_form.provider %}</div>
+        <div class="col-md-6" data-model-field>{% include "web/includes/field.html" with field=profile_form.model %}</div>
+        <div class="col-md-6" data-base-url-field>{% include "web/includes/field.html" with field=profile_form.base_url %}</div>
+        <div class="col-md-6" data-api-key-field>{% include "web/includes/field.html" with field=profile_form.api_key %}{% if profile_form.clear_api_key %}<div class="form-check mt-n2 mb-3">{{ profile_form.clear_api_key }}<label class="form-check-label" for="{{ profile_form.clear_api_key.id_for_label }}">{{ profile_form.clear_api_key.label }}</label></div>{% endif %}</div>
+        <div class="col-md-6" data-reader-kind-field>{% include "web/includes/field.html" with field=profile_form.reader_kind %}</div>
+        <div class="col-12"><div class="form-check mb-3">{{ profile_form.is_default }}<label class="form-check-label" for="{{ profile_form.is_default.id_for_label }}">{{ profile_form.is_default.label }}</label></div></div>
+      </div>
+      <p class="small text-body-secondary">{% translate "API keys are never displayed or included in backups. Leave an existing key blank to keep it." %}</p>
+      {% if profile_form.instance.pk %}<a class="btn btn-outline-secondary" href="{% url 'manage_ai' %}">{% translate "Cancel" %}</a>{% endif %}
+      <button class="btn btn-primary" type="submit">{% translate "Save configuration" %}</button>
     </form>
   </div>
 </section>
 
-<div class="card mb-3" style="max-width: 56rem"><div class="card-body">
-  <h2 class="h5 card-title mb-1"><i class="bi bi-clipboard-check me-2 text-body-secondary" aria-hidden="true"></i>{% translate "Test" %}</h2>
-  <p class="small text-body-secondary">{% translate "“Test” checks the values entered above without saving them: connection and answer, tool call, local text recognition, the document AI and the file upload to the model. It sends a few short requests to the provider." %}</p>
-  <div id="ai-test-running" class="htmx-indicator small text-body-secondary"><span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{% translate "Test is running …" %}</div>
-  <div id="ai-test">{% if results %}{% include "web/manage/_ai_test.html" with done=True %}{% endif %}</div>
-</div></div>
+<section class="card mb-3" style="max-width: 64rem" aria-labelledby="assistant-options-heading">
+  <div class="card-body">
+    <h2 class="h5" id="assistant-options-heading">{% translate "Assistant options" %}</h2>
+    <form method="post" action="{% url 'manage_ai' %}" id="ai-options-form" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="save">
+      {% include "web/includes/field.html" with field=form.ai_enabled %}
+      <h3 class="h6">{% translate "System prompt" %}</h3>
+      <p class="small text-body-secondary">{% translate "A changed prompt applies to new conversations; existing conversations keep theirs." %}</p>
+      {{ form.ai_system_prompt }}{% for error in form.ai_system_prompt.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+      <details class="mt-3 mb-3"><summary class="small">{% translate "Fixed rules that are always added (not editable)" %}</summary><pre class="small border rounded p-2 mb-0" style="white-space: pre-wrap">{{ fixed_rules }}</pre></details>
+      <button type="submit" class="btn btn-primary">{% translate "Save assistant options" %}</button>
+      {% if custom_prompt %}<button type="submit" form="reset-prompt-form" class="btn btn-outline-secondary">{% translate "Reset system prompt to default" %}</button>{% endif %}
+    </form>
+    {% if custom_prompt %}<form id="reset-prompt-form" method="post" action="{% url 'manage_ai' %}" class="d-none">{% csrf_token %}<input type="hidden" name="action" value="reset_prompt"></form>{% endif %}
+  </div>
+</section>
 
-<div class="card" style="max-width: 56rem"><div class="card-body">
-  <h2 class="h5 card-title mb-1"><i class="bi bi-people me-2 text-body-secondary" aria-hidden="true"></i>{% translate "Who may use the assistant" %}</h2>
-  <p class="small text-body-secondary mb-2">{% translate "Only members of the group “KI” and superusers can use the assistant." %}</p>
+<section class="card mb-3" style="max-width: 64rem"><div class="card-body">
+  <h2 class="h5">{% translate "Test the default AI configuration" %}</h2>
+  <p class="small text-body-secondary">{% translate "Checks connection, responses, tools, local text recognition, the default document AI and file uploads without saving test values." %}</p>
+  {% if results %}{% include "web/manage/_ai_test.html" with done=True %}{% endif %}
+  <form method="post" action="{% url 'manage_ai' %}" id="ai-test-form">{% csrf_token %}<input type="hidden" name="action" value="test"><input type="hidden" name="ai_enabled" value="{{ form.initial.ai_enabled }}"><input type="hidden" name="ai_system_prompt" value="{{ form.initial.ai_system_prompt }}"><button type="submit" class="btn btn-outline-primary"><i class="bi bi-play-circle me-1" aria-hidden="true"></i>{% translate "Test" %}</button></form>
+</div></section>
+
+<section class="card" style="max-width: 64rem"><div class="card-body">
+  <h2 class="h5">{% translate "Who may use the assistant" %}</h2>
+  <p class="small text-body-secondary mb-2">{% translate "Only members of the group “KI” and superusers can use the assistant. All users share the configured profiles." %}</p>
   <p class="mb-0">{% blocktranslate count counter=ai_users %}{{ counter }} active member{% plural %}{{ counter }} active members{% endblocktranslate %}{% if ai_group %} · <a href="{% url 'manage_group_edit' ai_group.pk %}">{% translate "Edit group “KI”" %}</a>{% endif %}</p>
-</div></div>
+</div></section>
+
+{{ chatgpt_models|json_script:"chatgpt-model-catalog" }}
+<script>
+  (function () {
+    var form = document.getElementById("ai-profile-form");
+    var catalog = document.getElementById("chatgpt-model-catalog");
+    if (!form || !catalog) return;
+    var models = JSON.parse(catalog.textContent || "[]");
+    var provider = form.querySelector('[name="provider"]');
+    var kind = form.querySelector('[name="kind"]');
+    function update() {
+      var isChatGPT = provider.value === "chatgpt";
+      var isDocument = kind.value === "document";
+      form.querySelector("[data-base-url-field]").classList.toggle("d-none", isChatGPT);
+      form.querySelector("[data-api-key-field]").classList.toggle("d-none", isChatGPT);
+      form.querySelector("[data-reader-kind-field]").classList.toggle("d-none", !isDocument);
+      var holder = form.querySelector("[data-model-field]");
+      var control = holder.querySelector('[name="model"]');
+      if (isChatGPT && control.tagName !== "SELECT") {
+        var select = document.createElement("select"); select.name = "model"; select.id = control.id;
+        select.className = control.className; select.required = true;
+        var old = control.value;
+        models.forEach(function (item) {
+          var option = document.createElement("option"); option.value = item.id; option.textContent = item.label;
+          if (item.id === old) option.selected = true;
+          select.appendChild(option);
+        });
+        control.replaceWith(select);
+      } else if (!isChatGPT && control.tagName === "SELECT") {
+        var input = document.createElement("input"); input.type = "text"; input.name = "model";
+        input.id = control.id; input.className = control.className; input.maxLength = 200;
+        input.required = true; input.placeholder = "gpt-…"; input.value = control.value; control.replaceWith(input);
+      }
+    }
+    provider.addEventListener("change", update); kind.addEventListener("change", update); update();
+  })();
+</script>
 {% endblock %}

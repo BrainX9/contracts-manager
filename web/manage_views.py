@@ -23,6 +23,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import Group
 from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.db.models import Count, Q
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -604,13 +605,25 @@ class AISettingsView(ManageMixin, View):
     def form(self, data=None):
         return AISettingsForm(data, instance=SiteSettings.load())
 
-    def context(self, form, results=None):
+    def context(self, form, results=None, profile_form=None, request=None):
         from assistant import config as ai_config
         from assistant.agent import fixed_rules
+        from .models import ChatGPTAuthFlow, ChatGPTConnection
+
+        profile_id = request.GET.get("edit_profile") if request else None
+        if profile_form is None:
+            profile = AIConfiguration.objects.filter(pk=profile_id).first() if profile_id else None
+            profile_form = AIConfigurationForm(instance=profile)
+        connection = ChatGPTConnection.objects.filter(owner__isnull=True).first()
+        flow_id = request.session.get("chatgpt_auth_flow") if request else None
+        flow = ChatGPTAuthFlow.objects.filter(
+            pk=flow_id, user=request.user, expires_at__gt=timezone.now(),
+        ).first() if flow_id else None
+        authorize_url = request.session.get("chatgpt_authorize_url") if flow else ""
 
         return {
             "form": form,
-            "profile_form": AIConfigurationForm(),
+            "profile_form": profile_form,
             "ai_configurations": AIConfiguration.objects.all(),
             "results": results,
             "current": ai_config.current(),
@@ -618,24 +631,91 @@ class AISettingsView(ManageMixin, View):
             "custom_prompt": bool(form.instance.ai_system_prompt),
             "ai_group": Group.objects.filter(name=perms.GROUP_AI).first(),
             "ai_users": User.objects.filter(is_active=True, groups__name=perms.GROUP_AI).count(),
+            "chatgpt_connection": connection,
+            "chatgpt_authorize_url": authorize_url,
+            "chatgpt_flow_id": flow.pk if flow else "",
+            "chatgpt_models": connection.models_available if connection and connection.has_tokens else [],
         }
 
     def get(self, request):
-        return render(request, self.template_name, self.context(self.form()))
+        context = self.context(self.form(), request=request)
+        if not context["chatgpt_authorize_url"] and request.session.get("chatgpt_auth_flow"):
+            request.session.pop("chatgpt_auth_flow", None)
+            request.session.pop("chatgpt_authorize_url", None)
+        return render(request, self.template_name, context)
 
     def post(self, request):
         action = request.POST.get("action")
+        from assistant import chatgpt_auth
+
+        if action == "start_chatgpt_auth":
+            flow, authorize_url = chatgpt_auth.start_instance_flow(request.user)
+            request.session["chatgpt_auth_flow"] = str(flow.pk)
+            request.session["chatgpt_authorize_url"] = authorize_url
+            return redirect("manage_ai")
+        if action == "finish_chatgpt_auth":
+            flow_id = request.POST.get("flow_id", "")
+            if not flow_id or flow_id != request.session.get("chatgpt_auth_flow"):
+                messages.error(request, _("This sign-in does not belong to this browser session. Start again."))
+                return redirect("manage_ai")
+            try:
+                chatgpt_auth.finish_instance_flow(flow_id, request.user, request.POST.get("callback_url", ""))
+                messages.success(request, _("ChatGPT is connected. Choose a suitable model in the AI configuration list."))
+                request.session.pop("chatgpt_auth_flow", None)
+                request.session.pop("chatgpt_authorize_url", None)
+            except chatgpt_auth.ChatGPTAuthError as error:
+                messages.error(request, str(error))
+                if error.code != "wrong_url":
+                    request.session.pop("chatgpt_auth_flow", None)
+                    request.session.pop("chatgpt_authorize_url", None)
+            return redirect("manage_ai")
+        if action == "disconnect_chatgpt":
+            chatgpt_auth.sign_out_instance()
+            request.session.pop("chatgpt_auth_flow", None)
+            request.session.pop("chatgpt_authorize_url", None)
+            messages.success(request, _("ChatGPT has been disconnected and its tokens were deleted."))
+            return redirect("manage_ai")
+
         if action == "save_profile":
             profile_id = request.POST.get("profile_id")
             instance = AIConfiguration.objects.filter(pk=profile_id).first() if profile_id else None
             profile_form = AIConfigurationForm(request.POST, instance=instance)
             if profile_form.is_valid():
-                profile_form.save()
+                previous_kind = instance.kind if instance else None
+                was_default = instance.is_default if instance else False
+                with transaction.atomic():
+                    profile = profile_form.save(commit=False)
+                    if profile.is_default:
+                        AIConfiguration.objects.filter(kind=profile.kind, is_default=True).exclude(pk=profile.pk).update(
+                            is_default=False,
+                        )
+                    elif not AIConfiguration.objects.filter(kind=profile.kind, is_default=True).exclude(
+                            pk=profile.pk).exists():
+                        profile.is_default = True
+                    profile.save()
+                    profile_form.save_m2m()
+                    if was_default and previous_kind != profile.kind:
+                        self.assign_default(previous_kind)
                 messages.success(request, _("The AI configuration has been saved."))
                 return redirect("manage_ai")
-            return render(request, self.template_name, {**self.context(self.form()), "profile_form": profile_form})
+            return render(request, self.template_name, self.context(self.form(), profile_form=profile_form,
+                                                                    request=request))
+        if action == "set_default_profile":
+            profile = get_object_or_404(AIConfiguration, pk=request.POST.get("profile_id"))
+            with transaction.atomic():
+                AIConfiguration.objects.filter(kind=profile.kind, is_default=True).update(is_default=False)
+                profile.is_default = True
+                profile.save(update_fields=["is_default"])
+            messages.success(request, _("The default AI configuration has been changed."))
+            return redirect("manage_ai")
         if action == "delete_profile":
-            AIConfiguration.objects.filter(pk=request.POST.get("profile_id")).delete()
+            with transaction.atomic():
+                profile = AIConfiguration.objects.filter(pk=request.POST.get("profile_id")).first()
+                if profile:
+                    kind, was_default = profile.kind, profile.is_default
+                    profile.delete()
+                    if was_default:
+                        self.assign_default(kind)
             messages.success(request, _("The AI configuration has been removed."))
             return redirect("manage_ai")
         if action == "reset_prompt":
@@ -648,10 +728,61 @@ class AISettingsView(ManageMixin, View):
         if action == "test":
             return self.test(request, form)
         if not form.is_valid():
-            return render(request, self.template_name, self.context(form))
+            return render(request, self.template_name, self.context(form, request=request))
+        legacy = any(name in request.POST for name in ("ai_model", "reader_model", "ai_provider"))
+        if legacy:
+            self.save_legacy_profiles(form)
         form.save()
         messages.success(request, _("The settings have been saved."))
         return redirect("manage_ai")
+
+    @staticmethod
+    def save_legacy_profiles(form):
+        """Nimmt noch eingehende alte Einstellungsformulare an und überführt sie in Profile."""
+        data, settings_row = form.cleaned_data, form.instance
+        for field in ("ai_provider", "ai_model", "ai_base_url", "reader_provider", "reader_model",
+                      "reader_base_url", "reader_kind"):
+            setattr(settings_row, field, data.get(field) or ("vision" if field == "reader_kind" else ""))
+        if data.get("api_key"):
+            settings_row.ai_api_key = data["api_key"]
+        elif data.get("clear_api_key"):
+            settings_row.ai_api_key = ""
+        if data.get("reader_key"):
+            settings_row.reader_api_key = data["reader_key"]
+        elif data.get("clear_reader_key"):
+            settings_row.reader_api_key = ""
+        settings_row.save()
+
+        def persist(kind, provider, model, base_url, key, reader_kind="vision", clear_key=False):
+            if not model:
+                return
+            profile = AIConfiguration.objects.filter(kind=kind, is_default=True).first()
+            if profile is None:
+                profile = AIConfiguration(kind=kind, is_default=True, name=(
+                    _("Default document AI") if kind == AIConfiguration.Kind.DOCUMENT else _("Default language model")
+                ))
+            profile.provider, profile.model, profile.base_url = provider or "openai", model, base_url or ""
+            if key or clear_key:
+                profile.api_key = key
+            profile.reader_kind = reader_kind or "vision"
+            profile.save()
+
+        persist(AIConfiguration.Kind.LLM, data.get("ai_provider"), data.get("ai_model"), data.get("ai_base_url"),
+                settings_row.ai_api_key, clear_key=data.get("clear_api_key", False))
+        reader_provider = data.get("reader_provider") or data.get("ai_provider")
+        reader_key = settings_row.reader_api_key or (
+            settings_row.ai_api_key if reader_provider == data.get("ai_provider") else ""
+        )
+        persist(AIConfiguration.Kind.DOCUMENT, reader_provider, data.get("reader_model"),
+                data.get("reader_base_url") or (data.get("ai_base_url") if reader_provider == data.get("ai_provider") else ""),
+                reader_key, data.get("reader_kind"), clear_key=data.get("clear_reader_key", False))
+
+    @staticmethod
+    def assign_default(kind):
+        replacement = AIConfiguration.objects.filter(kind=kind).first()
+        if replacement:
+            replacement.is_default = True
+            replacement.save(update_fields=["is_default"])
 
     def test(self, request, form):
         from assistant import selftest
@@ -659,7 +790,7 @@ class AISettingsView(ManageMixin, View):
         if not form.is_valid():
             if request.htmx:
                 return render(request, "web/manage/_ai_test.html", {"invalid": True})
-            return render(request, self.template_name, self.context(form))
+            return render(request, self.template_name, self.context(form, request=request))
         candidate = form.candidate()
         if request.htmx:
             step = request.POST.get("step")
@@ -680,7 +811,7 @@ class AISettingsView(ManageMixin, View):
             results.append(selftest.run_step(step, candidate, timeout=self.PLAIN_TEST_TIMEOUT))
             if step == "connection" and results[-1].status == selftest.FAILED:
                 break
-        return render(request, self.template_name, self.context(form, results))
+        return render(request, self.template_name, self.context(form, results, request=request))
 
 
 # --- E-Mail und Single Sign-on (nur Superuser, 0.4.0) ---------------------------

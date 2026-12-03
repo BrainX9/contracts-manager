@@ -296,6 +296,15 @@ VERSIONS = (
             "web": ["0012_ai_profiles"],
             "assistant": ["0005_ai_profiles"],
         },
+        no_changes,
+    ),
+    BackupVersion(
+        "0.16.0",
+        {
+            "contracts": ["0019_notice_period"],
+            "web": ["0013_ai_profiles_chatgpt"],
+            "assistant": ["0005_ai_profiles"],
+        },
     ),
 )
 

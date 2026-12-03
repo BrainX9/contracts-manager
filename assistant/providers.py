@@ -289,6 +289,164 @@ class AnthropicProvider:
         )
 
 
+class ChatGPTResponsesProvider:
+    """Responses-API-Adapter für das ChatGPT-Kontingent (SIWC-Preview)."""
+    NAME = "chatgpt"
+    TOOL_NAMESPACE = "priscoma"
+
+    def __init__(self, config=None):
+        self.config = config or current()
+        self.model = self.config.model
+
+    @classmethod
+    def convert_messages(cls, messages):
+        """Anbieterneutrale Historie in Responses-Input-Items umwandeln."""
+        result = []
+        for message in messages:
+            if message["role"] == "assistant":
+                if message.get("provider") == cls.NAME and message.get("raw"):
+                    result.extend(item for item in message["raw"] if item.get("type") != "web_search_call")
+                    continue
+                if message.get("content"):
+                    result.append({"type": "message", "role": "assistant", "content": [
+                        {"type": "output_text", "text": message["content"]},
+                    ]})
+                for call in message.get("tool_calls") or []:
+                    result.append({
+                        "type": "function_call", "call_id": call["id"], "name": call["name"],
+                        "namespace": cls.TOOL_NAMESPACE, "arguments": json.dumps(call["arguments"], ensure_ascii=False),
+                    })
+            elif message["role"] == "tool":
+                result.append({"type": "function_call_output", "call_id": message["tool_call_id"],
+                               "output": message["content"]})
+                file = message.get("file") or {}
+                if file.get("media_type", "").startswith("image/"):
+                    # SIWC/Responses nimmt Bilder als input_image entgegen. Sie
+                    # stehen als eigene User-Message nach dem Tool-Ergebnis.
+                    import base64
+
+                    with open(file["path"], "rb") as handle:
+                        encoded = base64.b64encode(handle.read()).decode("ascii")
+                    result.append({"type": "message", "role": "user", "content": [
+                        {"type": "input_text", "text": "The image file attached to the preceding tool result is included below."},
+                        {"type": "input_image", "image_url": f"data:{file['media_type']};base64,{encoded}",
+                         "detail": "high"},
+                    ]})
+                elif file.get("media_type") == "application/pdf":
+                    # Die SIWC-Preview unterstützt hier kein direktes PDF-Item.
+                    # Dokumente gehen über extrahierten Text bzw. Dokument-KI.
+                    result.append({"type": "message", "role": "user", "content": [
+                        {"type": "input_text", "text": "The PDF could not be sent directly through this ChatGPT preview. Use the extracted text or document AI result."},
+                    ]})
+            else:
+                result.append({"type": "message", "role": "user", "content": [
+                    {"type": "input_text", "text": message["content"]},
+                ]})
+        return result
+
+    @classmethod
+    def convert_tools(cls, tools):
+        if not tools:
+            return []
+        return [{
+            "type": "namespace", "name": cls.TOOL_NAMESPACE,
+            "description": "Priscoma contract assistant tools",
+            "tools": [{
+                "type": "function", "name": item["name"], "description": item["description"],
+                "parameters": item["parameters"], "strict": False,
+            } for item in tools],
+        }]
+
+    def complete(self, system, messages, tools, allow_tools=True):
+        import openai
+
+        from . import chatgpt_auth
+
+        payload = {
+            "model": self.model,
+            "store": False,
+            "stream": True,
+            "instructions": system,
+            "input": self.convert_messages(messages),
+            "include": ["reasoning.encrypted_content"],
+        }
+        chosen_tools = self.convert_tools(tools) if allow_tools else []
+        if chosen_tools:
+            payload.update(tools=chosen_tools, tool_choice="auto", parallel_tool_calls=True)
+        if settings.AI_EFFORT in {"low", "medium", "high"}:
+            payload["reasoning"] = {"effort": settings.AI_EFFORT}
+
+        from .chatgpt_auth import ChatGPTAuthError
+
+        for attempt in range(2):
+            try:
+                token = chatgpt_auth.get_access_token()
+                client = openai.OpenAI(api_key=token, base_url="https://api.openai.com/v1", timeout=self.config.timeout,
+                                       max_retries=0)
+                stream = client.responses.create(**payload)
+                text, items, completed = [], [], False
+                for event in stream:
+                    kind = getattr(event, "type", "")
+                    if kind == "response.output_text.delta":
+                        delta = getattr(event, "delta", "")
+                        if delta:
+                            text.append(delta)
+                    elif kind == "response.output_item.done":
+                        item = getattr(event, "item", {})
+                        if hasattr(item, "model_dump"):
+                            item = item.model_dump(mode="json", exclude_none=True)
+                        elif not isinstance(item, dict):
+                            item = vars(item)
+                        if item.get("type") == "web_search_call":
+                            continue
+                        if self._is_refusal(item):
+                            raise RefusalError("provider_refusal")
+                        items.append(item)
+                    elif kind in {"response.failed", "response.incomplete", "error"}:
+                        raise ProviderError("ChatGPT could not complete this response.")
+                    elif kind == "response.completed":
+                        completed = True
+                    if kind == "response.completed" and not items:
+                        response = getattr(event, "response", None)
+                        output = getattr(response, "output", []) if response else []
+                        for item in output:
+                            if hasattr(item, "model_dump"):
+                                item = item.model_dump(mode="json", exclude_none=True)
+                            if isinstance(item, dict) and item.get("type") != "web_search_call":
+                                items.append(item)
+                if not completed:
+                    raise ProviderError("ChatGPT ended the response stream before it completed.")
+                calls = []
+                for item in items:
+                    if item.get("type") != "function_call":
+                        continue
+                    call_id = item.get("call_id")
+                    name = item.get("name")
+                    if not call_id or not name:
+                        raise ProviderError("ChatGPT returned an invalid tool call.")
+                    calls.append({"id": call_id, "name": name, "arguments": _parse_arguments(item.get("arguments"))})
+                return Reply(text="".join(text), tool_calls=calls, provider=self.NAME, raw=items)
+            except ChatGPTAuthError as error:
+                raise ProviderError(str(error)) from error
+            except openai.APIStatusError as error:
+                if error.status_code == 401 and attempt == 0:
+                    try:
+                        chatgpt_auth.get_access_token(token)
+                    except ChatGPTAuthError as auth_error:
+                        raise ProviderError(str(auth_error)) from auth_error
+                    continue
+                raise ProviderError(_error_text(error, token)) from error
+            except openai.APIError as error:
+                raise ProviderError(_error_text(error, token)) from error
+        raise ProviderError("ChatGPT could not complete this response.")
+
+    @staticmethod
+    def _is_refusal(item):
+        return item.get("type") == "message" and any(
+            part.get("type") == "refusal" for part in item.get("content", []) if isinstance(part, dict)
+        )
+
+
 PROVIDERS = {
     "openai": OpenAIProvider,
     # Ollama spricht die OpenAI-Schnittstelle (Version 0.5.0); ein
@@ -297,6 +455,7 @@ PROVIDERS = {
     # Mistral (Version 0.8.0): ebenfalls die OpenAI-Schnittstelle
     "mistral": OpenAIProvider,
     "anthropic": AnthropicProvider,
+    "chatgpt": ChatGPTResponsesProvider,
 }
 
 

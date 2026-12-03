@@ -120,20 +120,50 @@ def merge(site, env=None):
 
 
 def current():
-    """Gültige Konfiguration aus der Verwaltung."""
-    from web.models import SiteSettings
+    """Aktuelle Standard-LLM-Konfiguration, mit Rückfall auf die Alt-Felder."""
+    from web.models import AIConfiguration, SiteSettings
 
-    return merge(SiteSettings.load())
+    site = SiteSettings.load()
+    base = merge(site)
+    profile = AIConfiguration.objects.filter(kind=AIConfiguration.Kind.LLM, is_default=True).first()
+    document = AIConfiguration.objects.filter(kind=AIConfiguration.Kind.DOCUMENT, is_default=True).first()
+    return _profile_config(profile, base, document)
 
 
 def for_profile(profile):
-    """Baut die Laufzeitkonfiguration aus einem gespeicherten Anbieterprofil."""
-    base = current()
+    """Baut die Chat-Konfiguration aus dem für diesen Turn gewählten Profil."""
+    from web.models import AIConfiguration, SiteSettings
+
+    if profile.kind != AIConfiguration.Kind.LLM:
+        raise ValueError("Only language-model profiles can answer assistant conversations.")
+    site = SiteSettings.load()
+    base = merge(site)
+    document = AIConfiguration.objects.filter(kind=AIConfiguration.Kind.DOCUMENT, is_default=True).first()
+    return _profile_config(profile, base, document)
+
+
+def _profile_config(profile, base, document):
+    """Kombiniert LLM- und Dokument-Profil, solange alte Installationen migrieren."""
+    if document:
+        reader = ReaderConfig(
+            provider=document.provider, model=document.model.strip(),
+            base_url=document.base_url.strip() or DEFAULT_URLS.get(document.provider, ""),
+            api_key=document.api_key, kind=document.reader_kind,
+            timeout=base.timeout, max_retries=1,
+        )
+    else:
+        reader = base.reader
+    if not profile:
+        return AIConfig(
+            enabled=base.enabled, provider=base.provider, model=base.model, base_url=base.base_url,
+            api_key=base.api_key, prompt=base.prompt, timeout=base.timeout, max_retries=base.max_retries,
+            reader=reader,
+        )
     return AIConfig(
         enabled=base.enabled, provider=profile.provider, model=profile.model.strip(),
         base_url=profile.base_url.strip() or DEFAULT_URLS.get(profile.provider, ""),
         api_key=profile.api_key, prompt=base.prompt, timeout=base.timeout,
-        max_retries=base.max_retries, reader=base.reader,
+        max_retries=base.max_retries, reader=reader,
     )
 
 
